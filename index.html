@@ -162,12 +162,14 @@
       try {
         const { count: jmlWarga, error: err1 } = await supabaseClient
           .from('members')
-          .select('*', { count: 'exact', head: true });
+          .select('*', { count: 'exact' })
+          .limit(1);
         if (err1) throw err1;
 
         const { count: jmlPengurus } = await supabaseClient
           .from('officers')
-          .select('*', { count: 'exact', head: true });
+          .select('*', { count: 'exact' })
+          .limit(1);
 
         membersEl.innerText = jmlWarga || 0;
         officersEl.innerText = jmlPengurus || 0;
