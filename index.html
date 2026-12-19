@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B6623" />
+  <title>MARWAH NU - PRNU Kwangkalan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+    .nu-green { background-color: #0B6623; }
+    .nu-green-text { color: #0B6623; }
+    .hide-scroll::-webkit-scrollbar { display: none; }
+    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+  <!-- HEADER ALA MYTELKOMSEL -->
+  <header class="nu-green text-white px-4 pt-4 pb-16 rounded-b-3xl shadow-md">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-green-800 font-bold text-sm shadow">
+          NU
+        </div>
+        <div>
+          <h1 class="font-bold text-base leading-tight">MARWAH NU</h1>
+          <p class="text-xs text-green-100">PRNU Kwangkalan • Kota Kediri</p>
+        </div>
+      </div>
+      <span id="activePeriodBadge" class="bg-white/20 text-xs font-medium px-2.5 py-1 rounded-full">
+        2023 - 2028
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 -mt-12 space-y-4">
+
+    <!-- BANNER PENGUMUMAN AUTO-SLIDE -->
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden relative">
+      <div id="bannerContainer" class="flex transition-transform duration-500 ease-in-out">
+        <div class="min-w-full p-4 bg-gradient-to-r from-green-700 to-emerald-600 text-white">
+          <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Pengumuman</span>
+          <h2 class="font-bold text-sm mt-1">Selamat Datang di MARWAH NU</h2>
+          <p class="text-xs text-green-50 mt-0.5">Manajemen Administrasi Ranting untuk Warga & Jam'iyah NU Kwangkalan.</p>
+        </div>
+        <div class="min-w-full p-4 bg-gradient-to-r from-emerald-700 to-teal-600 text-white">
+          <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Agenda Ranting</span>
+          <h2 class="font-bold text-sm mt-1">Lailatul Ijtima' Rutin</h2>
+          <p class="text-xs text-emerald-50 mt-0.5">Pantau jadwal kegiatan rutin dan informasi terbaru ranting di sini.</p>
+        </div>
+      </div>
+      <div id="bannerDots" class="flex justify-center space-x-1.5 py-2 bg-white">
+        <span class="w-2 h-2 rounded-full bg-green-700"></span>
+        <span class="w-2 h-2 rounded-full bg-gray-300"></span>
+      </div>
+    </div>
+
+    <!-- KARTU RINGKASAN RANTING -->
+    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 grid grid-cols-3 divide-x divide-gray-100 text-center">
+      <div>
+        <p class="text-[11px] text-gray-500">Warga/Kader</p>
+        <p id="statMembers" class="font-bold text-base nu-green-text mt-0.5">0</p>
+      </div>
+      <div>
+        <p class="text-[11px] text-gray-500">Pengurus</p>
+        <p id="statOfficers" class="font-bold text-base nu-green-text mt-0.5">0</p>
+      </div>
+      <div>
+        <p class="text-[11px] text-gray-500">Status DB</p>
+        <p id="dbStatus" class="font-bold text-xs text-amber-600 mt-1.5">Cek Koneksi</p>
+      </div>
+    </div>
+
+    <!-- GRID MENU UTAMA (7 PILAR ALA MYTELKOMSEL) -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-sm text-gray-800">Layanan & Informasi</h3>
+        <span class="text-[11px] text-green-700 font-medium">7 Pilar</span>
+      </div>
+      <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center text-[11px]">
+        <button onclick="openInfo('Profil Ranting', 'Pengurus Ranting Nahdlatul Ulama Kwangkalan<br>Jalan Tempurejo V Kec. Pesantren Kota Kediri - 64138<br>HP: 085155110337<br>Email: nurantingkwangkalan@gmail.com')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center text-lg shadow-sm">🏛️</div>
+          <span class="leading-tight">Profil</span>
+        </button>
+        <button onclick="openInfo('Struktur Pengurus', 'Terhubung langsung dengan Buku Induk Anggota per Masa Khidmad (Syuriyah, Tanfidziyah, Mustasyar & Lembaga).')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shadow-sm">👥</div>
+          <span class="leading-tight">Pengurus</span>
+        </button>
+        <button onclick="openInfo('Buku Induk & KartaNU', 'Database lintas periode untuk seluruh warga & kader NU Kwangkalan, lengkap dengan generator cetak KartaNU.')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-lg shadow-sm">🪪</div>
+          <span class="leading-tight">KartaNU</span>
+        </button>
+        <button onclick="openInfo('Layanan & Afiliasi', 'Data TPQ, Madin, PAUD/TK, Sekolah, Pesantren, Posyandu, Klinik, dan Afiliasi NU di Kwangkalan.')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shadow-sm">🏥</div>
+          <span class="leading-tight">Layanan</span>
+        </button>
+        <button onclick="openInfo('Persuratan & Arsip', 'Surat masuk/keluar otomatis & manual dengan Kop Resmi PRNU Kwangkalan serta pilihan 2 atau 4 penanda tangan.')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shadow-sm">✉️</div>
+          <span class="leading-tight">Surat</span>
+        </button>
+        <button onclick="openInfo('Program & Kegiatan', 'Program Kerja, POA dengan indikator progress, serta jadwal Kegiatan Rutin warga.')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shadow-sm">📅</div>
+          <span class="leading-tight">Program</span>
+        </button>
+        <button onclick="openInfo('Keuangan & Kas', 'Pencatatan iuran, Koin NU, donasi, dan pengeluaran dengan kalkulasi saldo otomatis & ekspor PDF/Excel.')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg shadow-sm">💰</div>
+          <span class="leading-tight">Keuangan</span>
+        </button>
+        <button onclick="openInfo('Aset & Sarana Ibadah', 'Inventaris bergerak/tidak bergerak, tanah wakaf, Unit Usaha, serta data Masjid & Musholla.')" class="flex flex-col items-center space-y-1.5">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg shadow-sm">🕌</div>
+          <span class="leading-tight">Aset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- INFO PANEL -->
+    <div id="infoCard" class="bg-white rounded-2xl p-4 shadow-sm border border-green-100 hidden">
+      <div class="flex justify-between items-start">
+        <h4 id="infoTitle" class="font-bold text-sm nu-green-text">Judul</h4>
+        <button onclick="document.getElementById('infoCard').classList.add('hidden')" class="text-xs text-gray-400">Tutup</button>
+      </div>
+      <p id="infoBody" class="text-xs text-gray-600 mt-1.5 leading-relaxed"></p>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-2 shadow-lg">
+    <div class="max-w-md mx-auto flex justify-between items-center text-[10px] text-gray-500">
+      <button class="flex flex-col items-center nu-green-text font-semibold">
+        <span class="text-lg">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button onclick="openInfo('Agenda Rapat', 'Notulensi, keputusan rapat, dan daftar hadir hybrid (tarik Buku Induk + tamu manual).')" class="flex flex-col items-center">
+        <span class="text-lg">📋</span>
+        <span>Rapat</span>
+      </button>
+      <button onclick="openInfo('Pengumuman', 'Kelola banner pengumuman yang bergulir otomatis di bagian atas aplikasi Android.')" class="flex flex-col items-center">
+        <span class="text-lg">📢</span>
+        <span>Info</span>
+      </button>
+      <button onclick="openInfo('Pengaturan Tampilan', 'Admin dapat mengatur menu mana saja yang ditampilkan atau disembunyikan pada aplikasi Android warga.')" class="flex flex-col items-center">
+        <span class="text-lg">⚙️</span>
+        <span>Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Auto-slide banner pengumuman
+    let slideIndex = 0;
+    const container = document.getElementById('bannerContainer');
+    const dots = document.getElementById('bannerDots').children;
+    setInterval(() => {
+      slideIndex = (slideIndex + 1) % 2;
+      container.style.transform = `translateX(-${slideIndex * 100}%)`;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = i === slideIndex ? 'w-2 h-2 rounded-full bg-green-700' : 'w-2 h-2 rounded-full bg-gray-300';
+      }
+    }, 4500);
+
+    function openInfo(title, body) {
+      document.getElementById('infoTitle').innerText = title;
+      document.getElementById('infoBody').innerHTML = body;
+      document.getElementById('infoCard').classList.remove('hidden');
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
