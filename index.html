@@ -174,8 +174,8 @@
         statusEl.innerText = "Terhubung";
         statusEl.className = "font-bold text-xs text-green-600 mt-1.5";
       } catch (e) {
-        statusEl.innerText = "Error: " + (e.message || e);
-        statusEl.className = "font-bold text-[10px] text-red-600 mt-1 leading-tight";
+        statusEl.innerText = "Error: " + JSON.stringify(e);
+        statusEl.className = "font-bold text-[9px] text-red-600 mt-1 leading-tight break-all";
       }
     }
     cekKoneksiDatabase();
