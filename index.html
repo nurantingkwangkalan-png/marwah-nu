@@ -150,6 +150,36 @@
   </nav>
 
   <script>
+    // KONEKSI DATABASE SUPABASE
+    const SUPABASE_URL = "https://cnhnypqgujdntatbnozd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_N5YVsf42QLwqyZPxqxWH1Q_ZRnQPnZp";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function cekKoneksiDatabase() {
+      const statusEl = document.getElementById('dbStatus');
+      const membersEl = document.getElementById('statMembers');
+      const officersEl = document.getElementById('statOfficers');
+      try {
+        const { count: jmlWarga, error: err1 } = await supabaseClient
+          .from('members')
+          .select('*', { count: 'exact', head: true });
+        if (err1) throw err1;
+
+        const { count: jmlPengurus } = await supabaseClient
+          .from('officers')
+          .select('*', { count: 'exact', head: true });
+
+        membersEl.innerText = jmlWarga || 0;
+        officersEl.innerText = jmlPengurus || 0;
+        statusEl.innerText = "Terhubung";
+        statusEl.className = "font-bold text-xs text-green-600 mt-1.5";
+      } catch (e) {
+        statusEl.innerText = "Cek Key";
+        statusEl.className = "font-bold text-xs text-red-600 mt-1.5";
+      }
+    }
+    cekKoneksiDatabase();
+
     // Auto-slide banner pengumuman
     let slideIndex = 0;
     const container = document.getElementById('bannerContainer');
