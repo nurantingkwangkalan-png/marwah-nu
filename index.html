@@ -23,12 +23,13 @@
 <body>
   <div class="app-shell">
     <!-- HEADER LUX -->
+    <!-- HEADER LUX DENGAN LOGO NU & BANNER BERGULIR -->
     <header class="hero-bg text-white px-5 pt-6 pb-20 rounded-b-[28px] relative overflow-hidden">
       <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/5 blur-2xl"></div>
       <div class="flex items-center justify-between relative z-10">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-white text-emerald-900 font-extrabold text-sm flex items-center justify-center shadow-lg border border-amber-300/60">
-            NU
+          <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-lg border border-amber-300/60 overflow-hidden">
+            <img src="logo-nu.png" alt="Logo NU" class="w-full h-full object-contain" />
           </div>
           <div>
             <h1 class="text-base font-extrabold tracking-tight leading-tight">MARWAH NU</h1>
@@ -39,9 +40,35 @@
           2023 – 2028
         </span>
       </div>
-      <p class="mt-4 text-xs text-emerald-100/90 leading-relaxed relative z-10">
-        Assalamu’alaikum, selamat datang di layanan informasi resmi PRNU Kwangkalan.
-      </p>
+
+      <!-- TEKS / BANNER PENGUMUMAN BERGULIR OTOMATIS -->
+      <div class="mt-4 relative z-10 overflow-hidden">
+        <div id="heroBannerTrack" class="flex transition-transform duration-700 ease-out">
+          <div class="min-w-full pr-2">
+            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full mb-1">Selamat Datang</span>
+            <p class="text-xs text-emerald-50 leading-relaxed font-medium">
+              Layanan informasi resmi PRNU Kwangkalan — transparan, rapi, dan khidmat untuk warga.
+            </p>
+          </div>
+          <div class="min-w-full pr-2">
+            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-amber-400/25 text-amber-100 px-2 py-0.5 rounded-full mb-1">Agenda Ranting</span>
+            <p class="text-xs text-emerald-50 leading-relaxed font-medium">
+              Pantau jadwal Lailatul Ijtima', kegiatan rutin, serta dokumentasi terbaru ranting di sini.
+            </p>
+          </div>
+          <div class="min-w-full pr-2">
+            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full mb-1">Transparansi Kas</span>
+            <p class="text-xs text-emerald-50 leading-relaxed font-medium">
+              Saldo kas ranting diperbarui secara real-time langsung dari database pengurus.
+            </p>
+          </div>
+        </div>
+        <div id="heroBannerDots" class="flex items-center gap-1.5 mt-2.5">
+          <span class="h-1 w-4 rounded-full bg-amber-400 transition-all duration-300"></span>
+          <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+          <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+        </div>
+      </div>
     </header>
 
     <!-- KARTU KEMBAR ALA MYTELKOMSEL: SALDO KAS & AGENDA TERDEKAT -->
@@ -312,7 +339,17 @@
         dbBadge.className = "text-xs font-bold text-red-600 mt-0.5";
       }
     }
-
+// Auto-slide banner teks di header
+    let heroIdx = 0;
+    const heroTrack = document.getElementById('heroBannerTrack');
+    const heroDots = document.getElementById('heroBannerDots').children;
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % 3;
+      heroTrack.style.transform = `translateX(-${heroIdx * 100}%)`;
+      Array.from(heroDots).forEach((d, i) => {
+        d.className = `h-1 rounded-full transition-all duration-300 ${i === heroIdx ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/40'}`;
+      });
+    }, 4500);
     loadBeranda();
   </script>
 </body>
