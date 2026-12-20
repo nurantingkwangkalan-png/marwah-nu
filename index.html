@@ -2,204 +2,318 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B6623" />
-  <title>MARWAH NU - PRNU Kwangkalan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MARWAH NU — PRNU Kwangkalan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-    .nu-green { background-color: #0B6623; }
-    .nu-green-text { color: #0B6623; }
-    .hide-scroll::-webkit-scrollbar { display: none; }
-    .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    * { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #eef2f6; color: #0f172a; }
+    .app-shell { max-width: 440px; margin: 0 auto; min-height: 100vh; background: #f8fafc; position: relative; box-shadow: 0 25px 50px -12px rgba(15,23,42,0.18); padding-bottom: 88px; overflow-x: hidden; }
+    .hero-bg { background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%); }
+    .gold-badge { background: linear-gradient(90deg, #b45309, #d97706); }
+    .glass-card { background: #ffffff; border: 1px solid rgba(15,23,42,0.06); box-shadow: 0 10px 30px -10px rgba(6,78,59,0.12); }
+    .icon-tile { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .icon-tile:active { transform: scale(0.94); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="text-gray-800 pb-20">
-
-  <!-- HEADER ALA MYTELKOMSEL -->
-  <header class="nu-green text-white px-4 pt-4 pb-16 rounded-b-3xl shadow-md">
-    <div class="max-w-md mx-auto flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-green-800 font-bold text-sm shadow">
-          NU
+<body>
+  <div class="app-shell">
+    <!-- HEADER LUX -->
+    <header class="hero-bg text-white px-5 pt-6 pb-20 rounded-b-[28px] relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/5 blur-2xl"></div>
+      <div class="flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-white text-emerald-900 font-extrabold text-sm flex items-center justify-center shadow-lg border border-amber-300/60">
+            NU
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold tracking-tight leading-tight">MARWAH NU</h1>
+            <p class="text-[11px] text-emerald-100/90 font-medium">PRNU Kwangkalan • Kota Kediri</p>
+          </div>
         </div>
-        <div>
-          <h1 class="font-bold text-base leading-tight">MARWAH NU</h1>
-          <p class="text-xs text-green-100">PRNU Kwangkalan • Kota Kediri</p>
+        <span class="gold-badge text-[10px] font-bold px-3 py-1 rounded-full shadow-md tracking-wide">
+          2023 – 2028
+        </span>
+      </div>
+      <p class="mt-4 text-xs text-emerald-100/90 leading-relaxed relative z-10">
+        Assalamu’alaikum, selamat datang di layanan informasi resmi PRNU Kwangkalan.
+      </p>
+    </header>
+
+    <!-- KARTU KEMBAR ALA MYTELKOMSEL: SALDO KAS & AGENDA TERDEKAT -->
+    <section class="px-4 -mt-14 relative z-20">
+      <div class="glass-card rounded-3xl p-4 grid grid-cols-2 divide-x divide-slate-100">
+        <!-- KIRI: SALDO KAS -->
+        <div class="pr-3">
+          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Saldo Kas Ranting
+          </div>
+          <div id="saldoKas" class="text-[17px] font-extrabold text-emerald-900 mt-1.5 tracking-tight">
+            Memuat...
+          </div>
+          <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
+            <span id="dbDot" class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span id="dbStatusText">Menghubungkan</span>
+          </div>
         </div>
-      </div>
-      <span id="activePeriodBadge" class="bg-white/20 text-xs font-medium px-2.5 py-1 rounded-full">
-        2023 - 2028
-      </span>
-    </div>
-  </header>
 
-  <main class="max-w-md mx-auto px-4 -mt-12 space-y-4">
-
-    <!-- BANNER PENGUMUMAN AUTO-SLIDE -->
-    <div class="bg-white rounded-2xl shadow-md overflow-hidden relative">
-      <div id="bannerContainer" class="flex transition-transform duration-500 ease-in-out">
-        <div class="min-w-full p-4 bg-gradient-to-r from-green-700 to-emerald-600 text-white">
-          <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Pengumuman</span>
-          <h2 class="font-bold text-sm mt-1">Selamat Datang di MARWAH NU</h2>
-          <p class="text-xs text-green-50 mt-0.5">Manajemen Administrasi Ranting untuk Warga & Jam'iyah NU Kwangkalan.</p>
+        <!-- KANAN: AGENDA TERDEKAT -->
+        <div class="pl-3.5">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+            <span>Agenda Terdekat</span>
+            <span id="agendaCountdown" class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md border border-amber-200/70">...</span>
+          </div>
+          <div id="agendaTitle" class="text-[13px] font-bold text-slate-900 mt-1.5 leading-snug line-clamp-1">
+            Memuat jadwal...
+          </div>
+          <div id="agendaDate" class="text-[10px] text-slate-400 mt-0.5 truncate">
+            PRNU Kwangkalan
+          </div>
         </div>
-        <div class="min-w-full p-4 bg-gradient-to-r from-emerald-700 to-teal-600 text-white">
-          <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Agenda Ranting</span>
-          <h2 class="font-bold text-sm mt-1">Lailatul Ijtima' Rutin</h2>
-          <p class="text-xs text-emerald-50 mt-0.5">Pantau jadwal kegiatan rutin dan informasi terbaru ranting di sini.</p>
-        </div>
-      </div>
-      <div id="bannerDots" class="flex justify-center space-x-1.5 py-2 bg-white">
-        <span class="w-2 h-2 rounded-full bg-green-700"></span>
-        <span class="w-2 h-2 rounded-full bg-gray-300"></span>
-      </div>
-    </div>
-
-    <!-- KARTU RINGKASAN RANTING -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 grid grid-cols-3 divide-x divide-gray-100 text-center">
-      <div>
-        <p class="text-[11px] text-gray-500">Warga/Kader</p>
-        <p id="statMembers" class="font-bold text-base nu-green-text mt-0.5">0</p>
-      </div>
-      <div>
-        <p class="text-[11px] text-gray-500">Pengurus</p>
-        <p id="statOfficers" class="font-bold text-base nu-green-text mt-0.5">0</p>
-      </div>
-      <div>
-        <p class="text-[11px] text-gray-500">Status DB</p>
-        <p id="dbStatus" class="font-bold text-xs text-amber-600 mt-1.5">Cek Koneksi</p>
-      </div>
-    </div>
-
-    <!-- GRID MENU UTAMA (7 PILAR ALA MYTELKOMSEL) -->
-    <section class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-bold text-sm text-gray-800">Layanan & Informasi</h3>
-        <span class="text-[11px] text-green-700 font-medium">7 Pilar</span>
-      </div>
-      <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center text-[11px]">
-        <button onclick="openInfo('Profil Ranting', 'Pengurus Ranting Nahdlatul Ulama Kwangkalan<br>Jalan Tempurejo V Kec. Pesantren Kota Kediri - 64138<br>HP: 085155110337<br>Email: nurantingkwangkalan@gmail.com')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center text-lg shadow-sm">🏛️</div>
-          <span class="leading-tight">Profil</span>
-        </button>
-        <button onclick="openInfo('Struktur Pengurus', 'Terhubung langsung dengan Buku Induk Anggota per Masa Khidmad (Syuriyah, Tanfidziyah, Mustasyar & Lembaga).')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shadow-sm">👥</div>
-          <span class="leading-tight">Pengurus</span>
-        </button>
-        <button onclick="openInfo('Buku Induk & KartaNU', 'Database lintas periode untuk seluruh warga & kader NU Kwangkalan, lengkap dengan generator cetak KartaNU.')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-lg shadow-sm">🪪</div>
-          <span class="leading-tight">KartaNU</span>
-        </button>
-        <button onclick="openInfo('Layanan & Afiliasi', 'Data TPQ, Madin, PAUD/TK, Sekolah, Pesantren, Posyandu, Klinik, dan Afiliasi NU di Kwangkalan.')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-lg shadow-sm">🏥</div>
-          <span class="leading-tight">Layanan</span>
-        </button>
-        <button onclick="openInfo('Persuratan & Arsip', 'Surat masuk/keluar otomatis & manual dengan Kop Resmi PRNU Kwangkalan serta pilihan 2 atau 4 penanda tangan.')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shadow-sm">✉️</div>
-          <span class="leading-tight">Surat</span>
-        </button>
-        <button onclick="openInfo('Program & Kegiatan', 'Program Kerja, POA dengan indikator progress, serta jadwal Kegiatan Rutin warga.')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shadow-sm">📅</div>
-          <span class="leading-tight">Program</span>
-        </button>
-        <button onclick="openInfo('Keuangan & Kas', 'Pencatatan iuran, Koin NU, donasi, dan pengeluaran dengan kalkulasi saldo otomatis & ekspor PDF/Excel.')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg shadow-sm">💰</div>
-          <span class="leading-tight">Keuangan</span>
-        </button>
-        <button onclick="openInfo('Aset & Sarana Ibadah', 'Inventaris bergerak/tidak bergerak, tanah wakaf, Unit Usaha, serta data Masjid & Musholla.')" class="flex flex-col items-center space-y-1.5">
-          <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg shadow-sm">🕌</div>
-          <span class="leading-tight">Aset</span>
-        </button>
       </div>
     </section>
 
-    <!-- INFO PANEL -->
-    <div id="infoCard" class="bg-white rounded-2xl p-4 shadow-sm border border-green-100 hidden">
-      <div class="flex justify-between items-start">
-        <h4 id="infoTitle" class="font-bold text-sm nu-green-text">Judul</h4>
-        <button onclick="document.getElementById('infoCard').classList.add('hidden')" class="text-xs text-gray-400">Tutup</button>
+    <!-- STATISTIK RINGKAS -->
+    <section class="px-4 mt-3.5">
+      <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between text-center">
+        <div class="flex-1">
+          <p class="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Warga / Kader</p>
+          <p id="statMembers" class="text-sm font-extrabold text-emerald-900 mt-0.5">0</p>
+        </div>
+        <div class="w-px h-7 bg-slate-100"></div>
+        <div class="flex-1">
+          <p class="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Pengurus</p>
+          <p id="statOfficers" class="text-sm font-extrabold text-emerald-900 mt-0.5">0</p>
+        </div>
+        <div class="w-px h-7 bg-slate-100"></div>
+        <div class="flex-1">
+          <p class="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Status DB</p>
+          <p id="dbStatusBadge" class="text-xs font-bold text-emerald-600 mt-0.5">Online</p>
+        </div>
       </div>
-      <p id="infoBody" class="text-xs text-gray-600 mt-1.5 leading-relaxed"></p>
-    </div>
+    </section>
 
-  </main>
+    <!-- 7 PILAR LAYANAN & INFORMASI -->
+    <section class="px-4 mt-5">
+      <div class="glass-card rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Layanan & Informasi</h2>
+            <p class="text-[11px] text-slate-400">Akses cepat administrasi ranting</p>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full">
+            7 Pilar
+          </span>
+        </div>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-2 shadow-lg">
-    <div class="max-w-md mx-auto flex justify-between items-center text-[10px] text-gray-500">
-      <button class="flex flex-col items-center nu-green-text font-semibold">
-        <span class="text-lg">🏠</span>
-        <span>Beranda</span>
+        <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+          <button onclick="openInfo('Profil Ranting', 'PRNU Kwangkalan<br>Jalan Tempurejo V, Kec. Pesantren, Kota Kediri - 64138<br>Telp: 085155110337<br>Email: nurantingkwangkalan@gmail.com')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-xl shadow-sm">🏛️</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Profil</span>
+          </button>
+
+          <button onclick="openInfo('Struktur Pengurus', 'Data pengurus aktif PRNU Kwangkalan tersinkronisasi langsung dengan Supabase.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-xl shadow-sm">👥</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Pengurus</span>
+          </button>
+
+          <button onclick="openInfo('KartaNU Digital', 'Fitur kartu anggota digital warga & kader sedang dalam tahap aktivasi.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-xl shadow-sm">💳</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
+          </button>
+
+          <button onclick="openInfo('Layanan Umat', 'Informasi layanan sosial, kesehatan, dan kemasyarakatan PRNU Kwangkalan.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-xl shadow-sm">🏥</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
+          </button>
+
+          <button onclick="openInfo('Arsip Surat', 'Layanan surat menyurat resmi dengan kop PRNU Kwangkalan.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-xl shadow-sm">✉️</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
+          </button>
+
+          <button onclick="openInfo('Program Kerja', 'Pantau realisasi program kerja ranting periode 2023–2028.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl shadow-sm">📅</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Program</span>
+          </button>
+
+          <button onclick="openInfo('Transparansi Keuangan', 'Saldo kas ranting dihitung otomatis dari seluruh pemasukan & pengeluaran di database.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-yellow-50 border border-yellow-200/70 flex items-center justify-center text-xl shadow-sm">💰</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Keuangan</span>
+          </button>
+
+          <button onclick="openInfo('Aset & Inventaris', 'Daftar aset dan inventaris milik PRNU Kwangkalan.')" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xl shadow-sm">🕌</div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Aset</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI KEGIATAN BERGULIR OTOMATIS -->
+    <section class="px-4 mt-5">
+      <div class="flex items-center justify-between mb-2.5 px-1">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">Galeri Kegiatan</h2>
+          <p class="text-[11px] text-slate-400">Dokumentasi terbaru PRNU Kwangkalan</p>
+        </div>
+        <span class="text-[10px] font-semibold text-emerald-700">Auto-slide</span>
+      </div>
+
+      <div class="relative rounded-3xl overflow-hidden glass-card">
+        <div id="galleryTrack" class="flex transition-transform duration-700 ease-out">
+          <div class="min-w-full h-44 bg-emerald-900 flex items-center justify-center text-white text-xs">
+            Memuat galeri kegiatan...
+          </div>
+        </div>
+        <div id="galleryDots" class="absolute bottom-2.5 left-0 right-0 flex justify-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- KARTU DETAIL DINAMIS -->
+    <section id="infoCard" class="px-4 mt-4 hidden">
+      <div class="glass-card rounded-2xl p-4 border-l-4 border-emerald-700">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 id="infoTitle" class="text-sm font-extrabold text-slate-900"></h3>
+            <div id="infoBody" class="text-xs text-slate-600 mt-1 leading-relaxed"></div>
+          </div>
+          <button onclick="document.getElementById('infoCard').classList.add('hidden')" class="text-slate-400 text-xs font-bold px-2 py-1">Tutup</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-6 py-2.5 flex items-center justify-between z-30">
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center text-emerald-800">
+        <span class="text-lg leading-none">🏠</span>
+        <span class="text-[10px] font-bold mt-1">Beranda</span>
       </button>
-      <button onclick="openInfo('Agenda Rapat', 'Notulensi, keputusan rapat, dan daftar hadir hybrid (tarik Buku Induk + tamu manual).')" class="flex flex-col items-center">
-        <span class="text-lg">📋</span>
-        <span>Rapat</span>
+      <button onclick="openInfo('Jadwal Rapat', 'Agenda rapat pengurus ranting dapat dikelola lewat Dashboard Web Admin.')" class="flex flex-col items-center text-slate-400">
+        <span class="text-lg leading-none">📋</span>
+        <span class="text-[10px] font-semibold mt-1">Rapat</span>
       </button>
-      <button onclick="openInfo('Pengumuman', 'Kelola banner pengumuman yang bergulir otomatis di bagian atas aplikasi Android.')" class="flex flex-col items-center">
-        <span class="text-lg">📢</span>
-        <span>Info</span>
+      <button onclick="openInfo('Pengumuman Resmi', 'Seluruh informasi terbaru PRNU Kwangkalan akan tampil di sini.')" class="flex flex-col items-center text-slate-400">
+        <span class="text-lg leading-none">📢</span>
+        <span class="text-[10px] font-semibold mt-1">Info</span>
       </button>
-      <button onclick="openInfo('Pengaturan Tampilan', 'Admin dapat mengatur menu mana saja yang ditampilkan atau disembunyikan pada aplikasi Android warga.')" class="flex flex-col items-center">
-        <span class="text-lg">⚙️</span>
-        <span>Admin</span>
+      <button onclick="openInfo('Dashboard Admin Web', 'Pengelolaan data (Keuangan, Agenda, Galeri, Surat) tersedia di halaman admin.html untuk laptop/PC.')" class="flex flex-col items-center text-slate-400">
+        <span class="text-lg leading-none">⚙️</span>
+        <span class="text-[10px] font-semibold mt-1">Admin</span>
       </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <script>
-    // KONEKSI DATABASE SUPABASE
     const SUPABASE_URL = "https://cnhnypqgujdntatbnozd.supabase.co";
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNuaG55cHFndWpkbnRhdGJub3pkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NDIzODAsImV4cCI6MjExMzIxODM4MH0.0KYgOE6r0zMismnmE4iVpQC2bKfK2y7KzxMDuy5NyhQ";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNuaG55cHFndWpkbnRhdGJub3pkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk2NzU4NDYsImV4cCI6MjA4NTI1MTg0Nn0.KYgOE6r0zMismnmE4iVpQC2bKfK2y7KzxMDuy5NyhQ";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    async function cekKoneksiDatabase() {
-      const statusEl = document.getElementById('dbStatus');
-      const membersEl = document.getElementById('statMembers');
-      const officersEl = document.getElementById('statOfficers');
-      try {
-        const { count: jmlWarga, error: err1 } = await supabaseClient
-          .from('members')
-          .select('*', { count: 'exact' })
-          .limit(1);
-        if (err1) throw err1;
-
-        const { count: jmlPengurus } = await supabaseClient
-          .from('officers')
-          .select('*', { count: 'exact' })
-          .limit(1);
-
-        membersEl.innerText = jmlWarga || 0;
-        officersEl.innerText = jmlPengurus || 0;
-        statusEl.innerText = "Terhubung";
-        statusEl.className = "font-bold text-xs text-green-600 mt-1.5";
-      } catch (e) {
-        statusEl.innerText = "Error: " + JSON.stringify(e);
-        statusEl.className = "font-bold text-[9px] text-red-600 mt-1 leading-tight break-all";
-      }
-    }
-    cekKoneksiDatabase();
-
-    // Auto-slide banner pengumuman
-    let slideIndex = 0;
-    const container = document.getElementById('bannerContainer');
-    const dots = document.getElementById('bannerDots').children;
-    setInterval(() => {
-      slideIndex = (slideIndex + 1) % 2;
-      container.style.transform = `translateX(-${slideIndex * 100}%)`;
-      for (let i = 0; i < dots.length; i++) {
-        dots[i].className = i === slideIndex ? 'w-2 h-2 rounded-full bg-green-700' : 'w-2 h-2 rounded-full bg-gray-300';
-      }
-    }, 4500);
+    const formatRupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
     function openInfo(title, body) {
       document.getElementById('infoTitle').innerText = title;
       document.getElementById('infoBody').innerHTML = body;
       document.getElementById('infoCard').classList.remove('hidden');
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      document.getElementById('infoCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+
+    async function loadBeranda() {
+      const dbDot = document.getElementById('dbDot');
+      const dbText = document.getElementById('dbStatusText');
+      const dbBadge = document.getElementById('dbStatusBadge');
+
+      try {
+        // 1. Statistik Warga & Pengurus
+        const [{ count: jmlWarga }, { count: jmlPengurus }] = await Promise.all([
+          sb.from('members').select('*', { count: 'exact' }).limit(1),
+          sb.from('officers').select('*', { count: 'exact' }).limit(1)
+        ]);
+        document.getElementById('statMembers').innerText = jmlWarga || 0;
+        document.getElementById('statOfficers').innerText = jmlPengurus || 0;
+
+        // 2. Saldo Kas Real-time
+        const { data: finData } = await sb.from('finances').select('type, amount');
+        let saldo = 0;
+        if (finData) {
+          finData.forEach(item => {
+            if (item.type === 'IN') saldo += Number(item.amount || 0);
+            if (item.type === 'OUT') saldo -= Number(item.amount || 0);
+          });
+        }
+        document.getElementById('saldoKas').innerText = formatRupiah(saldo);
+
+        // 3. Agenda Terdekat & Hitung Mundur
+        const today = new Date().toISOString().split('T')[0];
+        const { data: agendaData } = await sb
+          .from('agendas')
+          .select('*')
+          .gte('event_date', today)
+          .order('event_date', { ascending: true })
+          .limit(1);
+
+        if (agendaData && agendaData.length > 0) {
+          const ag = agendaData[0];
+          const diff = Math.ceil((new Date(ag.event_date) - new Date(today)) / (1000 * 60 * 60 * 24));
+          document.getElementById('agendaTitle').innerText = ag.title;
+          document.getElementById('agendaDate').innerText = ag.location || ag.event_date;
+          document.getElementById('agendaCountdown').innerText = diff === 0 ? "Hari Ini" : `H-${diff}`;
+        } else {
+          document.getElementById('agendaTitle').innerText = "Belum ada agenda";
+          document.getElementById('agendaDate').innerText = "Cek berkala";
+          document.getElementById('agendaCountdown').innerText = "-";
+        }
+
+        // 4. Galeri Foto Otomatis
+        const { data: galData } = await sb.from('galleries').select('*').order('created_at', { ascending: false }).limit(6);
+        const track = document.getElementById('galleryTrack');
+        const dotsWrap = document.getElementById('galleryDots');
+
+        if (galData && galData.length > 0) {
+          track.innerHTML = galData.map(g => `
+            <div class="min-w-full relative h-44">
+              <img src="${g.image_url}" alt="${g.title}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4">
+                <h3 class="text-white text-sm font-bold leading-tight">${g.title}</h3>
+                <p class="text-white/80 text-[11px] mt-0.5 line-clamp-1">${g.caption || ''}</p>
+              </div>
+            </div>
+          `).join('');
+
+          dotsWrap.innerHTML = galData.map((_, i) => `
+            <span class="h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/50'}"></span>
+          `).join('');
+
+          if (galData.length > 1) {
+            let idx = 0;
+            setInterval(() => {
+              idx = (idx + 1) % galData.length;
+              track.style.transform = `translateX(-${idx * 100}%)`;
+              Array.from(dotsWrap.children).forEach((d, i) => {
+                d.className = `h-1.5 rounded-full transition-all duration-300 ${i === idx ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/50'}`;
+              });
+            }, 4000);
+          }
+        }
+
+        dbDot.className = "inline-block w-1.5 h-1.5 rounded-full bg-emerald-500";
+        dbText.innerText = "Real-time";
+        dbBadge.innerText = "Terhubung";
+        dbBadge.className = "text-xs font-bold text-emerald-600 mt-0.5";
+      } catch (e) {
+        dbDot.className = "inline-block w-1.5 h-1.5 rounded-full bg-red-500";
+        dbText.innerText = "Gangguan koneksi";
+        dbBadge.innerText = "Offline";
+        dbBadge.className = "text-xs font-bold text-red-600 mt-0.5";
+      }
+    }
+
+    loadBeranda();
   </script>
 </body>
 </html>
