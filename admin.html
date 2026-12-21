@@ -613,7 +613,7 @@ return monthNames[m] + ' ' + y;
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Keuangan");
-      XLSX.writeFile(wb, `Laporan_Keuangan_PRNU_Kwangkalan_${getPeriodLabel().replace(/\s+/g, '_')}.xlsx`);
+      XLSX.writeFile(wb, 'Laporan_Keuangan_PRNU_Kwangkalan_' + getPeriodLabel().replace(/\s+/g, '_') + '.xlsx');
     }
 
     // === EXPORT PDF ===
@@ -624,7 +624,7 @@ return monthNames[m] + ' ' + y;
       doc.setFontSize(14);
       doc.text('LAPORAN KEUANGAN PRNU KWANGKALAN - KOTA KEDIRI', 14, 15);
       doc.setFontSize(10);
-      doc.text(`Periode: ${getPeriodLabel()}`, 14, 22);
+      doc.text('Periode: ' + getPeriodLabel(), 14, 22);
 
       const body = filteredFinanceRows.map((r, i) => [
         i + 1,
