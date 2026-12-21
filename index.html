@@ -144,12 +144,12 @@
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Profil</span>
           </button>
 
-          <button onclick="openInfo('Struktur Pengurus', 'Data pengurus aktif PRNU Kwangkalan tersinkronisasi langsung dengan Supabase.')" class="icon-tile flex flex-col items-center">
+          <button onclick="openPengurusModal()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-xl shadow-sm">👥</div>
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Pengurus</span>
           </button>
 
-          <button onclick="openInfo('KartaNU Digital', 'Fitur kartu anggota digital warga & kader sedang dalam tahap aktivasi.')" class="icon-tile flex flex-col items-center">
+          <button onclick="openKartanuModal()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-xl shadow-sm">💳</div>
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
           </button>
@@ -236,6 +236,84 @@
     </nav>
   </div>
 
+  <!-- HALAMAN STRUKTUR & PENGURUS ALA LIVIN' (FULLSCREEN MOBILE) -->
+<div id="pengurusModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
+  <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 pt-4 pb-6 shrink-0 rounded-b-3xl shadow-md">
+    <div class="flex items-center justify-between">
+      <button onclick="closePengurusModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <span class="text-sm font-bold tracking-wide">Struktur & Pengurus</span>
+      <div class="w-9"></div>
+    </div>
+    <p class="text-[11px] text-emerald-100 text-center mt-2">PRNU Kwangkalan • Masa Khidmat 2023–2028</p>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 space-y-5">
+    <!-- Bagian Atas: Bagan Struktur Organisasi -->
+    <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-slate-800">Struktur Organisasi</h3>
+        <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Bagan Inti</span>
+      </div>
+      <div id="strukturBagan" class="space-y-3">
+        <p class="text-xs text-center text-slate-400 py-4">Memuat bagan struktur...</p>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah: Daftar Kepengurusan Lengkap -->
+    <div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-bold text-slate-800">Kepengurusan Lengkap</h3>
+        <span id="totalPengurusBadge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 Orang</span>
+      </div>
+      <div class="flex gap-2 mb-3 overflow-x-auto pb-1">
+        <button onclick="filterPengurus('ALL')" id="btnOff-ALL" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#007d34] text-white shrink-0">Semua</button>
+        <button onclick="filterPengurus('Syuriyah')" id="btnOff-Syuriyah" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">Syuriyah</button>
+        <button onclick="filterPengurus('Tanfidziyah')" id="btnOff-Tanfidziyah" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">Tanfidziyah</button>
+      </div>
+      <div id="daftarPengurusList" class="space-y-2.5"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HALAMAN KARTANU DIGITAL ALA MYTELKOMSEL / LIVIN' (FULLSCREEN MOBILE) -->
+<div id="kartanuModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
+  <div class="bg-gradient-to-br from-[#004d20] via-[#007d34] to-[#10b981] text-white px-4 pt-4 pb-6 shrink-0 rounded-b-3xl shadow-md">
+    <div class="flex items-center justify-between">
+      <button onclick="closeKartanuModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <span class="text-sm font-bold tracking-wide">KartaNU & Data Warga</span>
+      <div class="w-9"></div>
+    </div>
+    <div class="mt-3">
+      <input id="searchKartanu" oninput="renderKartanu()" type="text" placeholder="Cari nama, Nomor KTA, atau RT/RW..."
+        class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-800 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-300" />
+    </div>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10 space-y-4">
+    <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-3 flex items-center justify-around text-center">
+      <div>
+        <p class="text-[11px] text-slate-500 font-medium">Total Anggota</p>
+        <p id="statTotalMem" class="text-lg font-extrabold text-[#007d34]">0</p>
+      </div>
+      <div class="h-8 w-px bg-slate-200"></div>
+      <div>
+        <p class="text-[11px] text-slate-500 font-medium">Status Aktif</p>
+        <p id="statAktifMem" class="text-lg font-extrabold text-emerald-600">0</p>
+      </div>
+    </div>
+    <div id="kartanuList" class="space-y-4">
+      <p class="text-xs text-center text-slate-400 py-8">Memuat data KartaNU...</p>
+    </div>
+  </div>
+</div>
 <!-- HALAMAN MUTASI KEUANGAN ALA LIVIN' (FULLSCREEN MOBILE) -->
 <div id="financeModal" class="fixed inset-0 z-50 hidden flex-col bg-gradient-to-b from-[#006622] via-[#007d34] to-[#00923f]">
   <!-- HEADER ATAS -->
@@ -564,6 +642,151 @@ function closeFinanceModal() {
   modal.classList.add('hidden');
   modal.classList.remove('flex');
   document.body.style.overflow = '';
+}
+ // === MODAL PENGURUS & KARTANU ===
+let allOfficersData = [];
+let allMembersData = [];
+
+function openPengurusModal() {
+  const m = document.getElementById('pengurusModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  loadPublicPengurus();
+}
+
+function closePengurusModal() {
+  const m = document.getElementById('pengurusModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function openKartanuModal() {
+  const m = document.getElementById('kartanuModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  loadPublicKartanu();
+}
+
+function closeKartanuModal() {
+  const m = document.getElementById('kartanuModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+async function loadPublicPengurus() {
+  const { data, error } = await sb.from('officers').select('*').order('id', { ascending: true });
+  if (error) return;
+  allOfficersData = data || [];
+  document.getElementById('totalPengurusBadge').innerText = allOfficersData.length + ' Orang';
+
+  const syuriyah = allOfficersData.filter(o => (o.division || '').toLowerCase().includes('syuriyah'));
+  const tanfidziyah = allOfficersData.filter(o => (o.division || '').toLowerCase().includes('tanfidziyah'));
+
+  let baganHTML = '';
+  if (syuriyah.length) {
+    baganHTML +=
+      '<div class="rounded-xl bg-gradient-to-r from-[#005f27] to-[#007d34] p-3 text-white">' +
+        '<p class="text-[10px] uppercase tracking-wider font-bold text-emerald-200 mb-2 text-center">Unsur Syuriyah</p>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+          syuriyah.slice(0, 4).map(o =>
+            '<div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 text-center border border-white/20">' +
+              '<p class="text-[11px] font-bold leading-tight truncate">' + o.name + '</p>' +
+              '<p class="text-[10px] text-emerald-100 mt-0.5">' + o.position + '</p>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+  }
+  if (syuriyah.length && tanfidziyah.length) {
+    baganHTML += '<div class="flex justify-center"><div class="w-0.5 h-4 bg-emerald-400"></div></div>';
+  }
+  if (tanfidziyah.length) {
+    baganHTML +=
+      '<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">' +
+        '<p class="text-[10px] uppercase tracking-wider font-bold text-emerald-800 mb-2 text-center">Unsur Tanfidziyah</p>' +
+        '<div class="grid grid-cols-2 gap-2">' +
+          tanfidziyah.slice(0, 6).map(o =>
+            '<div class="bg-white rounded-lg p-2 text-center shadow-xs border border-emerald-100">' +
+              '<p class="text-[11px] font-bold text-slate-800 leading-tight truncate">' + o.name + '</p>' +
+              '<p class="text-[10px] text-[#007d34] font-semibold mt-0.5">' + o.position + '</p>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+  }
+  document.getElementById('strukturBagan').innerHTML = baganHTML || '<p class="text-xs text-center text-slate-400 py-3">Belum ada data struktur</p>';
+  filterPengurus('ALL');
+}
+
+function filterPengurus(div) {
+  ['ALL', 'Syuriyah', 'Tanfidziyah'].forEach(k => {
+    const btn = document.getElementById('btnOff-' + k);
+    if (!btn) return;
+    btn.className = k === div
+      ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#007d34] text-white shrink-0'
+      : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0';
+  });
+  const list = div === 'ALL'
+    ? allOfficersData
+    : allOfficersData.filter(o => (o.division || '') === div);
+
+  document.getElementById('daftarPengurusList').innerHTML = list.map(o =>
+    '<div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex items-center gap-3">' +
+      '<img src="' + (o.photo_url || 'logo-nu.png') + '" class="w-12 h-12 rounded-full object-cover border-2 border-emerald-500/30 bg-slate-50 p-0.5 shrink-0" />' +
+      '<div class="flex-1 min-w-0">' +
+        '<p class="text-sm font-bold text-slate-800 truncate">' + o.name + '</p>' +
+        '<div class="flex items-center gap-1.5 mt-0.5">' +
+          '<span class="text-[11px] font-bold text-[#007d34]">' + o.position + '</span>' +
+          '<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">' + (o.division || '-') + '</span>' +
+        '</div>' +
+      '</div>' +
+      (o.phone ? '<a href="https://wa.me/' + o.phone.replace(/^0/, '62') + '" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-[#007d34] text-[11px] font-bold shrink-0">WA</a>' : '') +
+    '</div>'
+  ).join('') || '<p class="text-xs text-center text-slate-400 py-6">Tidak ada data pengurus.</p>';
+}
+
+async function loadPublicKartanu() {
+  const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
+  if (error) return;
+  allMembersData = data || [];
+  document.getElementById('statTotalMem').innerText = allMembersData.length;
+  document.getElementById('statAktifMem').innerText = allMembersData.filter(m => (m.status || 'Aktif') === 'Aktif').length;
+  renderKartanu();
+}
+
+function renderKartanu() {
+  const q = (document.getElementById('searchKartanu').value || '').toLowerCase();
+  const rows = allMembersData.filter(m =>
+    (m.full_name || '').toLowerCase().includes(q) ||
+    (m.nia || m.kartanu_no || '').toLowerCase().includes(q) ||
+    (m.rt_rw || '').toLowerCase().includes(q)
+  );
+
+  document.getElementById('kartanuList').innerHTML = rows.map(m =>
+    '<div class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">' +
+      '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] px-4 py-2 flex items-center justify-between text-white">' +
+        '<span class="text-[10px] font-bold tracking-wider uppercase">Kartu Tanda Anggota NU</span>' +
+        '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">' + (m.status || 'Aktif') + '</span>' +
+      '</div>' +
+      '<div class="p-4 flex gap-3 items-start">' +
+        '<div class="flex-1 min-w-0 text-[11px] space-y-1 text-slate-600">' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Nama</span><span class="font-bold text-slate-900 truncate">: ' + (m.full_name || '-') + '</span></div>' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Gender</span><span class="truncate">: ' + (m.gender || '-') + '</span></div>' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">TTL</span><span class="truncate">: ' + (m.birth_place_date || '-') + '</span></div>' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Pekerjaan</span><span class="truncate">: ' + (m.job || '-') + '</span></div>' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">RT / RW</span><span class="truncate">: ' + (m.rt_rw || '-') + '</span></div>' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Alamat</span><span class="line-clamp-2">: ' + (m.address || '-') + '</span></div>' +
+        '</div>' +
+        '<div class="w-24 shrink-0 flex flex-col items-center">' +
+          '<div class="w-24 h-28 rounded-xl border-2 border-emerald-600/30 overflow-hidden bg-slate-100 shadow-xs">' +
+            '<img src="' + (m.photo_url || 'logo-nu.png') + '" class="w-full h-full object-cover" />' +
+          '</div>' +
+          '<p class="text-[9px] text-slate-400 mt-2 uppercase font-semibold">Nomor KTA</p>' +
+          '<p class="text-xs font-mono font-extrabold text-[#007d34]">' + (m.nia || m.kartanu_no || '-') + '</p>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  ).join('') || '<p class="text-xs text-center text-slate-400 py-8">Data anggota tidak ditemukan.</p>';
 }
   </script>
 </body>
