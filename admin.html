@@ -470,16 +470,16 @@ kartanu: 'Buku Induk KartaNU'
     function fmtDateID(d) {
       if (!d) return '-';
       const p = d.split('-');
-      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d;
+      return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d;
     }
 
     function getPeriodLabel() {
       const m = document.getElementById('filterMonth').value;
       const y = document.getElementById('filterYear').value;
       if (m === 'ALL' && y === 'ALL') return 'Semua Periode';
-      if (m !== 'ALL' && y === 'ALL') return `Bulan ${monthNames[m]} (Semua Tahun)`;
-      if (m === 'ALL' && y !== 'ALL') return `Tahun ${y}`;
-      return `${monthNames[m]} ${y}`;
+      if (m !== 'ALL' && y === 'ALL') return 'Bulan ' + monthNames[m] + ' (Semua Tahun)';
+if (m === 'ALL' && y !== 'ALL') return 'Tahun ' + y;
+return monthNames[m] + ' ' + y;
     }
 
     async function loadFinances() {
@@ -491,7 +491,7 @@ kartanu: 'Buku Induk KartaNU'
       const years = [...new Set(financeRows.map(r => (r.transaction_date || r.created_at || '').slice(0, 4)).filter(Boolean))].sort().reverse();
       const ySel = document.getElementById('filterYear');
       const curY = ySel.value;
-      ySel.innerHTML = `<option value="ALL">Semua Tahun</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
+      ySel.innerHTML = '<option value="ALL">Semua Tahun</option>' + years.map(y => '<option value="' + y + '">' + y + '</option>').join('');
       if (years.includes(curY)) ySel.value = curY;
 
       renderFinances();
