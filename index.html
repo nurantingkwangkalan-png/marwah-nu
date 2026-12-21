@@ -11,8 +11,8 @@
     * { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #eef2f6; color: #0f172a; }
     .app-shell { max-width: 440px; margin: 0 auto; min-height: 100vh; background: #f8fafc; position: relative; box-shadow: 0 25px 50px -12px rgba(15,23,42,0.18); padding-bottom: 88px; overflow-x: hidden; }
-    .hero-bg { background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #047857 100%); }
-    .gold-badge { background: linear-gradient(90deg, #b45309, #d97706); }
+    .hero-bg { background: linear-gradient(135deg, #006622 0%, #007d34 60%, #00923f 100%); }
+    .gold-badge { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.30); color: #ffffff; backdrop-filter: blur(4px); }
     .glass-card { background: #ffffff; border: 1px solid rgba(15,23,42,0.06); box-shadow: 0 10px 30px -10px rgba(6,78,59,0.12); }
     .icon-tile { transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .icon-tile:active { transform: scale(0.94); }
@@ -28,7 +28,7 @@
       <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/5 blur-2xl"></div>
       <div class="flex items-center justify-between relative z-10">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-lg border border-amber-300/60 overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-lg border border-white/50 overflow-hidden">
             <img src="logo-nu.png" alt="Logo NU" class="w-full h-full object-contain" />
           </div>
           <div>
@@ -51,7 +51,7 @@
             </p>
           </div>
           <div class="min-w-full pr-2">
-            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-amber-400/25 text-amber-100 px-2 py-0.5 rounded-full mb-1">Agenda Ranting</span>
+            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/20 text-white px-2 py-0.5 rounded-full mb-1">Agenda Ranting</span>
             <p class="text-xs text-emerald-50 leading-relaxed font-medium">
               Pantau jadwal Lailatul Ijtima', kegiatan rutin, serta dokumentasi terbaru ranting di sini.
             </p>
@@ -64,7 +64,7 @@
           </div>
         </div>
         <div id="heroBannerDots" class="flex items-center gap-1.5 mt-2.5">
-          <span class="h-1 w-4 rounded-full bg-amber-400 transition-all duration-300"></span>
+          <span class="h-1 w-4 rounded-full bg-white transition-all duration-300"></span>
           <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
           <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
         </div>
@@ -84,7 +84,7 @@
             Memuat...
           </div>
           <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
-            <span id="dbDot" class="inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span id="dbDot" class="inline-block w-1.5 h-1.5 rounded-full bg-white"></span>
             <span id="dbStatusText">Menghubungkan</span>
           </div>
         </div>
@@ -93,7 +93,7 @@
         <div class="pl-3.5">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
             <span>Agenda Terdekat</span>
-            <span id="agendaCountdown" class="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded-md border border-amber-200/70">...</span>
+            <span id="agendaCountdown" class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border-emerald-200/70">...</span>
           </div>
           <div id="agendaTitle" class="text-[13px] font-bold text-slate-900 mt-1.5 leading-snug line-clamp-1">
             Memuat jadwal...
