@@ -427,7 +427,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.innerText = msg;
-      t.className = `fixed bottom-5 right-5 left-5 sm:left-auto z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white text-center sm:text-left ${isError ? 'bg-rose-700' : 'bg-[#007d34]'}`;
+      t.className = 'fixed bottom-5 right-5 left-5 sm:left-auto z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-semibold text-white text-center sm:text-left ' + (isError ? 'bg-rose-700' : 'bg-[#007d34]');
       setTimeout(() => t.classList.add('hidden'), 3000);
     }
 
@@ -455,7 +455,7 @@ kartanu: 'Buku Induk KartaNU'
 
     async function loadAll() {
       await Promise.all([loadFinances(), loadAgendas(), loadGalleries(), loadOfficers(), loadMembers()]);
-```[cite: 21]
+
     }
 
     let filteredFinanceRows = [];
@@ -642,32 +642,32 @@ return monthNames[m] + ' ' + y;
         body,
         headStyles: { fillColor: [0, 125, 52] }
       });
-      doc.save(`Laporan_Keuangan_PRNU_Kwangkalan_${getPeriodLabel().replace(/\s+/g, '_')}.pdf`);
+      doc.save('Laporan_Keuangan_PRNU_Kwangkalan_' + getPeriodLabel().replace(/\s+/g, '_') + '.pdf');
     }
 
     // === PRINT LAPORAN ===
     function printReport() {
       if (!filteredFinanceRows.length) return showToast('Tidak ada data untuk dicetak', true);
       const w = window.open('', '_blank');
-      const trs = filteredFinanceRows.map((r, i) => `
-        <tr>
-          <td style="text-align:center">${i + 1}</td>
-          <td>${fmtDateID(r.tgl)}</td>
-          <td style="text-align:right">${r.type === 'IN' ? fmtRp(r.amount) : '-'}</td>
-          <td style="text-align:right">${r.type === 'OUT' ? fmtRp(r.amount) : '-'}</td>
-          <td style="text-align:right;font-weight:bold">${fmtRp(r.saldo)}</td>
-          <td>${r.title}</td>
-          <td>${r.pj || '-'}</td>
-        </tr>`).join('');
-      w.document.write(`
-        <html><head><title>Laporan Keuangan PRNU Kwangkalan</title>
-        <style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ccc;padding:8px;font-size:12px}th{background:#007d34;color:#fff}</style>
-        </head><body>
-        <h2 style="margin:0">LAPORAN KEUANGAN PRNU KWANGKALAN</h2>
-        <p style="margin:4px 0">Periode: <b>${getPeriodLabel()}</b></p>
-        <table><thead><tr><th>No</th><th>Tanggal</th><th>Pemasukan</th><th>Pengeluaran</th><th>Saldo</th><th>Keterangan</th><th>PJ</th></tr></thead><tbody>${trs}</tbody></table>
-        <script>window.onload=()=>window.print();<\/script>
-        </body></html>`);
+      const trs = filteredFinanceRows.map((r, i) =>
+        '<tr>' +
+          '<td style="text-align:center">' + (i + 1) + '</td>' +
+          '<td>' + fmtDateID(r.tgl) + '</td>' +
+          '<td style="text-align:right">' + (r.type === 'IN' ? fmtRp(r.amount) : '-') + '</td>' +
+          '<td style="text-align:right">' + (r.type === 'OUT' ? fmtRp(r.amount) : '-') + '</td>' +
+          '<td style="text-align:right;font-weight:bold">' + fmtRp(r.saldo) + '</td>' +
+          '<td>' + r.title + '</td>' +
+          '<td>' + (r.pj || '-') + '</td>' +
+        '</tr>').join('');
+      w.document.write(
+        '<html><head><title>Laporan Keuangan PRNU Kwangkalan</title>' +
+        '<style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ccc;padding:8px;font-size:12px}th{background:#007d34;color:#fff}</style>' +
+        '</head><body>' +
+        '<h2 style="margin:0">LAPORAN KEUANGAN PRNU KWANGKALAN</h2>' +
+        '<p style="margin:4px 0">Periode: <b>' + getPeriodLabel() + '</b></p>' +
+        '<table><thead><tr><th>No</th><th>Tanggal</th><th>Pemasukan</th><th>Pengeluaran</th><th>Saldo</th><th>Keterangan</th><th>PJ</th></tr></thead><tbody>' + trs + '</tbody></table>' +
+        '<script>window.onload=()=>window.print();<\/script>' +
+        '</body></html>');
       w.document.close();
     }
 
@@ -675,17 +675,17 @@ return monthNames[m] + ' ' + y;
       const { data, error } = await sb.from('agendas').select('*').order('event_date', { ascending: true });
       if (error) return showToast('Gagal memuat agenda', true);
       document.getElementById('dashAgendaCount').innerText = (data || []).length;
-      document.getElementById('dashNextAgenda').innerText = (data && data.length > 0) ? `${data[0].title} (${data[0].event_date})` : 'Belum ada agenda';
+      document.getElementById('dashNextAgenda').innerText = (data && data.length > 0) ? data[0].title + ' (' + data[0].event_date + ')' : 'Belum ada agenda';
       const tbody = document.getElementById('agendaTableBody');
-      tbody.innerHTML = (data || []).map(row => `
-        <tr class="hover:bg-slate-50">
-          <td class="px-4 sm:px-5 py-3 font-semibold text-slate-800">${row.title}</td>
-          <td class="px-4 sm:px-5 py-3 text-slate-600">${row.event_date}</td>
-          <td class="px-4 sm:px-5 py-3 text-slate-600">${row.location || '-'}</td>
-          <td class="px-4 sm:px-5 py-3 text-center">
-            <button onclick="deleteItem('agendas', ${row.id})" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
-          </td>
-        </tr>`).join('') || `<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">Belum ada agenda</td></tr>`;
+      tbody.innerHTML = (data || []).map(row =>
+        '<tr class="hover:bg-slate-50">' +
+          '<td class="px-4 sm:px-5 py-3 font-semibold text-slate-800">' + row.title + '</td>' +
+          '<td class="px-4 sm:px-5 py-3 text-slate-600">' + row.event_date + '</td>' +
+          '<td class="px-4 sm:px-5 py-3 text-slate-600">' + (row.location || '-') + '</td>' +
+          '<td class="px-4 sm:px-5 py-3 text-center">' +
+            '<button onclick="deleteItem(\'agendas\', ' + row.id + ')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>' +
+          '</td>' +
+        '</tr>').join('') || '<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">Belum ada agenda</td></tr>';
     }
 
     async function loadGalleries() {
@@ -693,20 +693,20 @@ return monthNames[m] + ' ' + y;
   if (error) return showToast('Gagal memuat galeri', true);
   galleryRows = data || [];
   document.getElementById('dashGalleryCount').innerText = galleryRows.length;
-  document.getElementById('galleryGrid').innerHTML = galleryRows.map(g => `
-    <div class="card overflow-hidden flex flex-col">
-      <img src="${g.image_url}" alt="${g.title}" class="w-full h-40 object-cover bg-slate-100" />
-      <div class="p-4 flex-1 flex flex-col justify-between">
-        <div>
-          <h4 class="font-bold text-slate-900 text-sm">${g.title}</h4>
-          <p class="text-xs text-slate-500 mt-0.5">${g.caption || ''}</p>
-        </div>
-        <div class="mt-3 flex items-center gap-3">
-          <button onclick="editGallery(${g.id})" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>
-          <button onclick="deleteItem('galleries', ${g.id})" class="text-xs font-bold text-rose-600 hover:underline">Hapus Foto</button>
-        </div>
-      </div>
-    </div>`).join('') || `<div class="col-span-full card p-8 text-center text-slate-400 text-sm">Belum ada foto galeri</div>`;
+  document.getElementById('galleryGrid').innerHTML = galleryRows.map(g =>
+        '<div class="card overflow-hidden flex flex-col">' +
+          '<img src="' + g.image_url + '" alt="' + g.title + '" class="w-full h-40 object-cover bg-slate-100" />' +
+          '<div class="p-4 flex-1 flex flex-col justify-between">' +
+            '<div>' +
+              '<h4 class="font-bold text-slate-900 text-sm">' + g.title + '</h4>' +
+              '<p class="text-xs text-slate-500 mt-0.5">' + (g.caption || '') + '</p>' +
+            '</div>' +
+            '<div class="mt-3 flex items-center gap-3">' +
+              '<button onclick="editGallery(' + g.id + ')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+              '<button onclick="deleteItem(\'galleries\', ' + g.id + ')" class="text-xs font-bold text-rose-600 hover:underline">Hapus Foto</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>').join('') || '<div class="col-span-full card p-8 text-center text-slate-400 text-sm">Belum ada foto galeri</div>';
 }
 
     
@@ -760,7 +760,7 @@ async function saveGallery(e) {
   if (file) {
     showToast('Sedang mengunggah foto...');
     const ext = file.name.split('.').pop();
-    const fileName = `foto-${Date.now()}.${ext}`;
+    const fileName = 'foto-' + Date.now() + '.' + ext;
 
     const { error: uploadError } = await sb.storage
       .from('galeri')
@@ -808,7 +808,7 @@ let editingOffId = null, editingMemId = null;
 
 async function uploadToGaleriBucket(file, prefix) {
   const ext = file.name.split('.').pop();
-  const fileName = `${prefix}-${Date.now()}.${ext}`;
+  const fileName = prefix + '-' + Date.now() + '.' + ext;
   const { error: uploadError } = await sb.storage.from('galeri').upload(fileName, file);
   if (uploadError) throw uploadError;
   const { data } = sb.storage.from('galeri').getPublicUrl(fileName);
@@ -820,20 +820,20 @@ async function loadOfficers() {
   const { data, error } = await sb.from('officers').select('*').order('id', { ascending: true });
   if (error) return showToast('Gagal memuat data pengurus', true);
   officerRows = data || [];
-  document.getElementById('officerTableBody').innerHTML = officerRows.map(o => `
-    <tr class="hover:bg-slate-50">
-      <td class="px-4 py-2.5">
-        <img src="${o.photo_url || 'logo-nu.png'}" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />
-      </td>
-      <td class="px-4 py-2.5 font-semibold text-slate-800">${o.name}</td>
-      <td class="px-4 py-2.5 text-emerald-700 font-bold text-xs">${o.position}</td>
-      <td class="px-4 py-2.5 text-slate-500 text-xs">${o.division || '-'}</td>
-      <td class="px-4 py-2.5 text-slate-500 text-xs">${o.phone || o.nia || '-'}</td>
-      <td class="px-4 py-2.5 text-center space-x-2">
-        <button onclick="editOfficer(${o.id})" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>
-        <button onclick="deleteItem('officers', ${o.id})" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
-      </td>
-    </tr>`).join('') || `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data pengurus</td></tr>`;
+  document.getElementById('officerTableBody').innerHTML = officerRows.map(o =>
+        '<tr class="hover:bg-slate-50">' +
+          '<td class="px-4 py-2.5">' +
+            '<img src="' + (o.photo_url || 'logo-nu.png') + '" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />' +
+          '</td>' +
+          '<td class="px-4 py-2.5 font-semibold text-slate-800">' + o.name + '</td>' +
+          '<td class="px-4 py-2.5 text-emerald-700 font-bold text-xs">' + o.position + '</td>' +
+          '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.division || '-') + '</td>' +
+          '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.phone || o.nia || '-') + '</td>' +
+          '<td class="px-4 py-2.5 text-center space-x-2">' +
+            '<button onclick="editOfficer(' + o.id + ')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+            '<button onclick="deleteItem(\'officers\', ' + o.id + ')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+          '</td>' +
+        '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data pengurus</td></tr>';
 }
 
 function editOfficer(id) {
@@ -899,20 +899,20 @@ async function loadMembers() {
   const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
   if (error) return showToast('Gagal memuat buku induk', true);
   memberRows = data || [];
-  document.getElementById('memberTableBody').innerHTML = memberRows.map(m => `
-    <tr class="hover:bg-slate-50">
-      <td class="px-4 py-2.5">
-        <img src="${m.photo_url || 'logo-nu.png'}" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />
-      </td>
-      <td class="px-4 py-2.5 font-mono text-xs font-bold text-slate-700">${m.nia || m.kartanu_no || '-'}</td>
-      <td class="px-4 py-2.5 font-semibold text-slate-800">${m.full_name}</td>
-      <td class="px-4 py-2.5 text-slate-500 text-xs">${m.rt_rw || '-'}</td>
-      <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${m.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${m.status || 'Aktif'}</span></td>
-      <td class="px-4 py-2.5 text-center space-x-2">
-        <button onclick="editMember(${m.id})" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>
-        <button onclick="deleteItem('members', ${m.id})" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
-      </td>
-    </tr>`).join('') || `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data anggota</td></tr>`;
+  document.getElementById('memberTableBody').innerHTML = memberRows.map(m =>
+        '<tr class="hover:bg-slate-50">' +
+          '<td class="px-4 py-2.5">' +
+            '<img src="' + (m.photo_url || 'logo-nu.png') + '" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />' +
+          '</td>' +
+          '<td class="px-4 py-2.5 font-mono text-xs font-bold text-slate-700">' + (m.nia || m.kartanu_no || '-') + '</td>' +
+          '<td class="px-4 py-2.5 font-semibold text-slate-800">' + m.full_name + '</td>' +
+          '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (m.rt_rw || '-') + '</td>' +
+          '<td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (m.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600') + '">' + (m.status || 'Aktif') + '</span></td>' +
+          '<td class="px-4 py-2.5 text-center space-x-2">' +
+            '<button onclick="editMember(' + m.id + ')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+            '<button onclick="deleteItem(\'members\', ' + m.id + ')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+          '</td>' +
+        '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data anggota</td></tr>';
 }
 
 function editMember(id) {
