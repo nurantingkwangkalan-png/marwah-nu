@@ -274,13 +274,18 @@
         <div class="card p-4 sm:p-5">
           <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Tambah Foto Galeri Beranda</h3>
           <form onsubmit="saveGallery(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <input id="galTitle" type="text" required placeholder="Judul Foto Kegiatan" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <input id="galFile" type="file" accept="image/*" required class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <input id="galCaption" type="text" placeholder="Keterangan singkat" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button type="submit" class="md:col-span-3 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
-              Tambahkan ke Galeri Otomatis
-            </button>
-          </form>
+  <input id="galTitle" type="text" required placeholder="Judul Foto Kegiatan" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+  <input id="galFile" type="file" accept="image/*" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+  <input id="galCaption" type="text" placeholder="Keterangan singkat" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+  <div class="md:col-span-3 flex gap-2">
+    <button id="galSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+      Tambahkan ke Galeri Otomatis
+    </button>
+    <button id="galCancelBtn" type="button" onclick="cancelEditGallery()" class="hidden px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+      Batal
+    </button>
+  </div>
+</form>
         </div>
 
         <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
