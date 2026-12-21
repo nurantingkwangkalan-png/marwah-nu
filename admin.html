@@ -533,8 +533,7 @@ return monthNames[m] + ' ' + y;
         const amt = Number(r.amount || 0);
         if (r.type === 'IN') fIn += amt; else fOut += amt;
       });
-      document.getElementById('finSaldoLabel').innerText = `Saldo Akhir: ${fmtRp(totalIn - totalOut)} (${getPeriodLabel()})`;
-
+      document.getElementById('finSaldoLabel').innerText = 'Saldo Akhir: ' + fmtRp(totalIn - totalOut) + ' (' + getPeriodLabel() + ')';
       // Tampilkan terbaru di atas pada tabel
       const displayRows = [...filteredFinanceRows].reverse();
       document.getElementById('financeTableBody').innerHTML = displayRows.map((row, idx) => {
