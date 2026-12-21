@@ -273,9 +273,9 @@
       <section id="tab-galeri" class="hidden space-y-5">
         <div class="card p-4 sm:p-5">
           <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Tambah Foto Galeri Beranda</h3>
-          <form onsubmit="addGallery(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <form onsubmit="saveGallery(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <input id="galTitle" type="text" required placeholder="Judul Foto Kegiatan" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <input id="galUrl" type="url" required placeholder="Link / URL Gambar (https://...)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="galFile" type="file" accept="image/*" required class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
             <input id="galCaption" type="text" placeholder="Keterangan singkat" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
             <button type="submit" class="md:col-span-3 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
               Tambahkan ke Galeri Otomatis
