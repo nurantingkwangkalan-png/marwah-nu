@@ -599,18 +599,41 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
       loadAgendas();
     }
 
-    async function addGallery(e) {
-      e.preventDefault();
-      const { error } = await sb.from('galleries').insert([{
-        title: document.getElementById('galTitle').value,
-        image_url: document.getElementById('galUrl').value,
-        caption: document.getElementById('galCaption').value
-      }]);
-      if (error) return showToast('Gagal menambahkan foto', true);
-      e.target.reset();
-      showToast('Foto galeri berhasil ditambahkan!');
-      loadGalleries();
-    }
+    async function saveGallery(e) {
+  e.preventDefault();
+  const fileInput = document.getElementById('galFile');
+  const file = fileInput.files[0];
+  if (!file) return showToast('Pilih file foto terlebih dahulu!', true);
+
+  showToast('Sedang mengunggah foto...');
+  const ext = file.name.split('.').pop();
+  const fileName = `foto-${Date.now()}.${ext}`;
+
+  // 1. Upload file ke Supabase Storage bucket 'galeri'
+  const { error: uploadError } = await sb.storage
+    .from('galeri')
+    .upload(fileName, file);
+
+  if (uploadError) return showToast('Gagal upload foto: ' + uploadError.message, true);
+
+  // 2. Ambil URL publik permanen
+  const { data: urlData } = sb.storage
+    .from('galeri')
+    .getPublicUrl(fileName);
+
+  // 3. Simpan ke tabel galleries
+  const { error } = await sb.from('galleries').insert([{
+    title: document.getElementById('galTitle').value,
+    image_url: urlData.publicUrl,
+    caption: document.getElementById('galCaption').value
+  }]);
+
+  if (error) return showToast('Gagal menyimpan ke database', true);
+
+  showToast('Foto berhasil diunggah & tampil di aplikasi warga!');
+  e.target.reset();
+  loadGalleries();
+}
 
     async function deleteItem(table, id) {
       if (!confirm('Yakin ingin menghapus data ini?')) return;
