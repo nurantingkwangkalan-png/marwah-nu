@@ -169,7 +169,7 @@
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Program</span>
           </button>
 
-          <button onclick="openInfo('Transparansi Keuangan', 'Saldo kas ranting dihitung otomatis dari seluruh pemasukan & pengeluaran di database.')" class="icon-tile flex flex-col items-center">
+          <button onclick="openFinanceModal()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-yellow-50 border border-yellow-200/70 flex items-center justify-center text-xl shadow-sm">💰</div>
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Keuangan</span>
           </button>
@@ -424,6 +424,147 @@
       });
     }, 4500);
     loadBeranda();
+    let livinAllData = [];
+let selectedLivinMonth = 'ALL';
+const shortMonths = {
+  '01':'Jan','02':'Feb','03':'Mar','04':'Apr','05':'Mei','06':'Jun',
+  '07':'Jul','08':'Agu','09':'Sep','10':'Okt','11':'Nov','12':'Des'
+};
+const fullMonths = [
+  { v: 'ALL', l: 'Semua' },
+  { v: '01', l: 'Januari' }, { v: '02', l: 'Februari' }, { v: '03', l: 'Maret' },
+  { v: '04', l: 'April' }, { v: '05', l: 'Mei' }, { v: '06', l: 'Juni' },
+  { v: '07', l: 'Juli' }, { v: '08', l: 'Agustus' }, { v: '09', l: 'September' },
+  { v: '10', l: 'Oktober' }, { v: '11', l: 'November' }, { v: '12', l: 'Desember' }
+];
+
+function fmtDateLivin(d) {
+  if (!d) return '-';
+  const p = d.split('-');
+  if (p.length !== 3) return d;
+  return `${Number(p[2])} ${shortMonths[p[1]] || p[1]} ${p[0]}`;
+}
+
+function renderMonthTabs() {
+  const bar = document.getElementById('monthTabsBar');
+  bar.innerHTML = fullMonths.map(m => {
+    const active = selectedLivinMonth === m.v;
+    return `<button onclick="selectLivinMonth('${m.v}')" class="py-2.5 text-xs sm:text-sm font-bold border-b-2 transition ${active ? 'text-[#007d34] border-[#007d34]' : 'text-slate-400 border-transparent hover:text-slate-700'}">${m.l}</button>`;
+  }).join('');
+}
+
+function selectLivinMonth(m) {
+  selectedLivinMonth = m;
+  renderMonthTabs();
+  renderLivinList();
+}
+
+async function openFinanceModal() {
+  const modal = document.getElementById('financeModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+
+  const listEl = document.getElementById('modalFinanceList');
+  listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Memuat rincian transaksi...</p>`;
+
+  const { data, error } = await sb
+    .from('finances')
+    .select('*')
+    .order('transaction_date', { ascending: false })
+    .order('id', { ascending: false });
+
+  if (error || !data) {
+    listEl.innerHTML = `<p class="text-center text-xs text-rose-600 py-8">Gagal memuat rincian transaksi.</p>`;
+    return;
+  }
+
+  livinAllData = data.map(r => ({
+    ...r,
+    tgl: r.transaction_date || (r.created_at || '').slice(0, 10)
+  }));
+
+  // Hitung total saldo global
+  let totalIn = 0, totalOut = 0;
+  livinAllData.forEach(r => {
+    const amt = Number(r.amount || 0);
+    if (r.type === 'IN') totalIn += amt; else totalOut += amt;
+  });
+  document.getElementById('modalSaldo').innerText = "Rp " + (totalIn - totalOut).toLocaleString("id-ID");
+  document.getElementById('modalTotalIn').innerText = "Rp " + totalIn.toLocaleString("id-ID");
+  document.getElementById('modalTotalOut').innerText = "Rp " + totalOut.toLocaleString("id-ID");
+
+  // Isi opsi tahun secara dinamis
+  const years = [...new Set(livinAllData.map(r => r.tgl.slice(0, 4)).filter(Boolean))].sort().reverse();
+  const ySel = document.getElementById('modalYearSelect');
+  ySel.innerHTML = `<option value="ALL">Semua Thn</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
+
+  selectedLivinMonth = 'ALL';
+  renderMonthTabs();
+  renderLivinList();
+}
+
+function renderLivinList() {
+  const listEl = document.getElementById('modalFinanceList');
+  const y = document.getElementById('modalYearSelect').value;
+  const q = (document.getElementById('modalSearchInput').value || '').toLowerCase();
+
+  const filtered = livinAllData.filter(r => {
+    const matchY = y === 'ALL' || r.tgl.slice(0, 4) === y;
+    const matchM = selectedLivinMonth === 'ALL' || r.tgl.slice(5, 7) === selectedLivinMonth;
+    const matchQ = !q || (r.title || '').toLowerCase().includes(q) || (r.pj || '').toLowerCase().includes(q);
+    return matchY && matchM && matchQ;
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-10">Tidak ada transaksi pada periode ini.</p>`;
+    return;
+  }
+
+  // Kelompokkan per tanggal (seperti Livin' Mandiri)
+  const groups = {};
+  filtered.forEach(r => {
+    if (!groups[r.tgl]) groups[r.tgl] = [];
+    groups[r.tgl].push(r);
+  });
+
+  listEl.innerHTML = Object.keys(groups).map(tgl => {
+    const items = groups[tgl].map(r => {
+      const isIn = r.type === 'IN';
+      const amt = Number(r.amount || 0).toLocaleString("id-ID");
+      return `
+        <div class="flex items-start justify-between gap-3 py-3 border-b border-slate-100 last:border-b-0">
+          <div class="flex items-start gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center font-bold text-sm ${isIn ? 'bg-emerald-50 text-[#007d34]' : 'bg-slate-100 text-slate-700'}">
+              ${isIn ? '↓' : '↑'}
+            </div>
+            <div class="min-w-0">
+              <p class="text-[13px] font-bold text-slate-900 leading-snug">${r.title}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">${isIn ? 'Pemasukan Kas' : 'Pengeluaran Kas'} • PJ: ${r.pj || '-'}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-[13px] font-extrabold ${isIn ? 'text-[#007d34]' : 'text-slate-900'}">
+              ${isIn ? '+' : '-'} Rp ${amt}
+            </p>
+          </div>
+        </div>`;
+    }).join('');
+
+    return `
+      <div>
+        <p class="text-[11px] font-bold text-slate-400 mb-1">${fmtDateLivin(tgl)}</p>
+        <div>${items}</div>
+      </div>`;
+  }).join('');
+}
+
+function closeFinanceModal() {
+  const modal = document.getElementById('financeModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
   </script>
 </body>
 </html>
