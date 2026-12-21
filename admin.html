@@ -6,6 +6,9 @@
   <title>Admin Dashboard — MARWAH NU</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -148,36 +151,82 @@
         </div>
       </section>
 
-      <!-- TAB 2: KEUANGAN -->
+      <!-- TAB 2: KEUANGAN LENGKAP -->
       <section id="tab-keuangan" class="hidden space-y-5">
         <div class="card p-4 sm:p-5">
-          <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Tambah Transaksi Kas</h3>
-          <form onsubmit="addFinance(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <input id="finTitle" type="text" required placeholder="Keterangan (mis: Infaq Lailatul Ijtima')" class="sm:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="finFormTitle" class="font-extrabold text-slate-900 text-sm sm:text-base">Tambah Transaksi Kas</h3>
+            <button type="button" id="finCancelBtn" onclick="cancelEditFinance()" class="hidden text-xs font-bold text-slate-500 hover:text-slate-800 px-3 py-1 rounded-lg bg-slate-100">Batal Edit</button>
+          </div>
+          <form onsubmit="saveFinance(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input id="finDate" type="date" required class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <input id="finTitle" type="text" required placeholder="Keterangan (mis: Infaq Rabu Legi)" class="sm:col-span-2 lg:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
             <select id="finType" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 bg-white">
               <option value="IN">Pemasukan (+)</option>
               <option value="OUT">Pengeluaran (-)</option>
             </select>
             <input id="finAmount" type="number" required min="1" placeholder="Nominal (Rp)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button type="submit" class="sm:col-span-2 lg:col-span-4 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+            <input id="finPj" type="text" required placeholder="Penanggung Jawab (PJ)" class="sm:col-span-2 lg:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <button id="finSubmitBtn" type="submit" class="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
               Simpan Transaksi Kas
             </button>
           </form>
         </div>
 
-        <div class="card overflow-hidden">
-          <div class="px-4 sm:px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <!-- FILTER BULAN, TAHUN & EXPORT -->
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Bulan</label>
+                <select id="filterMonth" onchange="renderFinances()" class="px-3 py-2 text-xs font-semibold border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="ALL">Semua Bulan</option>
+                  <option value="01">Januari</option>
+                  <option value="02">Februari</option>
+                  <option value="03">Maret</option>
+                  <option value="04">April</option>
+                  <option value="05">Mei</option>
+                  <option value="06">Juni</option>
+                  <option value="07">Juli</option>
+                  <option value="08">Agustus</option>
+                  <option value="09">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tahun</label>
+                <select id="filterYear" onchange="renderFinances()" class="px-3 py-2 text-xs font-semibold border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="ALL">Semua Tahun</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="exportExcel()" class="px-3 py-2 text-xs font-bold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">Excel</button>
+              <button onclick="exportPDF()" class="px-3 py-2 text-xs font-bold rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">PDF</button>
+              <button onclick="printReport()" class="px-3 py-2 text-xs font-bold rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">Print</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <h3 class="font-bold text-slate-900 text-sm sm:text-base">Riwayat Kas Ranting</h3>
             <span id="finSaldoLabel" class="text-xs font-extrabold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Saldo: Rp 0</span>
           </div>
+
           <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left min-w-[500px]">
-              <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+            <table class="w-full text-sm text-left min-w-[780px]">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
                 <tr>
-                  <th class="px-4 sm:px-5 py-3">Keterangan</th>
-                  <th class="px-4 sm:px-5 py-3">Jenis</th>
-                  <th class="px-4 sm:px-5 py-3 text-right">Nominal</th>
-                  <th class="px-4 sm:px-5 py-3 text-center">Aksi</th>
+                  <th class="px-3 py-3 text-center">No</th>
+                  <th class="px-3 py-3">Tanggal</th>
+                  <th class="px-3 py-3 text-right">Pemasukan</th>
+                  <th class="px-3 py-3 text-right">Pengeluaran</th>
+                  <th class="px-3 py-3 text-right">Saldo</th>
+                  <th class="px-3 py-3">Keterangan</th>
+                  <th class="px-3 py-3">PJ</th>
+                  <th class="px-3 py-3 text-center">Aksi</th>
                 </tr>
               </thead>
               <tbody id="financeTableBody" class="divide-y divide-slate-100"></tbody>
@@ -284,34 +333,220 @@
       await Promise.all([loadFinances(), loadAgendas(), loadGalleries()]);
     }
 
-    async function loadFinances() {
-      const { data, error } = await sb.from('finances').select('*').order('created_at', { ascending: false });
-      if (error) return showToast('Gagal memuat data keuangan', true);
-      let totalIn = 0, totalOut = 0;
-      const tbody = document.getElementById('financeTableBody');
-      tbody.innerHTML = (data || []).map(row => {
-        const amt = Number(row.amount || 0);
-        if (row.type === 'IN') totalIn += amt; else totalOut += amt;
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-4 sm:px-5 py-3 font-medium text-slate-800">${row.title}</td>
-            <td class="px-4 sm:px-5 py-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${row.type === 'IN' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
-                ${row.type === 'IN' ? 'Masuk' : 'Keluar'}
-              </span>
-            </td>
-            <td class="px-4 sm:px-5 py-3 text-right font-bold ${row.type === 'IN' ? 'text-emerald-800' : 'text-rose-700'}">${fmtRp(amt)}</td>
-            <td class="px-4 sm:px-5 py-3 text-center">
-              <button onclick="deleteItem('finances', ${row.id})" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
-            </td>
-          </tr>`;
-      }).join('') || `<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">Belum ada data transaksi</td></tr>`;
+    let filteredFinanceRows = [];
+    const monthNames = {
+      '01':'Januari','02':'Februari','03':'Maret','04':'April','05':'Mei','06':'Juni',
+      '07':'Juli','08':'Agustus','09':'September','10':'Oktober','11':'November','12':'Desember'
+    };
 
-      const saldo = totalIn - totalOut;
-      document.getElementById('dashSaldo').innerText = fmtRp(saldo);
+    // Set default tanggal hari ini pada form
+    document.getElementById('finDate').value = new Date().toISOString().split('T')[0];
+
+    function fmtDateID(d) {
+      if (!d) return '-';
+      const p = d.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d;
+    }
+
+    function getPeriodLabel() {
+      const m = document.getElementById('filterMonth').value;
+      const y = document.getElementById('filterYear').value;
+      if (m === 'ALL' && y === 'ALL') return 'Semua Periode';
+      if (m !== 'ALL' && y === 'ALL') return `Bulan ${monthNames[m]} (Semua Tahun)`;
+      if (m === 'ALL' && y !== 'ALL') return `Tahun ${y}`;
+      return `${monthNames[m]} ${y}`;
+    }
+
+    async function loadFinances() {
+      const { data, error } = await sb.from('finances').select('*').order('transaction_date', { ascending: true }).order('id', { ascending: true });
+      if (error) return showToast('Gagal memuat data keuangan', true);
+      financeRows = data || [];
+
+      // Isi opsi tahun secara dinamis
+      const years = [...new Set(financeRows.map(r => (r.transaction_date || r.created_at || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+      const ySel = document.getElementById('filterYear');
+      const curY = ySel.value;
+      ySel.innerHTML = `<option value="ALL">Semua Tahun</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
+      if (years.includes(curY)) ySel.value = curY;
+
+      renderFinances();
+    }
+
+    function renderFinances() {
+      const m = document.getElementById('filterMonth').value;
+      const y = document.getElementById('filterYear').value;
+
+      // Hitung saldo berjalan dari awal sampai akhir
+      let running = 0;
+      const withSaldo = financeRows.map(r => {
+        const amt = Number(r.amount || 0);
+        if (r.type === 'IN') running += amt; else running -= amt;
+        const tgl = (r.transaction_date || (r.created_at || '').slice(0, 10));
+        return { ...r, tgl, saldo: running };
+      });
+
+      // Terapkan filter bulan & tahun
+      filteredFinanceRows = withSaldo.filter(r => {
+        const ry = r.tgl.slice(0, 4);
+        const rm = r.tgl.slice(5, 7);
+        return (y === 'ALL' || ry === y) && (m === 'ALL' || rm === m);
+      });
+
+      // Hitung ringkasan total global untuk Dashboard
+      let totalIn = 0, totalOut = 0;
+      financeRows.forEach(r => {
+        const amt = Number(r.amount || 0);
+        if (r.type === 'IN') totalIn += amt; else totalOut += amt;
+      });
+      document.getElementById('dashSaldo').innerText = fmtRp(totalIn - totalOut);
       document.getElementById('dashTotalIn').innerText = fmtRp(totalIn);
       document.getElementById('dashTotalOut').innerText = fmtRp(totalOut);
-      document.getElementById('finSaldoLabel').innerText = 'Saldo: ' + fmtRp(saldo);
+
+      // Hitung saldo periode terfilter
+      let fIn = 0, fOut = 0;
+      filteredFinanceRows.forEach(r => {
+        const amt = Number(r.amount || 0);
+        if (r.type === 'IN') fIn += amt; else fOut += amt;
+      });
+      document.getElementById('finSaldoLabel').innerText = `Saldo Akhir: ${fmtRp(totalIn - totalOut)} (${getPeriodLabel()})`;
+
+      // Tampilkan terbaru di atas pada tabel
+      const displayRows = [...filteredFinanceRows].reverse();
+      document.getElementById('financeTableBody').innerHTML = displayRows.map((row, idx) => {
+        const amt = Number(row.amount || 0);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-3 text-center text-slate-500">${idx + 1}</td>
+            <td class="px-3 py-3 text-slate-700 whitespace-nowrap">${fmtDateID(row.tgl)}</td>
+            <td class="px-3 py-3 text-right font-semibold text-emerald-700">${row.type === 'IN' ? fmtRp(amt) : ''}</td>
+            <td class="px-3 py-3 text-right font-semibold text-rose-700">${row.type === 'OUT' ? fmtRp(amt) : ''}</td>
+            <td class="px-3 py-3 text-right font-extrabold text-slate-900">${fmtRp(row.saldo)}</td>
+            <td class="px-3 py-3 font-medium text-slate-800">${row.title}</td>
+            <td class="px-3 py-3 text-slate-600">${row.pj || '-'}</td>
+            <td class="px-3 py-3 text-center space-x-2 whitespace-nowrap">
+              <button onclick="startEditFinance(${row.id})" class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded-lg hover:bg-amber-100">Edit</button>
+              <button onclick="deleteItem('finances', ${row.id})" class="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg hover:bg-rose-100">Hapus</button>
+            </td>
+          </tr>`;
+      }).join('') || `<tr><td colspan="8" class="px-5 py-6 text-center text-slate-400">Tidak ada transaksi pada periode ini</td></tr>`;
+    }
+
+    function startEditFinance(id) {
+      const row = financeRows.find(r => r.id === id);
+      if (!row) return;
+      editingFinId = id;
+      document.getElementById('finDate').value = row.transaction_date || (row.created_at || '').slice(0, 10);
+      document.getElementById('finTitle').value = row.title;
+      document.getElementById('finType').value = row.type;
+      document.getElementById('finAmount').value = row.amount;
+      document.getElementById('finPj').value = row.pj || '';
+      document.getElementById('finFormTitle').innerText = 'Edit Transaksi Kas';
+      document.getElementById('finSubmitBtn').innerText = 'Simpan Perubahan';
+      document.getElementById('finCancelBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditFinance() {
+      editingFinId = null;
+      document.getElementById('finDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('finTitle').value = '';
+      document.getElementById('finType').value = 'IN';
+      document.getElementById('finAmount').value = '';
+      document.getElementById('finPj').value = '';
+      document.getElementById('finFormTitle').innerText = 'Tambah Transaksi Kas';
+      document.getElementById('finSubmitBtn').innerText = 'Simpan Transaksi Kas';
+      document.getElementById('finCancelBtn').classList.add('hidden');
+    }
+
+    async function saveFinance(e) {
+      e.preventDefault();
+      const payload = {
+        transaction_date: document.getElementById('finDate').value,
+        title: document.getElementById('finTitle').value,
+        type: document.getElementById('finType').value,
+        amount: Number(document.getElementById('finAmount').value),
+        pj: document.getElementById('finPj').value
+      };
+      const { error } = editingFinId
+        ? await sb.from('finances').update(payload).eq('id', editingFinId)
+        : await sb.from('finances').insert([payload]);
+      if (error) return showToast('Gagal menyimpan transaksi', true);
+      showToast(editingFinId ? 'Transaksi berhasil diperbarui!' : 'Transaksi kas berhasil disimpan!');
+      cancelEditFinance();
+      loadFinances();
+    }
+
+    // === EXPORT EXCEL ===
+    function exportExcel() {
+      if (!filteredFinanceRows.length) return showToast('Tidak ada data untuk diekspor', true);
+      const rows = filteredFinanceRows.map((r, i) => ({
+        No: i + 1,
+        Tanggal: fmtDateID(r.tgl),
+        Pemasukan: r.type === 'IN' ? Number(r.amount) : 0,
+        Pengeluaran: r.type === 'OUT' ? Number(r.amount) : 0,
+        Saldo: r.saldo,
+        Keterangan: r.title,
+        PJ: r.pj || '-'
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Keuangan");
+      XLSX.writeFile(wb, `Laporan_Keuangan_PRNU_Kwangkalan_${getPeriodLabel().replace(/\s+/g, '_')}.xlsx`);
+    }
+
+    // === EXPORT PDF ===
+    function exportPDF() {
+      if (!filteredFinanceRows.length) return showToast('Tidak ada data untuk diekspor', true);
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('landscape');
+      doc.setFontSize(14);
+      doc.text('LAPORAN KEUANGAN PRNU KWANGKALAN - KOTA KEDIRI', 14, 15);
+      doc.setFontSize(10);
+      doc.text(`Periode: ${getPeriodLabel()}`, 14, 22);
+
+      const body = filteredFinanceRows.map((r, i) => [
+        i + 1,
+        fmtDateID(r.tgl),
+        r.type === 'IN' ? fmtRp(r.amount) : '-',
+        r.type === 'OUT' ? fmtRp(r.amount) : '-',
+        fmtRp(r.saldo),
+        r.title,
+        r.pj || '-'
+      ]);
+
+      doc.autoTable({
+        startY: 28,
+        head: [['No', 'Tanggal', 'Pemasukan', 'Pengeluaran', 'Saldo', 'Keterangan', 'PJ']],
+        body,
+        headStyles: { fillColor: [0, 125, 52] }
+      });
+      doc.save(`Laporan_Keuangan_PRNU_Kwangkalan_${getPeriodLabel().replace(/\s+/g, '_')}.pdf`);
+    }
+
+    // === PRINT LAPORAN ===
+    function printReport() {
+      if (!filteredFinanceRows.length) return showToast('Tidak ada data untuk dicetak', true);
+      const w = window.open('', '_blank');
+      const trs = filteredFinanceRows.map((r, i) => `
+        <tr>
+          <td style="text-align:center">${i + 1}</td>
+          <td>${fmtDateID(r.tgl)}</td>
+          <td style="text-align:right">${r.type === 'IN' ? fmtRp(r.amount) : '-'}</td>
+          <td style="text-align:right">${r.type === 'OUT' ? fmtRp(r.amount) : '-'}</td>
+          <td style="text-align:right;font-weight:bold">${fmtRp(r.saldo)}</td>
+          <td>${r.title}</td>
+          <td>${r.pj || '-'}</td>
+        </tr>`).join('');
+      w.document.write(`
+        <html><head><title>Laporan Keuangan PRNU Kwangkalan</title>
+        <style>body{font-family:Arial,sans-serif;padding:24px}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ccc;padding:8px;font-size:12px}th{background:#007d34;color:#fff}</style>
+        </head><body>
+        <h2 style="margin:0">LAPORAN KEUANGAN PRNU KWANGKALAN</h2>
+        <p style="margin:4px 0">Periode: <b>${getPeriodLabel()}</b></p>
+        <table><thead><tr><th>No</th><th>Tanggal</th><th>Pemasukan</th><th>Pengeluaran</th><th>Saldo</th><th>Keterangan</th><th>PJ</th></tr></thead><tbody>${trs}</tbody></table>
+        <script>window.onload=()=>window.print();<\/script>
+        </body></html>`);
+      w.document.close();
     }
 
     async function loadAgendas() {
@@ -348,19 +583,7 @@
         </div>`).join('') || `<div class="col-span-full card p-8 text-center text-slate-400 text-sm">Belum ada foto galeri</div>`;
     }
 
-    async function addFinance(e) {
-      e.preventDefault();
-      const { error } = await sb.from('finances').insert([{
-        title: document.getElementById('finTitle').value,
-        type: document.getElementById('finType').value,
-        amount: Number(document.getElementById('finAmount').value)
-      }]);
-      if (error) return showToast('Gagal menyimpan transaksi', true);
-      e.target.reset();
-      showToast('Transaksi kas berhasil disimpan!');
-      loadFinances();
-    }
-
+    
     async function addAgenda(e) {
       e.preventDefault();
       const { error } = await sb.from('agendas').insert([{
