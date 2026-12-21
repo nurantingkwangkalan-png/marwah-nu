@@ -60,6 +60,12 @@
       <button onclick="switchTab('galeri')" id="nav-galeri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
         <span>🖼️</span> Galeri Foto
       </button>
+      <button onclick="switchTab('pengurus')" id="nav-pengurus" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+    <span>👥</span> Pengurus Ranting
+  </button>
+  <button onclick="switchTab('kartanu')" id="nav-kartanu" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+    <span>🪪</span> KartaNU / Buku Induk
+  </button>
     </nav>
 
     <div class="p-3 border-t border-slate-100">
@@ -317,7 +323,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-      ['dashboard', 'keuangan', 'agenda', 'galeri'].forEach(t => {
+      ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
         document.getElementById('nav-' + t).classList.toggle('active', t === name);
       });
@@ -325,7 +331,9 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
         dashboard: 'Dashboard Ringkasan',
         keuangan: 'Manajemen Keuangan Kas',
         agenda: 'Manajemen Agenda Kegiatan',
-        galeri: 'Manajemen Galeri Foto'
+        galeri: 'Manajemen Galeri Foto',
+pengurus: 'Manajemen Pengurus Ranting',
+kartanu: 'Buku Induk KartaNU'
       };
       document.getElementById('pageTitle').innerText = titles[name];
 
@@ -337,7 +345,8 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     async function loadAll() {
-      await Promise.all([loadFinances(), loadAgendas(), loadGalleries()]);
+      await Promise.all([loadFinances(), loadAgendas(), loadGalleries(), loadOfficers(), loadMembers()]);
+```[cite: 21]
     }
 
     let filteredFinanceRows = [];
