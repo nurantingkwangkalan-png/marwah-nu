@@ -806,6 +806,187 @@ async function saveGallery(e) {
       loadAll();
     }
 
+    let officerRows = [], memberRows = [];
+let editingOffId = null, editingMemId = null;
+
+async function uploadToGaleriBucket(file, prefix) {
+  const ext = file.name.split('.').pop();
+  const fileName = `${prefix}-${Date.now()}.${ext}`;
+  const { error: uploadError } = await sb.storage.from('galeri').upload(fileName, file);
+  if (uploadError) throw uploadError;
+  const { data } = sb.storage.from('galeri').getPublicUrl(fileName);
+  return data.publicUrl;
+}
+
+// --- PENGURUS ---
+async function loadOfficers() {
+  const { data, error } = await sb.from('officers').select('*').order('id', { ascending: true });
+  if (error) return showToast('Gagal memuat data pengurus', true);
+  officerRows = data || [];
+  document.getElementById('officerTableBody').innerHTML = officerRows.map(o => `
+    <tr class="hover:bg-slate-50">
+      <td class="px-4 py-2.5">
+        <img src="${o.photo_url || 'logo-nu.png'}" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />
+      </td>
+      <td class="px-4 py-2.5 font-semibold text-slate-800">${o.name}</td>
+      <td class="px-4 py-2.5 text-emerald-700 font-bold text-xs">${o.position}</td>
+      <td class="px-4 py-2.5 text-slate-500 text-xs">${o.division || '-'}</td>
+      <td class="px-4 py-2.5 text-slate-500 text-xs">${o.phone || o.nia || '-'}</td>
+      <td class="px-4 py-2.5 text-center space-x-2">
+        <button onclick="editOfficer(${o.id})" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>
+        <button onclick="deleteItem('officers', ${o.id})" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data pengurus</td></tr>`;
+}
+
+function editOfficer(id) {
+  const o = officerRows.find(r => r.id === id);
+  if (!o) return;
+  editingOffId = id;
+  document.getElementById('offName').value = o.name || '';
+  document.getElementById('offPosition').value = o.position || '';
+  document.getElementById('offDivision').value = o.division || 'Syuriyah';
+  document.getElementById('offNia').value = o.nia || '';
+  document.getElementById('offPhone').value = o.phone || '';
+  document.getElementById('offFile').value = '';
+  document.getElementById('offSubmitBtn').innerText = 'Simpan Perubahan Pengurus';
+  document.getElementById('offCancelBtn').classList.remove('hidden');
+  document.getElementById('tab-pengurus').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelEditOfficer() {
+  editingOffId = null;
+  document.getElementById('offName').value = '';
+  document.getElementById('offPosition').value = '';
+  document.getElementById('offNia').value = '';
+  document.getElementById('offPhone').value = '';
+  document.getElementById('offFile').value = '';
+  document.getElementById('offSubmitBtn').innerText = 'Simpan Data Pengurus';
+  document.getElementById('offCancelBtn').classList.add('hidden');
+}
+
+async function saveOfficer(e) {
+  e.preventDefault();
+  const file = document.getElementById('offFile').files[0];
+  let photoUrl = null;
+  if (file) {
+    try {
+      showToast('Mengunggah foto pengurus...');
+      photoUrl = await uploadToGaleriBucket(file, 'pengurus');
+    } catch (err) {
+      return showToast('Gagal upload foto: ' + err.message, true);
+    }
+  }
+  const payload = {
+    name: document.getElementById('offName').value,
+    position: document.getElementById('offPosition').value,
+    division: document.getElementById('offDivision').value,
+    nia: document.getElementById('offNia').value,
+    phone: document.getElementById('offPhone').value,
+    period: '2023–2028'
+  };
+  if (photoUrl) payload.photo_url = photoUrl;
+
+  const { error } = editingOffId
+    ? await sb.from('officers').update(payload).eq('id', editingOffId)
+    : await sb.from('officers').insert([payload]);
+
+  if (error) return showToast('Gagal menyimpan pengurus', true);
+  showToast(editingOffId ? 'Data pengurus diperbarui!' : 'Pengurus ditambahkan!');
+  cancelEditOfficer();
+  loadOfficers();
+}
+
+// --- KARTANU / BUKU INDUK ---
+async function loadMembers() {
+  const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
+  if (error) return showToast('Gagal memuat buku induk', true);
+  memberRows = data || [];
+  document.getElementById('memberTableBody').innerHTML = memberRows.map(m => `
+    <tr class="hover:bg-slate-50">
+      <td class="px-4 py-2.5">
+        <img src="${m.photo_url || 'logo-nu.png'}" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />
+      </td>
+      <td class="px-4 py-2.5 font-mono text-xs font-bold text-slate-700">${m.nia || m.kartanu_no || '-'}</td>
+      <td class="px-4 py-2.5 font-semibold text-slate-800">${m.full_name}</td>
+      <td class="px-4 py-2.5 text-slate-500 text-xs">${m.rt_rw || '-'}</td>
+      <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${m.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${m.status || 'Aktif'}</span></td>
+      <td class="px-4 py-2.5 text-center space-x-2">
+        <button onclick="editMember(${m.id})" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>
+        <button onclick="deleteItem('members', ${m.id})" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data anggota</td></tr>`;
+}
+
+function editMember(id) {
+  const m = memberRows.find(r => r.id === id);
+  if (!m) return;
+  editingMemId = id;
+  document.getElementById('memNia').value = m.nia || m.kartanu_no || '';
+  document.getElementById('memName').value = m.full_name || '';
+  document.getElementById('memGender').value = m.gender || 'Laki-laki';
+  document.getElementById('memTtl').value = m.birth_place_date || '';
+  document.getElementById('memRtRw').value = m.rt_rw || '';
+  document.getElementById('memPhone').value = m.phone || '';
+  document.getElementById('memAddress').value = m.address || '';
+  document.getElementById('memJob').value = m.job || '';
+  document.getElementById('memStatus').value = m.status || 'Aktif';
+  document.getElementById('memFile').value = '';
+  document.getElementById('memSubmitBtn').innerText = 'Simpan Perubahan Anggota';
+  document.getElementById('memCancelBtn').classList.remove('hidden');
+  document.getElementById('tab-kartanu').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelEditMember() {
+  editingMemId = null;
+  document.getElementById('memNia').value = '';
+  document.getElementById('memName').value = '';
+  document.getElementById('memTtl').value = '';
+  document.getElementById('memRtRw').value = '';
+  document.getElementById('memPhone').value = '';
+  document.getElementById('memAddress').value = '';
+  document.getElementById('memJob').value = '';
+  document.getElementById('memFile').value = '';
+  document.getElementById('memSubmitBtn').innerText = 'Simpan ke Buku Induk';
+  document.getElementById('memCancelBtn').classList.add('hidden');
+}
+
+async function saveMember(e) {
+  e.preventDefault();
+  const file = document.getElementById('memFile').files[0];
+  let photoUrl = null;
+  if (file) {
+    try {
+      showToast('Mengunggah foto anggota...');
+      photoUrl = await uploadToGaleriBucket(file, 'kartanu');
+    } catch (err) {
+      return showToast('Gagal upload foto: ' + err.message, true);
+    }
+  }
+  const niaVal = document.getElementById('memNia').value;
+  const payload = {
+    nia: niaVal,
+    kartanu_no: niaVal, // NIA = No. KartaNU
+    full_name: document.getElementById('memName').value,
+    gender: document.getElementById('memGender').value,
+    birth_place_date: document.getElementById('memTtl').value,
+    rt_rw: document.getElementById('memRtRw').value,
+    phone: document.getElementById('memPhone').value,
+    address: document.getElementById('memAddress').value,
+    job: document.getElementById('memJob').value,
+    status: document.getElementById('memStatus').value
+  };
+  if (photoUrl) payload.photo_url = photoUrl;
+
+  const { error } = editingMemId
+    ? await sb.from('members').update(payload).eq('id', editingMemId)
+    : await sb.from('members').insert([payload]);
+
+  if (error) return showToast('Gagal menyimpan anggota', true);
+  showToast(editingMemId ? 'Data anggota diperbarui!' : 'Anggota ditambahkan ke Buku Induk!');
+  cancelEditMember();
+  loadMembers();
+}
     loadAll();
   </script>
 </body>
