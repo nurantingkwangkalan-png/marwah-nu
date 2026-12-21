@@ -294,6 +294,8 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    let financeRows = [], agendaRows = [], galleryRows = [];
+let editingFinId = null, editingAgId = null, editingGalId = null;
 
     function toggleSidebar() {
       const sbEl = document.getElementById('sidebar');
