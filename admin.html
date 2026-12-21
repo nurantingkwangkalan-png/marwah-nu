@@ -552,7 +552,7 @@ return monthNames[m] + ' ' + y;
       '</td>' +
     '</tr>';
   }).join('') || '<tr><td colspan="8" class="px-5 py-6 text-center text-slate-400">Tidak ada transaksi pada periode ini</td></tr>';
-
+}
     function startEditFinance(id) {
       const row = financeRows.find(r => r.id === id);
       if (!row) return;
@@ -984,7 +984,7 @@ async function saveMember(e) {
   cancelEditMember();
   loadMembers();
 }
-}      
+      
     loadAll();
   </script>
 </body>
