@@ -296,6 +296,115 @@
 
         <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
+      <!-- TAB 5: PENGURUS RANTING -->
+<section id="tab-pengurus" class="hidden space-y-5">
+  <div class="card p-4 sm:p-5">
+    <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Kelola Data Pengurus PRNU Kwangkalan</h3>
+    <form onsubmit="saveOfficer(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <input id="offName" type="text" required placeholder="Nama Lengkap (beserta gelar)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <select id="offPosition" required class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="">-- Pilih Jabatan --</option>
+        <option value="Rais">Rais</option>
+        <option value="Wakil Rais">Wakil Rais</option>
+        <option value="Katib">Katib</option>
+        <option value="Wakil Katib">Wakil Katib</option>
+        <option value="A'wan">A'wan</option>
+        <option value="Ketua">Ketua</option>
+        <option value="Wakil Ketua">Wakil Ketua</option>
+        <option value="Sekretaris">Sekretaris</option>
+        <option value="Wakil Sekretaris">Wakil Sekretaris</option>
+        <option value="Bendahara">Bendahara</option>
+        <option value="Wakil Bendahara">Wakil Bendahara</option>
+      </select>
+      <select id="offDivision" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="Syuriyah">Syuriyah</option>
+        <option value="Tanfidziyah">Tanfidziyah</option>
+      </select>
+      <input id="offNia" type="text" placeholder="NIA / No. KartaNU (opsional)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="offPhone" type="text" placeholder="No. HP / WA (opsional)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="offFile" type="file" accept="image/*" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <div class="md:col-span-3 flex gap-2">
+        <button id="offSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+          Simpan Data Pengurus
+        </button>
+        <button id="offCancelBtn" type="button" onclick="cancelEditOfficer()" class="hidden px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+          <tr>
+            <th class="px-4 py-3">Foto</th>
+            <th class="px-4 py-3">Nama Lengkap</th>
+            <th class="px-4 py-3">Jabatan</th>
+            <th class="px-4 py-3">Unsur</th>
+            <th class="px-4 py-3">No. HP / NIA</th>
+            <th class="px-4 py-3 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="officerTableBody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TAB 6: KARTANU / BUKU INDUK -->
+<section id="tab-kartanu" class="hidden space-y-5">
+  <div class="card p-4 sm:p-5">
+    <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Buku Induk KartaNU (NIA = No. KartaNU)</h3>
+    <form onsubmit="saveMember(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <input id="memNia" type="text" required placeholder="NIA / No. KartaNU" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="memName" type="text" required placeholder="Nama Lengkap Anggota" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <select id="memGender" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+      <input id="memTtl" type="text" placeholder="Tempat, Tanggal Lahir" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="memRtRw" type="text" placeholder="RT / RW (misal: RT. 19 / RW. 05)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="memPhone" type="text" placeholder="No. HP / WA" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="memAddress" type="text" placeholder="Alamat Lengkap" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="memJob" type="text" placeholder="Pekerjaan / Keterangan" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <select id="memStatus" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="Aktif">Aktif</option>
+        <option value="Pasif">Pasif</option>
+        <option value="Pindah">Pindah</option>
+        <option value="Wafat">Wafat</option>
+      </select>
+      <input id="memFile" type="file" accept="image/*" class="md:col-span-3 px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <div class="md:col-span-3 flex gap-2">
+        <button id="memSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+          Simpan ke Buku Induk
+        </button>
+        <button id="memCancelBtn" type="button" onclick="cancelEditMember()" class="hidden px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+          <tr>
+            <th class="px-4 py-3">Foto</th>
+            <th class="px-4 py-3">NIA / KartaNU</th>
+            <th class="px-4 py-3">Nama Lengkap</th>
+            <th class="px-4 py-3">RT / RW</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="memberTableBody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
     </div>
   </main>
 
