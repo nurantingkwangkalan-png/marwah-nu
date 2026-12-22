@@ -679,45 +679,71 @@ async function loadPublicPengurus() {
   allOfficersData = data || [];
   document.getElementById('totalPengurusBadge').innerText = allOfficersData.length + ' Orang';
 
-  const syuriyah = allOfficersData.filter(o => (o.division || '').toLowerCase().includes('syuriyah'));
-  const tanfidziyah = allOfficersData.filter(o => (o.division || '').toLowerCase().includes('tanfidziyah'));
+  // Helper untuk mencari pengurus berdasarkan Jabatan persis
+  const findByPos = (posList) => {
+    for (const p of posList) {
+      const found = allOfficersData.find(o => (o.position || '').trim().toLowerCase() === p.toLowerCase());
+      if (found) return found;
+    }
+    return null;
+  };
 
-  let baganHTML = '';
-  if (syuriyah.length) {
-    baganHTML +=
-      '<div class="rounded-xl bg-gradient-to-r from-[#005f27] to-[#007d34] p-3 text-white">' +
-        '<p class="text-[10px] uppercase tracking-wider font-bold text-emerald-200 mb-2 text-center">Unsur Syuriyah</p>' +
-        '<div class="grid grid-cols-2 gap-2">' +
-          syuriyah.slice(0, 4).map(o =>
-            '<div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 text-center border border-white/20">' +
-              '<p class="text-[11px] font-bold leading-tight truncate">' + o.name + '</p>' +
-              '<p class="text-[10px] text-emerald-100 mt-0.5">' + o.position + '</p>' +
-            '</div>'
-          ).join('') +
-        '</div>' +
+  // Helper untuk membuat kotak bagan
+  const makeCard = (label, person, isSyuriyah) => {
+    const nama = person ? person.name : '-';
+    const jab = person ? person.position : label;
+    if (isSyuriyah) {
+      return '<div class="bg-white/10 backdrop-blur-sm rounded-lg p-2 text-center border border-white/20">' +
+        '<p class="text-[11px] font-bold leading-tight truncate">' + nama + '</p>' +
+        '<p class="text-[10px] text-emerald-100 mt-0.5">' + jab + '</p>' +
       '</div>';
-  }
-  if (syuriyah.length && tanfidziyah.length) {
-    baganHTML += '<div class="flex justify-center"><div class="w-0.5 h-4 bg-emerald-400"></div></div>';
-  }
-  if (tanfidziyah.length) {
-    baganHTML +=
-      '<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">' +
-        '<p class="text-[10px] uppercase tracking-wider font-bold text-emerald-800 mb-2 text-center">Unsur Tanfidziyah</p>' +
-        '<div class="grid grid-cols-2 gap-2">' +
-          tanfidziyah.slice(0, 6).map(o =>
-            '<div class="bg-white rounded-lg p-2 text-center shadow-xs border border-emerald-100">' +
-              '<p class="text-[11px] font-bold text-slate-800 leading-tight truncate">' + o.name + '</p>' +
-              '<p class="text-[10px] text-[#007d34] font-semibold mt-0.5">' + o.position + '</p>' +
-            '</div>'
-          ).join('') +
-        '</div>' +
-      '</div>';
-  }
-  document.getElementById('strukturBagan').innerHTML = baganHTML || '<p class="text-xs text-center text-slate-400 py-3">Belum ada data struktur</p>';
+    }
+    return '<div class="bg-white rounded-lg p-2 text-center shadow-xs border border-emerald-100">' +
+      '<p class="text-[11px] font-bold text-slate-800 leading-tight truncate">' + nama + '</p>' +
+      '<p class="text-[10px] text-[#007d34] font-semibold mt-0.5">' + jab + '</p>' +
+    '</div>';
+  };
+
+  // Susunan Pasti Unsur Syuriyah
+  const rais = findByPos(['Rais', 'Rois', 'Rais Syuriyah']);
+  const wakilRais = findByPos(['Wakil Rais', 'Wakil Rois']);
+  const katib = findByPos(['Katib', 'Katib Syuriyah']);
+  const wakilKatib = findByPos(['Wakil Katib']);
+
+  // Susunan Pasti Unsur Tanfidziyah
+  const ketua = findByPos(['Ketua', 'Ketua Tanfidziyah']);
+  const wakilKetua = findByPos(['Wakil Ketua']);
+  const sekretaris = findByPos(['Sekretaris']);
+  const wakilSekretaris = findByPos(['Wakil Sekretaris']);
+  const bendahara = findByPos(['Bendahara']);
+  const wakilBendahara = findByPos(['Wakil Bendahara']);
+
+  let baganHTML =
+    '<div class="rounded-xl bg-gradient-to-r from-[#005f27] to-[#007d34] p-3 text-white">' +
+      '<p class="text-[10px] uppercase tracking-wider font-bold text-emerald-200 mb-2 text-center">Unsur Syuriyah</p>' +
+      '<div class="grid grid-cols-2 gap-2">' +
+        makeCard('Rais', rais, true) +
+        makeCard('Wakil Rais', wakilRais, true) +
+        makeCard('Katib', katib, true) +
+        makeCard('Wakil Katib', wakilKatib, true) +
+      '</div>' +
+    '</div>' +
+    '<div class="flex justify-center"><div class="w-0.5 h-4 bg-emerald-400"></div></div>' +
+    '<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">' +
+      '<p class="text-[10px] uppercase tracking-wider font-bold text-emerald-800 mb-2 text-center">Unsur Tanfidziyah</p>' +
+      '<div class="grid grid-cols-2 gap-2">' +
+        makeCard('Ketua', ketua, false) +
+        makeCard('Wakil Ketua', wakilKetua, false) +
+        makeCard('Sekretaris', sekretaris, false) +
+        makeCard('Wakil Sekretaris', wakilSekretaris, false) +
+        makeCard('Bendahara', bendahara, false) +
+        makeCard('Wakil Bendahara', wakilBendahara, false) +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('strukturBagan').innerHTML = baganHTML;
   filterPengurus('ALL');
 }
-
 function filterPengurus(div) {
   ['ALL', 'Syuriyah', 'Tanfidziyah'].forEach(k => {
     const btn = document.getElementById('btnOff-' + k);
@@ -775,7 +801,7 @@ function renderKartanu() {
           '<div class="flex"><span class="w-20 shrink-0 text-slate-400">TTL</span><span class="truncate">: ' + (m.birth_place_date || '-') + '</span></div>' +
           '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Pekerjaan</span><span class="truncate">: ' + (m.job || '-') + '</span></div>' +
           '<div class="flex"><span class="w-20 shrink-0 text-slate-400">RT / RW</span><span class="truncate">: ' + (m.rt_rw || '-') + '</span></div>' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Alamat</span><span class="line-clamp-2">: ' + (m.address || '-') + '</span></div>' +
+          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Alamat</span><span class="line-clamp-3">: ' + (m.address || '-') + '</span></div>' +
         '</div>' +
         '<div class="w-24 shrink-0 flex flex-col items-center">' +
           '<div class="w-24 h-28 rounded-xl border-2 border-emerald-600/30 overflow-hidden bg-slate-100 shadow-xs">' +
