@@ -212,7 +212,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="exportExcel()" class="px-3 py-2 text-xs font-bold rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">Excel</button>
               <button onclick="exportPDF()" class="px-3 py-2 text-xs font-bold rounded-xl bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">PDF</button>
-              <button onclick="printReport()" class="px-3 py-2 text-xs font-bold rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">Print</button>
+              <button onclick="openBukuKasModal()" class="px-3 py-2 text-xs font-bold rounded-xl bg-slate-800 text-white hover:bg-slate-700 transition">Buku Kas Bulanan</button>
             </div>
           </div>
 
@@ -1040,6 +1040,199 @@ async function saveMember(e) {
   showToast(editingMemId ? 'Data anggota diperbarui!' : 'Anggota ditambahkan ke Buku Induk!');
   cancelEditMember();
   loadMembers();
+}
+    // === BUKU KAS BULANAN (FORMAT RESMI + KOP SURAT PRNU KWANGKALAN) ===
+function openBukuKasModal() {
+  if (!filteredFinanceRows.length) return showToast('Tidak ada data transaksi pada periode ini', true);
+
+  const now = new Date();
+  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const defaultDay = days[now.getDay()];
+  const defaultDate = now.getDate() + ' ' + monthNames[String(now.getMonth() + 1).padStart(2, '0')] + ' ' + now.getFullYear();
+
+  let totalDebet = 0, totalKredit = 0;
+  filteredFinanceRows.forEach(r => {
+    const amt = Number(r.amount || 0);
+    if (r.type === 'IN') totalDebet += amt; else totalKredit += amt;
+  });
+  const sisaSaldo = filteredFinanceRows[filteredFinanceRows.length - 1].saldo || (totalDebet - totalKredit);
+
+  const old = document.getElementById('bukuKasModal');
+  if (old) old.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'bukuKasModal';
+  modal.className = 'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4';
+  modal.innerHTML =
+    '<div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100">' +
+      '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] px-6 py-4 text-white flex justify-between items-center">' +
+        '<div>' +
+          '<h3 class="font-extrabold text-base">Cetak / Unduh Buku Kas Bulanan</h3>' +
+          '<p class="text-xs text-emerald-100 mt-0.5">Periode: ' + getPeriodLabel() + ' • Sisa Saldo: ' + fmtRp(sisaSaldo) + '</p>' +
+        '</div>' +
+        '<button onclick="document.getElementById(\'bukuKasModal\').remove()" class="text-white/80 hover:text-white text-xl font-bold">×</button>' +
+      '</div>' +
+      '<div class="p-6 space-y-3 text-sm">' +
+        '<div class="grid grid-cols-2 gap-3">' +
+          '<div><label class="text-xs font-bold text-slate-600 block mb-1">Hari Cetak</label><input id="bkHari" value="' + defaultDay + '" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" /></div>' +
+          '<div><label class="text-xs font-bold text-slate-600 block mb-1">Tanggal Cetak</label><input id="bkTanggal" value="' + defaultDate + '" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" /></div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 gap-3">' +
+          '<div><label class="text-xs font-bold text-slate-600 block mb-1">Saldo Bank (Rp)</label><input id="bkBank" type="number" value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" /></div>' +
+          '<div><label class="text-xs font-bold text-slate-600 block mb-1">Saldo Kas Tunai (Rp)</label><input id="bkTunai" type="number" value="' + sisaSaldo + '" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" /></div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 gap-3">' +
+          '<div><label class="text-xs font-bold text-slate-600 block mb-1">Nama Ketua</label><input id="bkKetua" value="Muhammad Ihwan" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" /></div>' +
+          '<div><label class="text-xs font-bold text-slate-600 block mb-1">Nama Bendahara</label><input id="bkBendahara" value="Suyanto" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600" /></div>' +
+        '</div>' +
+        '<div class="pt-3 flex gap-2">' +
+          '<button onclick="generateBukuKasPDF()" class="flex-1 py-2.5 rounded-xl bg-[#007d34] text-white font-bold text-xs hover:bg-[#005f27]">Cetak / Unduh PDF</button>' +
+          '<button onclick="generateBukuKasExcel()" class="flex-1 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs hover:bg-emerald-100">Unduh Excel (.xlsx)</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+}
+
+function generateBukuKasPDF() {
+  const hari = document.getElementById('bkHari').value || '................';
+  const tglCetak = document.getElementById('bkTanggal').value || '................';
+  const bank = Number(document.getElementById('bkBank').value || 0);
+  const tunai = Number(document.getElementById('bkTunai').value || 0);
+  const totalKas = bank + tunai;
+  const ketua = document.getElementById('bkKetua').value || 'Muhammad Ihwan';
+  const bendahara = document.getElementById('bkBendahara').value || 'Suyanto';
+  const periode = getPeriodLabel();
+
+  let totalDebet = 0, totalKredit = 0;
+  const rowsHTML = filteredFinanceRows.map(r => {
+    const amt = Number(r.amount || 0);
+    const debet = r.type === 'IN' ? amt : 0;
+    const kredit = r.type === 'OUT' ? amt : 0;
+    totalDebet += debet;
+    totalKredit += kredit;
+    return '<tr>' +
+      '<td style="text-align:center;">' + fmtDateID(r.tgl) + '</td>' +
+      '<td>' + (r.title || '-') + '</td>' +
+      '<td style="text-align:right;">' + (debet ? debet.toLocaleString('id-ID') : '') + '</td>' +
+      '<td style="text-align:right;">' + (kredit ? kredit.toLocaleString('id-ID') : '') + '</td>' +
+      '<td style="text-align:right;">' + Number(r.saldo || 0).toLocaleString('id-ID') + '</td>' +
+    '</tr>';
+  }).join('');
+
+  const sisaSaldo = filteredFinanceRows[filteredFinanceRows.length - 1].saldo || (totalDebet - totalKredit);
+  const logoUrl = window.location.origin + '/logo-nu.png';
+
+  const w = window.open('', '_blank');
+  w.document.write(
+    '<!DOCTYPE html><html><head><title>Buku Kas Bulanan - ' + periode + '</title>' +
+    '<style>' +
+      'body{font-family:"Times New Roman",serif;padding:24px 36px;color:#000;font-size:12pt;}' +
+      '.kop{display:flex;align-items:center;border-bottom:4px double #000;padding-bottom:8px;margin-bottom:18px;}' +
+      '.kop img{width:76px;height:76px;object-fit:contain;margin-right:14px;}' +
+      '.kop-text{text-align:center;flex:1;}' +
+      '.kop-text h2{margin:0;font-size:14.5pt;font-weight:bold;color:#006837;letter-spacing:0.3px;}' +
+      '.kop-text p{margin:2px 0 0;font-size:10pt;}' +
+      'table{width:100%;border-collapse:collapse;margin-top:10px;font-size:10.5pt;}' +
+      'th,td{border:1px solid #000;padding:5px 7px;}' +
+      'th{text-align:center;font-weight:bold;background:#f5f5f5;}' +
+      '.summary td{border:none;padding:2px 4px;font-size:11pt;}' +
+      '.ttd{width:100%;margin-top:30px;border:none;}' +
+      '.ttd td{border:none;text-align:center;vertical-align:top;width:50%;padding:0;}' +
+      '@media print{body{padding:10px 20px;}}' +
+    '</style></head><body>' +
+    '<div class="kop">' +
+      '<img src="' + logoUrl + '" onerror="this.style.display=\'none\'" />' +
+      '<div class="kop-text">' +
+        '<h2>PENGURUS RANTING NAHDLATUL ULAMA KWANGKALAN</h2>' +
+        '<p>Jalan Tempurejo V Kecamatan Pesantren Kota Kediri - 64138</p>' +
+        '<p>085155110337  |  nurantingkwangkalan@gmail.com</p>' +
+      '</div>' +
+    '</div>' +
+    '<h3 style="text-align:center;margin:0 0 14px;font-size:13pt;letter-spacing:0.5px;">BUKU KAS BULANAN</h3>' +
+    '<p style="margin:0 0 8px;font-size:11pt;"><strong>PERIODE/BULAN:</strong> ' + periode + '</p>' +
+    '<table>' +
+      '<thead><tr>' +
+        '<th style="width:15%;">TANGGAL</th>' +
+        '<th style="width:40%;">URAIAN</th>' +
+        '<th style="width:15%;">DEBET<br>(Rp)</th>' +
+        '<th style="width:15%;">KREDIT<br>(Rp)</th>' +
+        '<th style="width:15%;">SALDO<br>(Rp)</th>' +
+      '</tr></thead>' +
+      '<tbody>' + rowsHTML +
+        '<tr><td colspan="2" style="font-weight:bold;">TOTAL</td><td style="text-align:right;font-weight:bold;">' + totalDebet.toLocaleString('id-ID') + '</td><td style="text-align:right;font-weight:bold;">' + totalKredit.toLocaleString('id-ID') + '</td><td></td></tr>' +
+        '<tr><td colspan="2" style="font-weight:bold;">SISA SALDO</td><td></td><td></td><td style="text-align:right;font-weight:bold;">' + sisaSaldo.toLocaleString('id-ID') + '</td></tr>' +
+      '</tbody>' +
+    '</table>' +
+    '<p style="margin:18px 0 6px;font-size:11pt;">Pada hari ini <strong>' + hari + '</strong> tanggal <strong>' + tglCetak + '</strong> Buku Kas Bulanan ditutup dengan keadaan posisi buku sebagai berikut:</p>' +
+    '<p style="margin:4px 0;font-size:11pt;">Saldo Buku Kas Bulanan terdiri atas:</p>' +
+    '<table class="summary" style="width:60%;margin-top:2px;">' +
+      '<tr><td style="width:45%;">Saldo Bank</td><td style="width:5%;">:</td><td>Rp. ' + bank.toLocaleString('id-ID') + '</td></tr>' +
+      '<tr><td>Saldo Kas Tunai</td><td>:</td><td>Rp. ' + tunai.toLocaleString('id-ID') + '</td></tr>' +
+      '<tr><td style="font-weight:bold;">Jumlah</td><td>:</td><td style="font-weight:bold;">Rp. ' + totalKas.toLocaleString('id-ID') + '</td></tr>' +
+    '</table>' +
+    '<table class="ttd"><tr>' +
+      '<td>Mengetahui,<br>Ketua<br><br><br><br><u><strong>' + ketua + '</strong></u></td>' +
+      '<td><br>Bendahara<br><br><br><br><u><strong>' + bendahara + '</strong></u></td>' +
+    '</tr></table>' +
+    '</body></html>'
+  );
+  w.document.close();
+  setTimeout(() => w.print(), 400);
+}
+
+function generateBukuKasExcel() {
+  const hari = document.getElementById('bkHari').value || '................';
+  const tglCetak = document.getElementById('bkTanggal').value || '................';
+  const bank = Number(document.getElementById('bkBank').value || 0);
+  const tunai = Number(document.getElementById('bkTunai').value || 0);
+  const totalKas = bank + tunai;
+  const ketua = document.getElementById('bkKetua').value || 'Muhammad Ihwan';
+  const bendahara = document.getElementById('bkBendahara').value || 'Suyanto';
+  const periode = getPeriodLabel();
+
+  let totalDebet = 0, totalKredit = 0;
+  const aoa = [
+    ['PENGURUS RANTING NAHDLATUL ULAMA KWANGKALAN'],
+    ['Jalan Tempurejo V Kecamatan Pesantren Kota Kediri - 64138'],
+    ['Telp: 085155110337 | Email: nurantingkwangkalan@gmail.com'],
+    [],
+    ['BUKU KAS BULANAN'],
+    ['PERIODE/BULAN: ' + periode],
+    [],
+    ['TANGGAL', 'URAIAN', 'DEBET (Rp)', 'KREDIT (Rp)', 'SALDO (Rp)']
+  ];
+
+  filteredFinanceRows.forEach(r => {
+    const amt = Number(r.amount || 0);
+    const debet = r.type === 'IN' ? amt : 0;
+    const kredit = r.type === 'OUT' ? amt : 0;
+    totalDebet += debet;
+    totalKredit += kredit;
+    aoa.push([fmtDateID(r.tgl), r.title || '-', debet || '', kredit || '', Number(r.saldo || 0)]);
+  });
+
+  const sisaSaldo = filteredFinanceRows[filteredFinanceRows.length - 1].saldo || (totalDebet - totalKredit);
+  aoa.push(['TOTAL', '', totalDebet, totalKredit, '']);
+  aoa.push(['SISA SALDO', '', '', '', sisaSaldo]);
+  aoa.push([]);
+  aoa.push(['Pada hari ini ' + hari + ' tanggal ' + tglCetak + ' Buku Kas Bulanan ditutup dengan keadaan posisi buku sebagai berikut:']);
+  aoa.push(['Saldo Buku Kas Bulanan terdiri atas:']);
+  aoa.push(['Saldo Bank', '', bank]);
+  aoa.push(['Saldo Kas Tunai', '', tunai]);
+  aoa.push(['Jumlah', '', totalKas]);
+  aoa.push([]);
+  aoa.push(['Mengetahui,', '', '', '']);
+  aoa.push(['Ketua', '', '', 'Bendahara']);
+  aoa.push([]);
+  aoa.push([]);
+  aoa.push([ketua, '', '', bendahara]);
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [{ wch: 15 }, { wch: 38 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Buku Kas Bulanan');
+  XLSX.writeFile(wb, 'Buku_Kas_Bulanan_PRNU_Kwangkalan_' + periode.replace(/\s+/g, '_') + '.xlsx');
 }
       
     loadAll();
