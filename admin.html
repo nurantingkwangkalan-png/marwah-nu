@@ -66,6 +66,9 @@
   <button onclick="switchTab('kartanu')" id="nav-kartanu" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
     <span>🪪</span> KartaNU / Buku Induk
   </button>
+      <button onclick="switchTab('surat')" id="nav-surat" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>✉️</span> Arsip Surat
+    </button>
     </nav>
 
     <div class="p-3 border-t border-slate-100">
@@ -424,6 +427,90 @@
     </div>
   </div>
 </section>
+      <!-- TAB ARSIP SURAT -->
+<section id="tab-surat" class="hidden space-y-6">
+  <!-- Sub-tab & Tombol Cetak -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+      <button onclick="switchSuratTab('masuk')" id="btnSuratMasuk" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#007d34] text-white transition">📥 Surat Masuk</button>
+      <button onclick="switchSuratTab('keluar')" id="btnSuratKeluar" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">📤 Surat Keluar</button>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button onclick="exportSuratExcel()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition">📊 Excel (.xlsx)</button>
+      <button onclick="printSuratPDF()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100 transition">🖨️ PDF / Cetak</button>
+    </div>
+  </div>
+
+  <!-- Form Tambah / Edit Surat -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+    <h3 id="suratFormTitle" class="text-sm sm:text-base font-extrabold text-slate-900 mb-4">Tambah Surat Masuk</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat *</label>
+        <input id="suratTanggal" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat *</label>
+        <input id="suratNomor" type="text" placeholder="Contoh: 011/PR/Tanf/L-3.3.26/X/26" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori / Jenis</label>
+        <input id="suratKategori" type="text" placeholder="Undangan / Permohonan / Rekomendasi" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div class="sm:col-span-2 lg:col-span-1">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Perihal *</label>
+        <input id="suratPerihal" type="text" placeholder="Ringkasan isi / acara surat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div id="wrapPengirim">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Pengirim</label>
+        <input id="suratPengirim" type="text" placeholder="Contoh: MWC NU Pesantren" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Tujuan</label>
+        <input id="suratTujuan" type="text" value="PRNU Kwangkalan Kec. Pesantren Kota Kediri" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan (Opsional)</label>
+        <input id="suratKeterangan" type="text" placeholder="Tempat, agenda, atau catatan tambahan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Foto / PDF Surat</label>
+        <input id="suratFile" type="file" accept=".pdf,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-bold hover:file:bg-emerald-100" />
+        <p id="suratFileInfo" class="text-[11px] text-slate-400 mt-1"></p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 mt-4">
+      <button onclick="saveSurat()" id="btnSaveSurat" class="px-5 py-2.5 rounded-xl bg-[#007d34] text-white text-sm font-bold hover:bg-emerald-800 transition">Simpan Surat</button>
+      <button onclick="resetSuratForm()" id="btnCancelSurat" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">Batal Edit</button>
+    </div>
+  </div>
+
+  <!-- Tabel Daftar Surat -->
+  <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+    <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <h3 id="suratTableTitle" class="text-sm font-extrabold text-slate-900">Daftar Surat Masuk</h3>
+      <input id="suratSearch" oninput="renderSuratTable()" type="text" placeholder="Cari nomor, perihal, pengirim..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 outline-none" />
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+          <tr>
+            <th class="px-4 py-3 w-12">No</th>
+            <th class="px-4 py-3">No Surat & Tanggal</th>
+            <th class="px-4 py-3">Perihal</th>
+            <th id="thPengirim" class="px-4 py-3">Pengirim</th>
+            <th class="px-4 py-3">Tujuan</th>
+            <th class="px-4 py-3">Dokumen</th>
+            <th class="px-4 py-3 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="suratTableBody" class="divide-y divide-slate-100">
+          <tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Memuat data surat...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
     </div>
   </main>
 
@@ -451,7 +538,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-      ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu'].forEach(t => {
+      ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
         document.getElementById('nav-' + t).classList.toggle('active', t === name);
       });
@@ -461,7 +548,8 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
         agenda: 'Manajemen Agenda Kegiatan',
         galeri: 'Manajemen Galeri Foto',
 pengurus: 'Manajemen Pengurus Ranting',
-kartanu: 'Buku Induk KartaNU'
+kartanu: 'Buku Induk KartaNU',
+  surat: 'Arsip Surat Masuk & Keluar'
       };
       document.getElementById('pageTitle').innerText = titles[name];
 
@@ -1234,6 +1322,205 @@ function generateBukuKasExcel() {
   XLSX.utils.book_append_sheet(wb, ws, 'Buku Kas Bulanan');
   XLSX.writeFile(wb, 'Buku_Kas_Bulanan_PRNU_Kwangkalan_' + periode.replace(/\s+/g, '_') + '.xlsx');
 }
+    // ===== ARSIP SURAT (MASUK & KELUAR) =====
+let suratRows = [];
+let activeSuratJenis = 'masuk';
+let editingSuratId = null;
+let editingSuratFileUrl = null;
+let editingSuratFileName = null;
+
+function switchSuratTab(jenis) {
+  activeSuratJenis = jenis;
+  const isMasuk = jenis === 'masuk';
+  document.getElementById('btnSuratMasuk').className = isMasuk
+    ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#007d34] text-white transition'
+    : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+  document.getElementById('btnSuratKeluar').className = !isMasuk
+    ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#007d34] text-white transition'
+    : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+
+  document.getElementById('wrapPengirim').classList.toggle('hidden', !isMasuk);
+  document.getElementById('thPengirim').innerText = isMasuk ? 'Pengirim' : 'Keterangan';
+  document.getElementById('suratTableTitle').innerText = isMasuk ? 'Daftar Surat Masuk' : 'Daftar Surat Keluar';
+  resetSuratForm();
+  renderSuratTable();
+}
+
+function resetSuratForm() {
+  editingSuratId = null;
+  editingSuratFileUrl = null;
+  editingSuratFileName = null;
+  document.getElementById('suratFormTitle').innerText = activeSuratJenis === 'masuk' ? 'Tambah Surat Masuk' : 'Tambah Surat Keluar';
+  document.getElementById('suratTanggal').value = '';
+  document.getElementById('suratNomor').value = '';
+  document.getElementById('suratKategori').value = '';
+  document.getElementById('suratPerihal').value = '';
+  document.getElementById('suratPengirim').value = '';
+  document.getElementById('suratTujuan').value = activeSuratJenis === 'masuk' ? 'PRNU Kwangkalan Kec. Pesantren Kota Kediri' : '';
+  document.getElementById('suratKeterangan').value = '';
+  document.getElementById('suratFile').value = '';
+  document.getElementById('suratFileInfo').innerText = '';
+  document.getElementById('btnSaveSurat').innerText = 'Simpan Surat';
+  document.getElementById('btnCancelSurat').classList.add('hidden');
+}
+
+async function loadSurat() {
+  const { data, error } = await sb.from('letters').select('*').order('tanggal', { ascending: false });
+  if (error) return showToast('Gagal memuat data surat', true);
+  suratRows = data || [];
+  renderSuratTable();
+}
+
+function renderSuratTable() {
+  const q = (document.getElementById('suratSearch')?.value || '').toLowerCase();
+  const isMasuk = activeSuratJenis === 'masuk';
+  const filtered = suratRows.filter(r => r.jenis === activeSuratJenis && (
+    (r.no_surat || '').toLowerCase().includes(q) ||
+    (r.perihal || '').toLowerCase().includes(q) ||
+    (r.pengirim || '').toLowerCase().includes(q) ||
+    (r.tujuan || '').toLowerCase().includes(q)
+  ));
+
+  const tbody = document.getElementById('suratTableBody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Belum ada data surat ' + (isMasuk ? 'masuk' : 'keluar') + '.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((r, i) => {
+    const docBtn = r.file_url
+      ? '<a href="' + r.file_url + '" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100">📄 Lihat File</a>'
+      : '<span class="text-slate-400 text-xs">-</span>';
+    return '<tr class="hover:bg-slate-50">' +
+      '<td class="px-4 py-3 text-slate-500">' + (i + 1) + '</td>' +
+      '<td class="px-4 py-3"><div class="font-bold text-sky-700">' + r.no_surat + '</div><div class="text-[11px] text-slate-400">' + r.tanggal + '</div></td>' +
+      '<td class="px-4 py-3"><div class="font-bold text-slate-800">' + (r.kategori || '-') + '</div><div class="text-xs text-slate-600">' + r.perihal + '</div></td>' +
+      '<td class="px-4 py-3 text-slate-700">' + (isMasuk ? (r.pengirim || '-') : (r.keterangan || '-')) + '</td>' +
+      '<td class="px-4 py-3 text-slate-700">' + (r.tujuan || '-') + '</td>' +
+      '<td class="px-4 py-3">' + docBtn + '</td>' +
+      '<td class="px-4 py-3 text-center whitespace-nowrap">' +
+        '<button onclick="editSurat(' + r.id + ')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mr-1 hover:bg-amber-200">Edit</button>' +
+        '<button onclick="deleteSurat(' + r.id + ')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">Hapus</button>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+async function saveSurat() {
+  const tanggal = document.getElementById('suratTanggal').value;
+  const no_surat = document.getElementById('suratNomor').value.trim();
+  const kategori = document.getElementById('suratKategori').value.trim();
+  const perihal = document.getElementById('suratPerihal').value.trim();
+  const pengirim = document.getElementById('suratPengirim').value.trim();
+  const tujuan = document.getElementById('suratTujuan').value.trim();
+  const keterangan = document.getElementById('suratKeterangan').value.trim();
+  const fileInput = document.getElementById('suratFile');
+
+  if (!tanggal || !no_surat || !perihal) return showToast('Tanggal, Nomor Surat, dan Perihal wajib diisi!', true);
+
+  let file_url = editingSuratFileUrl;
+  let file_name = editingSuratFileName;
+
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    const cleanName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const { error: upErr } = await sb.storage.from('surat-docs').upload(cleanName, file);
+    if (upErr) return showToast('Gagal upload file: ' + upErr.message, true);
+    const { data: pub } = sb.storage.from('surat-docs').getPublicUrl(cleanName);
+    file_url = pub.publicUrl;
+    file_name = file.name;
+  }
+
+  const payload = { jenis: activeSuratJenis, tanggal, no_surat, kategori, perihal, pengirim, tujuan, keterangan, file_url, file_name };
+  const res = editingSuratId
+    ? await sb.from('letters').update(payload).eq('id', editingSuratId)
+    : await sb.from('letters').insert([payload]);
+
+  if (res.error) return showToast('Gagal menyimpan surat: ' + res.error.message, true);
+  showToast(editingSuratId ? 'Surat berhasil diperbarui' : 'Surat berhasil disimpan');
+  resetSuratForm();
+  loadSurat();
+}
+
+function editSurat(id) {
+  const r = suratRows.find(x => x.id === id);
+  if (!r) return;
+  editingSuratId = r.id;
+  editingSuratFileUrl = r.file_url;
+  editingSuratFileName = r.file_name;
+  document.getElementById('suratFormTitle').innerText = 'Edit Surat ' + (r.jenis === 'masuk' ? 'Masuk' : 'Keluar');
+  document.getElementById('suratTanggal').value = r.tanggal || '';
+  document.getElementById('suratNomor').value = r.no_surat || '';
+  document.getElementById('suratKategori').value = r.kategori || '';
+  document.getElementById('suratPerihal').value = r.perihal || '';
+  document.getElementById('suratPengirim').value = r.pengirim || '';
+  document.getElementById('suratTujuan').value = r.tujuan || '';
+  document.getElementById('suratKeterangan').value = r.keterangan || '';
+  document.getElementById('suratFileInfo').innerText = r.file_name ? 'File saat ini: ' + r.file_name : '';
+  document.getElementById('btnSaveSurat').innerText = 'Update Surat';
+  document.getElementById('btnCancelSurat').classList.remove('hidden');
+  document.getElementById('tab-surat').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteSurat(id) {
+  if (!confirm('Yakin ingin menghapus data surat ini?')) return;
+  const { error } = await sb.from('letters').delete().eq('id', id);
+  if (error) return showToast('Gagal menghapus surat', true);
+  showToast('Surat berhasil dihapus');
+  loadSurat();
+}
+
+function printSuratPDF() {
+  const isMasuk = activeSuratJenis === 'masuk';
+  const rows = suratRows.filter(r => r.jenis === activeSuratJenis);
+  const logoUrl = new URL('logo-nu.png', window.location.href).href;
+  const trs = rows.map((r, i) =>
+    '<tr>' +
+      '<td style="text-align:center">' + (i + 1) + '</td>' +
+      '<td>' + r.tanggal + '</td>' +
+      '<td>' + r.no_surat + '</td>' +
+      '<td><b>' + (r.kategori || '-') + '</b><br>' + r.perihal + '</td>' +
+      '<td>' + (isMasuk ? (r.pengirim || '-') : (r.keterangan || '-')) + '</td>' +
+      '<td>' + (r.tujuan || '-') + '</td>' +
+    '</tr>'
+  ).join('');
+
+  const w = window.open('', '_blank');
+  w.document.write(
+    '<html><head><title>Laporan Surat ' + (isMasuk ? 'Masuk' : 'Keluar') + '</title>' +
+    '<style>body{font-family:"Times New Roman",serif;padding:24px;color:#000}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #000;padding:6px;font-size:12px}th{background:#f1f5f9}</style>' +
+    '</head><body>' +
+    '<div style="display:flex;align-items:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:14px">' +
+      '<img src="' + logoUrl + '" style="width:65px;height:65px;object-fit:contain;margin-right:12px" />' +
+      '<div style="text-align:center;flex:1">' +
+        '<div style="font-size:16px;font-weight:bold;color:#007d34">PENGURUS RANTING NAHDLATUL ULAMA KWANGKALAN</div>' +
+        '<div style="font-size:12px">Jalan Tempurejo V Kecamatan Pesantren Kota Kediri - 64138</div>' +
+        '<div style="font-size:11px">085155110337 | nurantingkwangkalan@gmail.com</div>' +
+      '</div>' +
+    '</div>' +
+    '<h3 style="text-align:center;margin:0">REKAPITULASI SURAT ' + (isMasuk ? 'MASUK' : 'KELUAR') + '</h3>' +
+    '<table><thead><tr><th>No</th><th>Tanggal</th><th>No Surat</th><th>Perihal</th><th>' + (isMasuk ? 'Pengirim' : 'Keterangan') + '</th><th>Tujuan</th></tr></thead><tbody>' + trs + '</tbody></table>' +
+    '<script>window.onload=()=>window.print();<\/script></body></html>'
+  );
+  w.document.close();
+}
+
+function exportSuratExcel() {
+  const isMasuk = activeSuratJenis === 'masuk';
+  const rows = suratRows.filter(r => r.jenis === activeSuratJenis);
+  const trs = rows.map((r, i) =>
+    '<tr><td>' + (i + 1) + '</td><td>' + r.tanggal + '</td><td>' + r.no_surat + '</td><td>' + (r.kategori || '') + ' - ' + r.perihal + '</td><td>' + (isMasuk ? (r.pengirim || '-') : (r.keterangan || '-')) + '</td><td>' + (r.tujuan || '-') + '</td></tr>'
+  ).join('');
+  const html = '<table><tr><th colspan="6">PENGURUS RANTING NAHDLATUL ULAMA KWANGKALAN</th></tr><tr><th colspan="6">LAPORAN SURAT ' + (isMasuk ? 'MASUK' : 'KELUAR') + '</th></tr><tr><th>No</th><th>Tanggal</th><th>No Surat</th><th>Perihal</th><th>' + (isMasuk ? 'Pengirim' : 'Keterangan') + '</th><th>Tujuan</th></tr>' + trs + '</table>';
+  const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Arsip_Surat_' + (isMasuk ? 'Masuk' : 'Keluar') + '_PRNU_Kwangkalan.xls';
+  a.click();
+}
+
+// Panggil loadSurat() saat halaman dibuka
+loadSurat();
       
     loadAll();
   </script>
