@@ -830,14 +830,14 @@ async function loadOfficers() {
           '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.division || '-') + '</td>' +
           '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.phone || o.nia || '-') + '</td>' +
           '<td class="px-4 py-2.5 text-center space-x-2">' +
-            '<button onclick="editOfficer(' + o.id + ')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
-            '<button onclick="deleteItem(\'officers\', ' + o.id + ')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+            '<button onclick="editOfficer(\'' + o.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+'<button onclick="deleteItem(\'officers\', \'' + o.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
           '</td>' +
         '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data pengurus</td></tr>';
 }
 
 function editOfficer(id) {
-  const o = officerRows.find(r => r.id === id);
+  const o = officerRows.find(r => String(r.id) === String(id));
   if (!o) return;
   editingOffId = id;
   document.getElementById('offName').value = o.name || '';
