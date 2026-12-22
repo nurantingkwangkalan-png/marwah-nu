@@ -678,7 +678,40 @@ async function loadPublicPengurus() {
   if (error) return;
   allOfficersData = data || [];
   document.getElementById('totalPengurusBadge').innerText = allOfficersData.length + ' Orang';
+// Urutan resmi sesuai SK PRNU Kwangkalan 2023-2028
+  const posRank = (pos) => {
+    const p = (pos || '').trim().toLowerCase();
+    if (p === 'rais' || p === 'rois' || p === 'rais syuriyah') return 1;
+    if (p === 'wakil rais' || p === 'wakil rois') return 2;
+    if (p === 'wakil rais 1' || p === 'wakil rois 1') return 3;
+    if (p === 'wakil rais 2' || p === 'wakil rois 2') return 4;
+    if (p === 'wakil rais 3' || p === 'wakil rois 3') return 5;
+    if (p === 'katib' || p === 'katib syuriyah') return 10;
+    if (p === 'wakil katib') return 11;
+    if (p === 'wakil katib 1') return 12;
+    if (p === 'wakil katib 2') return 13;
+    if (p === 'wakil katib 3') return 14;
+    if (p === "a'wan" || p === 'awan') return 20;
 
+    if (p === 'ketua' || p === 'ketua tanfidziyah') return 30;
+    if (p === 'wakil ketua') return 31;
+    if (p === 'wakil ketua 1') return 32;
+    if (p === 'wakil ketua 2') return 33;
+    if (p === 'wakil ketua 3') return 34;
+    if (p === 'sekretaris') return 40;
+    if (p === 'wakil sekretaris') return 41;
+    if (p === 'wakil sekretaris 1') return 42;
+    if (p === 'wakil sekretaris 2') return 43;
+    if (p === 'wakil sekretaris 3') return 44;
+    if (p === 'bendahara') return 50;
+    if (p === 'wakil bendahara') return 51;
+    if (p === 'wakil bendahara 1') return 52;
+    if (p === 'wakil bendahara 2') return 53;
+    if (p === 'wakil bendahara 3') return 54;
+    return 99;
+  };
+
+  allOfficersData.sort((a, b) => posRank(a.position) - posRank(b.position));
   // Helper untuk mencari pengurus berdasarkan Jabatan persis
   const findByPos = (posList) => {
     for (const p of posList) {
