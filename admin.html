@@ -918,6 +918,11 @@ async function loadMembers() {
   const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
   if (error) return showToast('Gagal memuat buku induk', true);
   memberRows = data || [];
+  memberRows.sort((a, b) => {
+  const niaA = (a.nia || a.kartanu_no || '999999').trim();
+  const niaB = (b.nia || b.kartanu_no || '999999').trim();
+  return niaA.localeCompare(niaB, undefined, { numeric: true, sensitivity: 'base' });
+});
   document.getElementById('memberTableBody').innerHTML = memberRows.map(m =>
         '<tr class="hover:bg-slate-50">' +
           '<td class="px-4 py-2.5">' +
