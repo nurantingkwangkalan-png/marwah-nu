@@ -888,7 +888,7 @@ async function saveOfficer(e) {
     ? await sb.from('officers').update(payload).eq('id', editingOffId)
     : await sb.from('officers').insert([payload]);
 
-  if (error) return showToast('Gagal menyimpan pengurus', true);
+  if (error) return showToast('Gagal: ' + error.message, true);
   showToast(editingOffId ? 'Data pengurus diperbarui!' : 'Pengurus ditambahkan!');
   cancelEditOfficer();
   loadOfficers();
