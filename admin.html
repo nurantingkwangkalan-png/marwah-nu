@@ -928,14 +928,47 @@ async function loadMembers() {
           '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (m.rt_rw || '-') + '</td>' +
           '<td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (m.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600') + '">' + (m.status || 'Aktif') + '</span></td>' +
           '<td class="px-4 py-2.5 text-center space-x-2">' +
-            '<button onclick="editMember(' + m.id + ')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
-            '<button onclick="deleteItem(\'members\', ' + m.id + ')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+            '<button onclick="viewMember(\'' + m.id + '\')" class="text-xs font-bold text-emerald-700 hover:underline">Detail</button>' +
+'<button onclick="editMember(\'' + m.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+'<button onclick="deleteItem(\'members\', \'' + m.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
           '</td>' +
         '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data anggota</td></tr>';
 }
 
+    function viewMember(id) {
+  const m = memberRows.find(r => String(r.id) === String(id));
+  if (!m) return;
+  const waLink = m.phone ? 'https://wa.me/' + m.phone.replace(/\D/g, '').replace(/^0/, '62') : '';
+  const modal = document.createElement('div');
+  modal.id = 'memberDetailModal';
+  modal.className = 'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4';
+  modal.innerHTML =
+    '<div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100">' +
+      '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] p-5 text-white flex items-center gap-4">' +
+        '<img src="' + (m.photo_url || 'logo-nu.png') + '" class="w-16 h-16 rounded-full object-cover border-2 border-white/80 bg-white p-0.5 shrink-0" />' +
+        '<div class="min-w-0">' +
+          '<h4 class="font-extrabold text-base leading-tight truncate">' + (m.full_name || '-') + '</h4>' +
+          '<p class="text-xs text-emerald-100 font-mono mt-0.5">NIA: ' + (m.nia || m.kartanu_no || '-') + '</p>' +
+          '<span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20">' + (m.status || 'Aktif') + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="p-5 space-y-2.5 text-sm text-slate-700">' +
+        '<div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-400 text-xs">Jenis Kelamin</span><span class="font-semibold text-right">' + (m.gender || '-') + '</span></div>' +
+        '<div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-400 text-xs">TTL</span><span class="font-semibold text-right">' + (m.birth_info || m.ttl || '-') + '</span></div>' +
+        '<div class="flex justify-between items-center border-b border-slate-100 pb-2"><span class="text-slate-400 text-xs">No. HP / WA</span><span class="font-semibold text-right">' + (m.phone ? '<a href="' + waLink + '" target="_blank" class="text-emerald-700 hover:underline font-bold">' + m.phone + ' (Chat WA)</a>' : '-') + '</span></div>' +
+        '<div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-400 text-xs">RT / RW</span><span class="font-semibold text-right">' + (m.rt_rw || '-') + '</span></div>' +
+        '<div class="flex justify-between gap-4 border-b border-slate-100 pb-2"><span class="text-slate-400 text-xs shrink-0">Alamat Lengkap</span><span class="font-semibold text-right">' + (m.address || '-') + '</span></div>' +
+        '<div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-400 text-xs">Pekerjaan / Ket.</span><span class="font-semibold text-right">' + (m.occupation || m.job || m.notes || '-') + '</span></div>' +
+      '</div>' +
+      '<div class="px-5 pb-5 flex gap-2">' +
+        '<button onclick="document.getElementById(\'memberDetailModal\').remove(); editMember(\'' + m.id + '\')" class="flex-1 py-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 font-bold text-xs hover:bg-amber-100">Edit Data</button>' +
+        '<button onclick="document.getElementById(\'memberDetailModal\').remove()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">Tutup</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+}
 function editMember(id) {
-  const m = memberRows.find(r => r.id === id);
+  const m = memberRows.find(r => String(r.id) === String(id));
   if (!m) return;
   editingMemId = id;
   document.getElementById('memNia').value = m.nia || m.kartanu_no || '';
