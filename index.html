@@ -159,7 +159,7 @@
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
           </button>
 
-          <button onclick="openInfo('Arsip Surat', 'Layanan surat menyurat resmi dengan kop PRNU Kwangkalan.')" class="icon-tile flex flex-col items-center">
+          <button onclick="openSurat()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-xl shadow-sm">✉️</div>
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
           </button>
@@ -888,6 +888,80 @@ function renderKartanu() {
       '</div>' +
     '</div>'
   ).join('') || '<p class="text-xs text-center text-slate-400 py-8">Data anggota tidak ditemukan.</p>';
+}
+    // ===== FITUR ARSIP SURAT DI APLIKASI HP =====
+let mobileSuratRows = [];
+let mobileSuratTab = 'masuk';
+
+async function openSurat() {
+  const card = document.getElementById('infoCard');
+  const title = document.getElementById('infoTitle');
+  const body = document.getElementById('infoBody');
+
+  card.classList.remove('hidden');
+  title.innerText = 'Arsip Surat Ranting';
+  body.innerHTML = '<div class="py-6 text-center text-slate-400 text-xs">Memuat arsip surat...</div>';
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const { data, error } = await sb.from('letters').select('*').order('tanggal', { ascending: false });
+  if (error) {
+    body.innerHTML = '<div class="py-4 text-center text-rose-600 text-xs">Gagal memuat data surat.</div>';
+    return;
+  }
+  mobileSuratRows = data || [];
+  renderMobileSurat();
+}
+
+function switchMobileSuratTab(jenis) {
+  mobileSuratTab = jenis;
+  renderMobileSurat();
+}
+
+function renderMobileSurat() {
+  const body = document.getElementById('infoBody');
+  const q = (document.getElementById('mobileSuratSearch')?.value || '').toLowerCase();
+  const isMasuk = mobileSuratTab === 'masuk';
+
+  const list = mobileSuratRows.filter(r => r.jenis === mobileSuratTab && (
+    (r.no_surat || '').toLowerCase().includes(q) ||
+    (r.perihal || '').toLowerCase().includes(q) ||
+    (r.pengirim || '').toLowerCase().includes(q) ||
+    (r.tujuan || '').toLowerCase().includes(q)
+  ));
+
+  const itemsHtml = list.length
+    ? list.map(r => {
+        const docBtn = r.file_url
+          ? '<a href="' + r.file_url + '" target="_blank" class="inline-flex items-center gap-1 mt-2 px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 transition">📄 Lihat Dokumen</a>'
+          : '<span class="inline-block mt-2 text-[10px] text-slate-400 italic">Tanpa lampiran file</span>';
+
+        return '<div class="p-3 rounded-xl border border-slate-200 bg-white shadow-sm space-y-1">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ' + (isMasuk ? 'bg-sky-50 text-sky-700' : 'bg-amber-50 text-amber-700') + '">' + (r.kategori || (isMasuk ? 'Surat Masuk' : 'Surat Keluar')) + '</span>' +
+            '<span class="text-[10px] text-slate-400 shrink-0">' + (r.tanggal || '-') + '</span>' +
+          '</div>' +
+          '<div class="text-xs font-extrabold text-slate-900 leading-snug">' + (r.perihal || '-') + '</div>' +
+          '<div class="text-[11px] font-semibold text-emerald-700 break-all">' + (r.no_surat || '-') + '</div>' +
+          '<div class="text-[11px] text-slate-600">' +
+            (isMasuk
+              ? '<b>Dari:</b> ' + (r.pengirim || '-')
+              : '<b>Kepada:</b> ' + (r.tujuan || '-')) +
+          '</div>' +
+          (r.keterangan ? '<div class="text-[10px] text-slate-500"><b>Ket:</b> ' + r.keterangan + '</div>' : '') +
+          docBtn +
+        '</div>';
+      }).join('')
+    : '<div class="py-5 text-center text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">Belum ada data surat ' + (isMasuk ? 'masuk' : 'keluar') + '.</div>';
+
+  body.innerHTML =
+    '<div class="space-y-3 mt-1">' +
+      '<div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">' +
+        '<button onclick="switchMobileSuratTab(\'masuk\')" class="py-1.5 rounded-lg text-xs font-bold transition ' + (isMasuk ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600') + '">📥 Surat Masuk</button>' +
+        '<button onclick="switchMobileSuratTab(\'keluar\')" class="py-1.5 rounded-lg text-xs font-bold transition ' + (!isMasuk ? 'bg-emerald-700 text-white shadow-sm' : 'text-slate-600') + '">📤 Surat Keluar</button>' +
+      '</div>' +
+      '<input id="mobileSuratSearch" oninput="renderMobileSurat()" value="' + q.replace(/"/g, '"') + '" type="text" placeholder="Cari nomor, perihal, pengirim..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50" />' +
+      '<div class="space-y-2.5 max-h-96 overflow-y-auto pr-0.5">' + itemsHtml + '</div>' +
+    '</div>';
 }
   </script>
 </body>
