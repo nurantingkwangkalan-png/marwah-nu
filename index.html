@@ -139,7 +139,7 @@
         </div>
 
         <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
-          <button onclick="openInfo('Profil Ranting', 'PRNU Kwangkalan<br>Jalan Tempurejo V, Kec. Pesantren, Kota Kediri - 64138<br>Telp: 085155110337<br>Email: nurantingkwangkalan@gmail.com')" class="icon-tile flex flex-col items-center">
+          <button onclick="openProfilRanting()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-xl shadow-sm">🏛️</div>
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Profil</span>
           </button>
@@ -393,6 +393,45 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const formatRupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    let profilSlideTimer = null;
+function openProfilRanting() {
+  const html =
+    '<div class="relative overflow-hidden rounded-xl border border-slate-100 bg-white">' +
+      '<div id="profilSliderTrack" class="flex transition-transform duration-700 ease-in-out" style="width:200%; transform:translateX(0%);">' +
+        '<div class="w-1/2 shrink-0 p-1 text-center">' +
+          '<p class="text-[11px] font-bold text-emerald-800 mb-1.5">Peta Cakupan Wilayah PRNU Kwangkalan</p>' +
+          '<img src="peta-kwangkalan.png" alt="Peta Wilayah Lingkungan Kwangkalan" class="w-full h-44 object-contain rounded-lg bg-slate-50 border border-slate-100" />' +
+        '</div>' +
+        '<div class="w-1/2 shrink-0 flex flex-col justify-center px-3 py-4 text-sm text-slate-700 leading-relaxed">' +
+          '<p class="font-bold text-emerald-800 mb-1">PRNU Kwangkalan</p>' +
+          '<p>Jalan Tempurejo V, Kec. Pesantren, Kota Kediri - 64138</p>' +
+          '<p class="mt-1">Telp: <a href="tel:085155110337" class="font-semibold text-emerald-700">085155110337</a></p>' +
+          '<p>Email: <a href="mailto:nurantingkwangkalan@gmail.com" class="font-semibold text-emerald-700">nurantingkwangkalan@gmail.com</a></p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex justify-center gap-1.5 pb-2 pt-1">' +
+        '<button onclick="slideProfil(0)" id="dotProfil0" class="w-5 h-1.5 rounded-full bg-emerald-600 transition-all"></button>' +
+        '<button onclick="slideProfil(1)" id="dotProfil1" class="w-2 h-1.5 rounded-full bg-slate-300 transition-all"></button>' +
+      '</div>' +
+    '</div>';
+
+  openInfo('Profil Ranting', html);
+
+  if (profilSlideTimer) clearTimeout(profilSlideTimer);
+  profilSlideTimer = setTimeout(() => slideProfil(1), 4000);
+}
+
+function slideProfil(idx) {
+  const track = document.getElementById('profilSliderTrack');
+  const d0 = document.getElementById('dotProfil0');
+  const d1 = document.getElementById('dotProfil1');
+  if (!track) return;
+  track.style.transform = idx === 0 ? 'translateX(0%)' : 'translateX(-50%)';
+  if (d0 && d1) {
+    d0.className = idx === 0 ? 'w-5 h-1.5 rounded-full bg-emerald-600 transition-all' : 'w-2 h-1.5 rounded-full bg-slate-300 transition-all';
+    d1.className = idx === 1 ? 'w-5 h-1.5 rounded-full bg-emerald-600 transition-all' : 'w-2 h-1.5 rounded-full bg-slate-300 transition-all';
+  }
+}
 
     function openInfo(title, body) {
       document.getElementById('infoTitle').innerText = title;
