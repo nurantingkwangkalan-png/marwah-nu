@@ -1663,11 +1663,12 @@ async function loadServices() {
 async function saveService(e) {
   e.preventDefault();
   const btn = document.getElementById('btnSaveSrv');
+  const isEditing = Boolean(editingSrvId);
   btn.disabled = true;
   btn.innerText = 'Menyimpan...';
 
   try {
-    const existing = editingSrvId ? serviceRows.find(r => String(r.id) === String(editingSrvId)) : null;
+    const existing = isEditing ? serviceRows.find(r => String(r.id) === String(editingSrvId)) : null;
     const fotoFile = document.getElementById('srvFoto').files[0];
     const dokFile = document.getElementById('srvDokumen').files[0];
 
@@ -1685,14 +1686,15 @@ async function saveService(e) {
       dokumen_url: dokUrl
     };
 
-    const { error } = editingSrvId
+    const { error } = isEditing
       ? await sb.from('services').update(payload).eq('id', editingSrvId)
       : await sb.from('services').insert(payload);
 
     if (error) {
       showToast('Gagal menyimpan layanan: ' + error.message, true);
     } else {
-      showToast(editingSrvId ? 'Data layanan diperbarui!' : 'Data layanan berhasil ditambahkan!');
+      showToast(isEditing ? 'Data layanan diperbarui!' : 'Data layanan berhasil ditambahkan!');
+      editingSrvId = null;
       resetServiceForm();
       await loadServices();
     }
