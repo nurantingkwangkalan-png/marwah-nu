@@ -490,7 +490,7 @@
   </div>
 </section>
       <!-- ===== VIEW: ASET RANTING ===== -->
-<section id="view-assets" class="hidden space-y-6">
+<section id="tab-assets" class="hidden space-y-6">
   <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
     <h3 class="text-base font-extrabold text-slate-900 mb-4">Kelola Data Aset Ranting PRNU Kwangkalan</h3>
     <form id="asetForm" onsubmit="saveAsset(event)" class="space-y-4">
@@ -669,8 +669,10 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
 
     function switchTab(name) {
   ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets'].forEach(t => {
-    document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
-    document.getElementById('nav-' + t).classList.toggle('active', t === name);
+    const tabEl = document.getElementById('tab-' + t);
+    const navEl = document.getElementById('nav-' + t);
+    if (tabEl) tabEl.classList.toggle('hidden', t !== name);
+    if (navEl) navEl.classList.toggle('active', t === name);
   });
   const titles = {
     dashboard: 'Dashboard Ringkasan',
