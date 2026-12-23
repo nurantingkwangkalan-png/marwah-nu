@@ -69,6 +69,9 @@
       <button onclick="switchTab('surat')" id="nav-surat" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
       <span>✉️</span> Arsip Surat
     </button>
+      <button onclick="switchTab('layanan')" id="nav-layanan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+  <span>🕌</span> Layanan Ranting
+</button>
     </nav>
 
     <div class="p-3 border-t border-slate-100">
@@ -427,6 +430,62 @@
     </div>
   </div>
 </section>
+      <!-- TAB 8: LAYANAN RANTING -->
+<section id="tab-layanan" class="hidden space-y-5">
+  <div class="card p-4 sm:p-5">
+    <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Kelola Data Layanan Ranting PRNU Kwangkalan</h3>
+    <form onsubmit="saveService(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <select id="srvKategori" required class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="">-- Pilih Kategori Layanan --</option>
+        <option value="peribadatan">1. Layanan Peribadatan</option>
+        <option value="pendidikan">2. Layanan Pendidikan</option>
+        <option value="kesehatan">3. Layanan Kesehatan</option>
+        <option value="usaha">4. Unit Usaha</option>
+      </select>
+      <input id="srvSubKategori" type="text" placeholder="Sub-Kategori (cth: Masjid, Mushola, TPQ, Madin, Posyandu)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="srvNama" type="text" required placeholder="Nama Lembaga / Tempat (cth: Masjid Baitur Rohim)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="srvPengelola" type="text" placeholder="Pengelola / Kepemilikan (cth: Takmir Masjid / Yayasan)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="srvAlamat" type="text" placeholder="Alamat Lengkap" class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <textarea id="srvDeskripsi" rows="4" placeholder="Rincian / Amaliyah / Susunan Takmir / Jadwal Khotib & Muadzin..." class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Foto Bangunan Fisik (JPG/PNG - opsional)</label>
+        <input id="srvFoto" type="file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Dokumen Pendukung / Piagam / Profil (PDF/JPG - opsional)</label>
+        <input id="srvDokumen" type="file" accept=".pdf,image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white" />
+      </div>
+
+      <div class="md:col-span-2 flex gap-2 pt-1">
+        <button type="submit" id="btnSaveSrv" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
+          Simpan Data Layanan
+        </button>
+        <button type="button" onclick="resetServiceForm()" id="btnCancelSrv" class="hidden px-5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+          <tr>
+            <th class="px-4 py-3">Foto</th>
+            <th class="px-4 py-3">Kategori</th>
+            <th class="px-4 py-3">Nama Lembaga / Tempat</th>
+            <th class="px-4 py-3">Alamat & Pengelola</th>
+            <th class="px-4 py-3">Dokumen</th>
+            <th class="px-4 py-3 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="serviceTableBody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
       <!-- TAB ARSIP SURAT -->
 <section id="tab-surat" class="hidden space-y-6">
   <!-- Sub-tab & Tombol Cetak -->
@@ -538,27 +597,32 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-      ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
-        document.getElementById('nav-' + t).classList.toggle('active', t === name);
-      });
-      const titles = {
-        dashboard: 'Dashboard Ringkasan',
-        keuangan: 'Manajemen Keuangan Kas',
-        agenda: 'Manajemen Agenda Kegiatan',
-        galeri: 'Manajemen Galeri Foto',
-pengurus: 'Manajemen Pengurus Ranting',
-kartanu: 'Buku Induk KartaNU',
-  surat: 'Arsip Surat Masuk & Keluar'
-      };
-      document.getElementById('pageTitle').innerText = titles[name];
+  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+    document.getElementById('nav-' + t).classList.toggle('active', t === name);
+  });
+  const titles = {
+    dashboard: 'Dashboard Ringkasan',
+    keuangan: 'Manajemen Keuangan Kas',
+    agenda: 'Manajemen Agenda Kegiatan',
+    galeri: 'Manajemen Galeri Foto',
+    pengurus: 'Manajemen Pengurus Ranting',
+    kartanu: 'Buku Induk KartaNU',
+    surat: 'Arsip Surat Masuk & Keluar',
+    layanan: 'Layanan Ranting PRNU Kwangkalan'
+  };
+  document.getElementById('pageTitle').innerText = titles[name];
+  if (name === 'layanan') loadServices();
 
-      // Otomatis tutup sidebar jika dibuka di layar HP/Tablet
-      if (window.innerWidth < 1024) {
-        document.getElementById('sidebar').classList.add('-translate-x-full');
-        document.getElementById('sidebarOverlay').classList.add('hidden');
-      }
-    }
+  // Otomatis tutup sidebar jika dibuka di layar HP/Tablet
+  if (window.innerWidth < 1024) {
+    document.getElementById('sidebar').classList.add('-translate-x-full');
+    document.getElementById('sidebarOverlay').classList.add('hidden');
+  }
+}
+```[cite: 23]
+
+Setelah selesai di-*paste*, klik tombol hijau **`Commit changes...`** → **`Commit changes`**. Tunggu 10–15 detik, lalu *refresh* halaman **`admin.html`**.
 
     async function loadAll() {
       await Promise.all([loadFinances(), loadAgendas(), loadGalleries(), loadOfficers(), loadMembers()]);
@@ -1541,6 +1605,144 @@ function exportSuratExcel() {
 
 // Panggil loadSurat() saat halaman dibuka
 loadSurat();
+    // ===== CRUD LAYANAN RANTING (SERVICES) =====
+let serviceRows = [];
+let editingSrvId = null;
+
+async function uploadLayananFile(file, prefix) {
+  if (!file) return null;
+  const ext = file.name.split('.').pop();
+  const fileName = prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+  const { error } = await sb.storage.from('layanan-docs').upload(fileName, file, { upsert: true });
+  if (error) {
+    showToast('Gagal upload file: ' + error.message, true);
+    return null;
+  }
+  const { data } = sb.storage.from('layanan-docs').getPublicUrl(fileName);
+  return data.publicUrl;
+}
+
+const KATEGORI_LABEL = {
+  peribadatan: '1. Peribadatan',
+  pendidikan: '2. Pendidikan',
+  kesehatan: '3. Kesehatan',
+  usaha: '4. Unit Usaha'
+};
+
+const KATEGORI_RANK = { peribadatan: 1, pendidikan: 2, kesehatan: 3, usaha: 4 };
+
+async function loadServices() {
+  const { data, error } = await sb.from('services').select('*').order('id', { ascending: true });
+  if (error) return showToast('Gagal memuat data layanan', true);
+  serviceRows = (data || []).sort((a, b) => (KATEGORI_RANK[a.kategori] || 99) - (KATEGORI_RANK[b.kategori] || 99));
+
+  const tbody = document.getElementById('serviceTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = serviceRows.map(s =>
+    '<tr class="hover:bg-slate-50">' +
+      '<td class="px-4 py-2.5">' +
+        (s.foto_url ? '<img src="' + s.foto_url + '" class="w-12 h-12 rounded-lg object-cover border border-slate-200 bg-white" />' : '<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 text-xs">-</div>') +
+      '</td>' +
+      '<td class="px-4 py-2.5">' +
+        '<div class="text-xs font-bold text-emerald-700">' + (KATEGORI_LABEL[s.kategori] || s.kategori) + '</div>' +
+        (s.sub_kategori ? '<div class="text-[11px] text-slate-500">' + s.sub_kategori + '</div>' : '') +
+      '</td>' +
+      '<td class="px-4 py-2.5 font-semibold text-slate-800">' + (s.nama || '-') + '</td>' +
+      '<td class="px-4 py-2.5 text-xs text-slate-600">' +
+        '<div>' + (s.alamat || '-') + '</div>' +
+        (s.pengelola ? '<div class="text-[11px] text-slate-400 mt-0.5">Pengelola: ' + s.pengelola + '</div>' : '') +
+      '</td>' +
+      '<td class="px-4 py-2.5">' +
+        (s.dokumen_url ? '<a href="' + s.dokumen_url + '" target="_blank" class="text-xs font-bold text-emerald-700 hover:underline">📄 Lihat PDF/File</a>' : '<span class="text-xs text-slate-400">-</span>') +
+      '</td>' +
+      '<td class="px-4 py-2.5 text-center space-x-2 whitespace-nowrap">' +
+        '<button onclick="editService(\'' + s.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+        '<button onclick="deleteService(\'' + s.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+      '</td>' +
+    '</tr>'
+  ).join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data layanan</td></tr>';
+}
+
+async function saveService(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btnSaveSrv');
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+
+  try {
+    const existing = editingSrvId ? serviceRows.find(r => String(r.id) === String(editingSrvId)) : null;
+    const fotoFile = document.getElementById('srvFoto').files[0];
+    const dokFile = document.getElementById('srvDokumen').files[0];
+
+    const fotoUrl = fotoFile ? await uploadLayananFile(fotoFile, 'foto') : (existing ? existing.foto_url : null);
+    const dokUrl = dokFile ? await uploadLayananFile(dokFile, 'dok') : (existing ? existing.dokumen_url : null);
+
+    const payload = {
+      kategori: document.getElementById('srvKategori').value,
+      sub_kategori: document.getElementById('srvSubKategori').value.trim(),
+      nama: document.getElementById('srvNama').value.trim(),
+      pengelola: document.getElementById('srvPengelola').value.trim(),
+      alamat: document.getElementById('srvAlamat').value.trim(),
+      deskripsi: document.getElementById('srvDeskripsi').value.trim(),
+      foto_url: fotoUrl,
+      dokumen_url: dokUrl
+    };
+
+    const { error } = editingSrvId
+      ? await sb.from('services').update(payload).eq('id', editingSrvId)
+      : await sb.from('services').insert(payload);
+
+    if (error) {
+      showToast('Gagal menyimpan layanan: ' + error.message, true);
+    } else {
+      showToast(editingSrvId ? 'Data layanan diperbarui!' : 'Data layanan berhasil ditambahkan!');
+      resetServiceForm();
+      await loadServices();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerText = editingSrvId ? 'Update Data Layanan' : 'Simpan Data Layanan';
+  }
+}
+
+function editService(id) {
+  const s = serviceRows.find(r => String(r.id) === String(id));
+  if (!s) return;
+  editingSrvId = id;
+  document.getElementById('srvKategori').value = s.kategori || '';
+  document.getElementById('srvSubKategori').value = s.sub_kategori || '';
+  document.getElementById('srvNama').value = s.nama || '';
+  document.getElementById('srvPengelola').value = s.pengelola || '';
+  document.getElementById('srvAlamat').value = s.alamat || '';
+  document.getElementById('srvDeskripsi').value = s.deskripsi || '';
+  document.getElementById('srvFoto').value = '';
+  document.getElementById('srvDokumen').value = '';
+  document.getElementById('btnSaveSrv').innerText = 'Update Data Layanan';
+  document.getElementById('btnCancelSrv').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetServiceForm() {
+  editingSrvId = null;
+  document.getElementById('srvKategori').value = '';
+  document.getElementById('srvSubKategori').value = '';
+  document.getElementById('srvNama').value = '';
+  document.getElementById('srvPengelola').value = '';
+  document.getElementById('srvAlamat').value = '';
+  document.getElementById('srvDeskripsi').value = '';
+  document.getElementById('srvFoto').value = '';
+  document.getElementById('srvDokumen').value = '';
+  document.getElementById('btnSaveSrv').innerText = 'Simpan Data Layanan';
+  document.getElementById('btnCancelSrv').classList.add('hidden');
+}
+
+async function deleteService(id) {
+  if (!confirm('Hapus data layanan ini?')) return;
+  const { error } = await sb.from('services').delete().eq('id', id);
+  if (error) return showToast('Gagal menghapus layanan', true);
+  showToast('Data layanan dihapus');
+  loadServices();
+}
       
     loadAll();
   </script>
