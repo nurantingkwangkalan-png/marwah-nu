@@ -154,7 +154,7 @@
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
           </button>
 
-          <button onclick="openInfo('Layanan Umat', 'Informasi layanan sosial, kesehatan, dan kemasyarakatan PRNU Kwangkalan.')" class="icon-tile flex flex-col items-center">
+          <button onclick="openLayanan()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-xl shadow-sm">🏥</div>
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
           </button>
@@ -233,7 +233,59 @@
       </button>
     </nav>
   </div>
+<!-- HALAMAN LAYANAN RANTING ALA LIVIN' (FULLSCREEN MOBILE) -->
+<div id="layananModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
+  <!-- Header Hijau Tua ala Livin' -->
+  <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 pt-4 pb-3 shrink-0 rounded-b-3xl shadow-md">
+    <div class="flex items-center justify-between">
+      <button onclick="closeLayananModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div class="text-center">
+        <h2 class="text-base font-extrabold tracking-tight">Layanan Ranting</h2>
+        <p class="text-[11px] text-emerald-100">PRNU Kwangkalan • Pesantren Kediri</p>
+      </div>
+      <div class="w-9"></div>
+    </div>
 
+    <!-- Tab Navigasi Horizontal ala Livin' -->
+    <div class="flex gap-2 overflow-x-auto no-scrollbar pt-4 pb-1 -mx-1 px-1">
+      <button onclick="scrollToLayanan('peribadatan')" id="tabLay-peribadatan" class="shrink-0 px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shadow-sm transition">
+        🕌 Peribadatan
+      </button>
+      <button onclick="scrollToLayanan('pendidikan')" id="tabLay-pendidikan" class="shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition">
+        🎓 Pendidikan
+      </button>
+      <button onclick="scrollToLayanan('kesehatan')" id="tabLay-kesehatan" class="shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition">
+        🏥 Kesehatan
+      </button>
+      <button onclick="scrollToLayanan('usaha')" id="tabLay-usaha" class="shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition">
+        🏪 Unit Usaha
+      </button>
+    </div>
+  </div>
+
+  <!-- Area Scroll Daftar Layanan -->
+  <div id="layananContent" class="flex-1 overflow-y-auto px-4 pt-4 pb-10 space-y-5">
+    <div class="py-10 text-center text-slate-400 text-xs">Memuat data layanan...</div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL PROFIL LAYANAN (CONTOH: PROFIL MASJID / MUSHOLA / TPQ) -->
+<div id="layananDetailModal" class="fixed inset-0 z-[60] hidden flex-col bg-white">
+  <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 py-3.5 flex items-center justify-between shrink-0 shadow-sm">
+    <button onclick="closeLayananDetail()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <h3 id="layDetailTitle" class="text-sm font-extrabold truncate px-2">Detail Layanan</h3>
+    <div class="w-9"></div>
+  </div>
+  <div id="layDetailBody" class="flex-1 overflow-y-auto p-4 space-y-4 pb-10 bg-slate-50"></div>
+</div>
   <!-- HALAMAN ARSIP SURAT (FULLSCREEN MOBILE) -->
 <div id="suratModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
   <!-- Header Hijau Tua ala Livin' -->
@@ -1057,6 +1109,149 @@ function renderMobileSurat() {
     : '';
 
   listEl.innerHTML = itemsHtml + loadMoreBtn;
+}
+    // ===== FITUR LAYANAN RANTING ALA LIVIN' (4 KATEGORI + DETAIL) =====
+let layananRows = [];
+
+const LAYANAN_GROUPS = [
+  { key: 'peribadatan', title: 'Layanan Peribadatan', icon: '🕌', badgeBg: 'bg-emerald-50 text-emerald-700' },
+  { key: 'pendidikan', title: 'Layanan Pendidikan', icon: '🎓', badgeBg: 'bg-sky-50 text-sky-700' },
+  { key: 'kesehatan', title: 'Layanan Kesehatan', icon: '🏥', badgeBg: 'bg-rose-50 text-rose-700' },
+  { key: 'usaha', title: 'Unit Usaha', icon: '🏪', badgeBg: 'bg-amber-50 text-amber-700' }
+];
+
+async function openLayanan() {
+  const modal = document.getElementById('layananModal');
+  const content = document.getElementById('layananContent');
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+
+  content.innerHTML = '<div class="py-10 text-center text-slate-400 text-xs">Mengambil data layanan dari database...</div>';
+
+  const { data, error } = await sb.from('services').select('*').order('id', { ascending: true });
+  if (error) {
+    content.innerHTML = '<div class="py-8 text-center text-rose-600 text-xs bg-rose-50 rounded-2xl border border-rose-200">Gagal memuat data layanan.</div>';
+    return;
+  }
+
+  layananRows = data || [];
+  renderLayananList();
+}
+
+function closeLayananModal() {
+  const modal = document.getElementById('layananModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function scrollToLayanan(key) {
+  LAYANAN_GROUPS.forEach(g => {
+    const btn = document.getElementById('tabLay-' + g.key);
+    if (!btn) return;
+    if (g.key === key) {
+      btn.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shadow-sm transition';
+    } else {
+      btn.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition';
+    }
+  });
+  const sec = document.getElementById('secLay-' + key);
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderLayananList() {
+  const content = document.getElementById('layananContent');
+
+  content.innerHTML = LAYANAN_GROUPS.map(g => {
+    const items = layananRows.filter(r => (r.kategori || '').toLowerCase() === g.key);
+
+    const cardsHtml = items.length
+      ? items.map(item =>
+          '<button onclick="openLayananDetail(\'' + item.id + '\')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-400 active:scale-[0.99] transition shadow-sm flex items-center justify-between gap-3">' +
+            '<div class="min-w-0 flex-1 space-y-1">' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="text-sm font-extrabold text-slate-900 truncate">' + (item.nama || '-') + '</span>' +
+                '<span class="text-emerald-600 font-bold text-sm">→</span>' +
+              '</div>' +
+              '<div class="text-[11px] text-slate-500 line-clamp-2">' + (item.alamat || item.pengelola || 'Klik untuk melihat profil lengkap') + '</div>' +
+              (item.sub_kategori ? '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ' + g.badgeBg + '">' + item.sub_kategori + '</span>' : '') +
+            '</div>' +
+            '<div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 flex items-center justify-center">' +
+              (item.foto_url
+                ? '<img src="' + item.foto_url + '" class="w-full h-full object-cover" />'
+                : '<span class="text-2xl">' + g.icon + '</span>') +
+            '</div>' +
+          '</button>'
+        ).join('')
+      : '<div class="p-4 rounded-2xl border border-dashed border-slate-200 bg-white text-center text-[11px] text-slate-400">Belum ada data pada ' + g.title + '.</div>';
+
+    return '<section id="secLay-' + g.key + '" class="space-y-2.5 scroll-mt-4">' +
+      '<div class="flex items-center justify-between px-1">' +
+        '<h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">' + g.icon + ' ' + g.title + '</h3>' +
+        '<span class="text-[10px] font-bold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full">' + items.length + ' Unit</span>' +
+      '</div>' +
+      '<div class="space-y-2.5">' + cardsHtml + '</div>' +
+    '</section>';
+  }).join('');
+}
+
+function openLayananDetail(id) {
+  const item = layananRows.find(r => String(r.id) === String(id));
+  if (!item) return;
+
+  const modal = document.getElementById('layananDetailModal');
+  const title = document.getElementById('layDetailTitle');
+  const body = document.getElementById('layDetailBody');
+
+  const g = LAYANAN_GROUPS.find(x => x.key === (item.kategori || '').toLowerCase()) || LAYANAN_GROUPS[0];
+  title.innerText = item.nama || 'Detail Layanan';
+
+  const fotoHtml = item.foto_url
+    ? '<img src="' + item.foto_url + '" class="w-full h-52 object-cover rounded-2xl border border-slate-200 shadow-sm bg-white" />'
+    : '<div class="w-full h-40 rounded-2xl bg-gradient-to-br from-emerald-50 to-slate-100 border border-slate-200 flex items-center justify-center text-5xl">' + g.icon + '</div>';
+
+  const docHtml = item.dokumen_url
+    ? '<a href="' + item.dokumen_url + '" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-800 transition shadow-sm">📄 Lihat Dokumen / Piagam / PDF Pendukung</a>'
+    : '<div class="text-center text-[11px] text-slate-400 py-2">Belum ada lampiran dokumen/piagam PDF.</div>';
+
+  body.innerHTML =
+    fotoHtml +
+    '<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">' +
+      '<div class="flex items-center gap-2 flex-wrap">' +
+        '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ' + g.badgeBg + '">' + g.title + '</span>' +
+        (item.sub_kategori ? '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">' + item.sub_kategori + '</span>' : '') +
+      '</div>' +
+      '<div>' +
+        '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Nama Lembaga / Tempat</div>' +
+        '<div class="text-base font-extrabold text-slate-900 mt-0.5">' + (item.nama || '-') + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Alamat</div>' +
+        '<div class="text-xs text-slate-700 leading-relaxed mt-0.5">' + (item.alamat || '-') + '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Pengelola / Kepemilikan</div>' +
+        '<div class="text-xs text-slate-700 leading-relaxed mt-0.5">' + (item.pengelola || '-') + '</div>' +
+      '</div>' +
+      (item.deskripsi
+        ? '<div>' +
+            '<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Rincian / Amaliyah / Takmir / Jadwal</div>' +
+            '<div class="text-xs text-slate-700 leading-relaxed mt-1 whitespace-pre-line">' + item.deskripsi + '</div>' +
+          '</div>'
+        : '') +
+    '</div>' +
+    docHtml;
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeLayananDetail() {
+  const modal = document.getElementById('layananDetailModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
 }
   </script>
 </body>
