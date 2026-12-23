@@ -1328,14 +1328,16 @@ function renderAsetList() {
       ? items.map(item =>
           '<button onclick="openAsetDetail(\'' + item.id + '\')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-400 active:scale-[0.99] transition shadow-sm flex items-center justify-between gap-3">' +
             '<div class="min-w-0 flex-1 space-y-1">' +
+              (item.kode_inventaris ? '<div class="text-[10px] font-bold text-emerald-700 tracking-wide uppercase">' + item.kode_inventaris + '</div>' : '') +
               '<div class="flex items-center gap-1.5">' +
                 '<span class="text-sm font-extrabold text-slate-900 truncate">' + (item.nama || '-') + '</span>' +
-                '<span class="text-emerald-600 text-xs font-bold">→</span>' +
               '</div>' +
               '<p class="text-[11px] text-slate-500 truncate">' + (item.pengguna_lokasi || '-') + '</p>' +
               '<div class="flex flex-wrap gap-1.5 pt-0.5">' +
                 (item.sub_kategori ? '<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">' + item.sub_kategori + '</span>' : '') +
                 (item.jumlah ? '<span class="inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-bold">' + item.jumlah + '</span>' : '') +
+                (item.tahun_penerimaan ? '<span class="inline-block px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[10px] font-bold">Th. ' + item.tahun_penerimaan + '</span>' : '') +
+                (item.asal_sumber ? '<span class="inline-block px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-bold">' + item.asal_sumber + '</span>' : '') +
               '</div>' +
             '</div>' +
             (item.foto_url
