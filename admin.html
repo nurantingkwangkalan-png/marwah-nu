@@ -72,6 +72,9 @@
       <button onclick="switchTab('layanan')" id="nav-layanan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
   <span>🕌</span> Layanan Ranting
 </button>
+      <button onclick="switchTab('assets')" id="nav-assets" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+  <span>🏢</span> Aset Ranting
+</button>
     </nav>
 
     <div class="p-3 border-t border-slate-100">
@@ -486,6 +489,74 @@
     </div>
   </div>
 </section>
+      <!-- ===== VIEW: ASET RANTING ===== -->
+<section id="view-assets" class="hidden space-y-6">
+  <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <h3 class="text-base font-extrabold text-slate-900 mb-4">Kelola Data Aset Ranting PRNU Kwangkalan</h3>
+    <form id="asetForm" onsubmit="saveAsset(event)" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <select id="asetKategori" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+          <option value="tidak_bergerak">1. Aset Tidak Bergerak (Bangunan / Tanah / Sawah)</option>
+          <option value="bergerak">2. Aset Bergerak (Motor / Mobil / Ambulan)</option>
+        </select>
+        <input id="asetSubKategori" type="text" placeholder="Jenis Data (cth: Bangunan, Sawah, Motor, Mobil)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input id="asetNama" type="text" required placeholder="Nama Aset (cth: Gedung MWC / Motor Operasional)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <input id="asetJumlah" type="text" placeholder="Jumlah (cth: 1 Unit / 250 m²)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input id="asetPenggunaLokasi" type="text" placeholder="Lokasi (utk Tidak Bergerak) / Pengguna (utk Bergerak)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <input id="asetKondisiLuas" type="text" placeholder="Luas & Status (utk Tanah) / Kondisi (utk Kendaraan)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+
+      <textarea id="asetDeskripsi" rows="3" placeholder="Keterangan tambahan / rincian surat / nomor polisi..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Foto Fisik Aset (JPG/PNG - opsional)</label>
+          <input id="asetFoto" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Lampiran STNK / BPKB / Akta Waqaf (PDF/JPG - opsional)</label>
+          <input id="asetDokumen" type="file" accept=".pdf,image/*" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="btnSaveAset" type="submit" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 rounded-xl text-sm transition shadow-sm">
+          Simpan Data Aset
+        </button>
+        <button id="btnCancelAset" type="button" onclick="resetAssetForm()" class="hidden px-6 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl text-sm transition">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabel Data Aset -->
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+            <th class="px-4 py-3">Foto</th>
+            <th class="px-4 py-3">Kategori</th>
+            <th class="px-4 py-3">Nama Aset & Jumlah</th>
+            <th class="px-4 py-3">Lokasi / Pengguna & Kondisi</th>
+            <th class="px-4 py-3">Lampiran</th>
+            <th class="px-4 py-3 text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="assetTableBody" class="divide-y divide-slate-100 text-xs">
+          <tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data aset</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
       <!-- TAB ARSIP SURAT -->
 <section id="tab-surat" class="hidden space-y-6">
   <!-- Sub-tab & Tombol Cetak -->
@@ -597,7 +668,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan'].forEach(t => {
+  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
     document.getElementById('nav-' + t).classList.toggle('active', t === name);
   });
@@ -609,10 +680,12 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     pengurus: 'Manajemen Pengurus Ranting',
     kartanu: 'Buku Induk KartaNU',
     surat: 'Arsip Surat Masuk & Keluar',
-    layanan: 'Layanan Ranting PRNU Kwangkalan'
+    layanan: 'Layanan Ranting PRNU Kwangkalan',
+    assets: 'Aset Ranting PRNU Kwangkalan'
   };
   document.getElementById('pageTitle').innerText = titles[name];
   if (name === 'layanan') loadServices();
+  if (name === 'assets') loadAssets();
 
   // Otomatis tutup sidebar jika dibuka di layar HP/Tablet
   if (window.innerWidth < 1024) {
@@ -1742,7 +1815,138 @@ async function deleteService(id) {
   showToast('Data layanan dihapus');
   loadServices();
 }
-      
+
+    // ===== CRUD ASET RANTING =====
+let assetRows = [];
+let editingAssetId = null;
+
+async function uploadAsetFile(file, prefix) {
+  const ext = file.name.split('.').pop();
+  const path = 'aset/' + prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+  const { error } = await sb.storage.from('layanan-docs').upload(path, file, { upsert: true });
+  if (error) throw error;
+  const { data } = sb.storage.from('layanan-docs').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function loadAssets() {
+  const tbody = document.getElementById('assetTableBody');
+  const { data, error } = await sb.from('assets').select('*').order('created_at', { ascending: false });
+  if (error) {
+    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-rose-500">Gagal memuat aset: ' + error.message + '</td></tr>';
+    return;
+  }
+  assetRows = data || [];
+  tbody.innerHTML = assetRows.map(r =>
+    '<tr class="hover:bg-slate-50">' +
+      '<td class="px-4 py-3">' +
+        (r.foto_url
+          ? '<img src="' + r.foto_url + '" class="w-12 h-12 rounded-xl object-cover border border-slate-200" />'
+          : '<div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">' + (r.kategori === 'bergerak' ? '🚗' : '🏢') + '</div>') +
+      '</td>' +
+      '<td class="px-4 py-3">' +
+        '<div class="font-extrabold text-emerald-700">' + (r.kategori === 'bergerak' ? '2. Bergerak' : '1. Tidak Bergerak') + '</div>' +
+        '<div class="text-slate-500">' + (r.sub_kategori || '-') + '</div>' +
+      '</td>' +
+      '<td class="px-4 py-3">' +
+        '<div class="font-extrabold text-slate-900">' + (r.nama || '-') + '</div>' +
+        '<div class="text-slate-500">Jumlah: ' + (r.jumlah || '-') + '</div>' +
+      '</td>' +
+      '<td class="px-4 py-3">' +
+        '<div class="text-slate-800">' + (r.pengguna_lokasi || '-') + '</div>' +
+        '<div class="text-slate-400">' + (r.kondisi_luas || '-') + '</div>' +
+      '</td>' +
+      '<td class="px-4 py-3">' +
+        (r.dokumen_url
+          ? '<a href="' + r.dokumen_url + '" target="_blank" class="text-emerald-700 font-bold hover:underline">📄 Lihat PDF/File</a>'
+          : '<span class="text-slate-400">-</span>') +
+      '</td>' +
+      '<td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">' +
+        '<button onclick="editAsset(\'' + r.id + '\')" class="text-amber-600 font-bold hover:underline">Edit</button>' +
+        '<button onclick="deleteAsset(\'' + r.id + '\')" class="text-rose-600 font-bold hover:underline">Hapus</button>' +
+      '</td>' +
+    '</tr>'
+  ).join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data aset</td></tr>';
+}
+
+async function saveAsset(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btnSaveAset');
+  const isEditing = Boolean(editingAssetId);
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+
+  try {
+    const existing = isEditing ? assetRows.find(r => String(r.id) === String(editingAssetId)) : null;
+    const fotoFile = document.getElementById('asetFoto').files[0];
+    const dokFile = document.getElementById('asetDokumen').files[0];
+
+    const fotoUrl = fotoFile ? await uploadAsetFile(fotoFile, 'foto') : (existing ? existing.foto_url : null);
+    const dokUrl = dokFile ? await uploadAsetFile(dokFile, 'dok') : (existing ? existing.dokumen_url : null);
+
+    const payload = {
+      kategori: document.getElementById('asetKategori').value,
+      sub_kategori: document.getElementById('asetSubKategori').value.trim(),
+      nama: document.getElementById('asetNama').value.trim(),
+      jumlah: document.getElementById('asetJumlah').value.trim(),
+      pengguna_lokasi: document.getElementById('asetPenggunaLokasi').value.trim(),
+      kondisi_luas: document.getElementById('asetKondisiLuas').value.trim(),
+      deskripsi: document.getElementById('asetDeskripsi').value.trim(),
+      foto_url: fotoUrl,
+      dokumen_url: dokUrl
+    };
+
+    const { error } = isEditing
+      ? await sb.from('assets').update(payload).eq('id', editingAssetId)
+      : await sb.from('assets').insert(payload);
+
+    if (error) {
+      showToast('Gagal menyimpan aset: ' + error.message, true);
+    } else {
+      showToast(isEditing ? 'Data aset diperbarui!' : 'Data aset berhasil ditambahkan!');
+      editingAssetId = null;
+      resetAssetForm();
+      await loadAssets();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerText = editingAssetId ? 'Update Data Aset' : 'Simpan Data Aset';
+  }
+}
+
+function editAsset(id) {
+  const r = assetRows.find(x => String(x.id) === String(id));
+  if (!r) return;
+  editingAssetId = r.id;
+  document.getElementById('asetKategori').value = r.kategori || 'tidak_bergerak';
+  document.getElementById('asetSubKategori').value = r.sub_kategori || '';
+  document.getElementById('asetNama').value = r.nama || '';
+  document.getElementById('asetJumlah').value = r.jumlah || '';
+  document.getElementById('asetPenggunaLokasi').value = r.pengguna_lokasi || '';
+  document.getElementById('asetKondisiLuas').value = r.kondisi_luas || '';
+  document.getElementById('asetDeskripsi').value = r.deskripsi || '';
+  document.getElementById('btnSaveAset').innerText = 'Update Data Aset';
+  document.getElementById('btnCancelAset').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAssetForm() {
+  editingAssetId = null;
+  document.getElementById('asetForm').reset();
+  document.getElementById('btnSaveAset').innerText = 'Simpan Data Aset';
+  document.getElementById('btnCancelAset').classList.add('hidden');
+}
+
+async function deleteAsset(id) {
+  if (!confirm('Yakin ingin menghapus data aset ini?')) return;
+  const { error } = await sb.from('assets').delete().eq('id', id);
+  if (error) {
+    showToast('Gagal menghapus aset: ' + error.message, true);
+  } else {
+    showToast('Data aset dihapus.');
+    await loadAssets();
+  }
+}
     loadAll();
   </script>
 </body>
