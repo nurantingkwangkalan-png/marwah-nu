@@ -923,26 +923,46 @@ async function uploadToGaleriBucket(file, prefix) {
 }
 
 // --- PENGURUS ---
+function getJabatanRank(jabatan) {
+  const j = (jabatan || '').toLowerCase().trim();
+  if (j === 'rais') return 1;
+  if (j.startsWith('wakil rais')) return 2;
+  if (j === 'katib') return 3;
+  if (j.startsWith('wakil katib')) return 4;
+  if (j.includes("a'wan") || j.includes('awan')) return 5;
+  if (j === 'ketua') return 6;
+  if (j.startsWith('wakil ketua')) return 7;
+  if (j === 'sekretaris') return 8;
+  if (j.startsWith('wakil sekretaris')) return 9;
+  if (j === 'bendahara') return 10;
+  if (j.startsWith('wakil bendahara')) return 11;
+  return 99;
+}
+
 async function loadOfficers() {
   const { data, error } = await sb.from('officers').select('*').order('id', { ascending: true });
   if (error) return showToast('Gagal memuat data pengurus', true);
-  officerRows = data || [];
+  officerRows = (data || []).sort((a, b) => {
+    const rankA = getJabatanRank(a.position);
+    const rankB = getJabatanRank(b.position);
+    if (rankA !== rankB) return rankA - rankB;
+    return (a.position || '').localeCompare(b.position || '', undefined, { numeric: true });
+  });
   document.getElementById('officerTableBody').innerHTML = officerRows.map(o =>
-        '<tr class="hover:bg-slate-50">' +
-          '<td class="px-4 py-2.5">' +
-            '<img src="' + (o.photo_url || 'logo-nu.png') + '" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />' +
-          '</td>' +
-          '<td class="px-4 py-2.5 font-semibold text-slate-800">' + o.name + '</td>' +
-          '<td class="px-4 py-2.5 text-emerald-700 font-bold text-xs">' + o.position + '</td>' +
-          '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.division || '-') + '</td>' +
-          '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.phone || o.nia || '-') + '</td>' +
-          '<td class="px-4 py-2.5 text-center space-x-2">' +
-            '<button onclick="editOfficer(\'' + o.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
-'<button onclick="deleteItem(\'officers\', \'' + o.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
-          '</td>' +
-        '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data pengurus</td></tr>';
+    '<tr class="hover:bg-slate-50">' +
+      '<td class="px-4 py-2.5">' +
+        '<img src="' + (o.photo_url || 'logo-nu.png') + '" class="w-10 h-10 rounded-full object-cover border border-slate-200 bg-white p-0.5" />' +
+      '</td>' +
+      '<td class="px-4 py-2.5 font-semibold text-slate-800">' + o.name + '</td>' +
+      '<td class="px-4 py-2.5 text-emerald-700 font-bold text-xs">' + o.position + '</td>' +
+      '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.division || '-') + '</td>' +
+      '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (o.phone || o.nia || '-') + '</td>' +
+      '<td class="px-4 py-2.5 text-center space-x-2">' +
+        '<button onclick="editOfficer(\'' + o.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+        '<button onclick="deleteItem(\'officers\', \'' + o.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+      '</td>' +
+    '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data pengurus</td></tr>';
 }
-
 function editOfficer(id) {
   const o = officerRows.find(r => String(r.id) === String(id));
   if (!o) return;
