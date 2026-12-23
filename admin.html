@@ -489,70 +489,72 @@
     </div>
   </div>
 </section>
-      <!-- ===== VIEW: ASET RANTING ===== -->
-<section id="tab-assets" class="hidden space-y-6">
-  <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-    <h3 class="text-base font-extrabold text-slate-900 mb-4">Kelola Data Aset Ranting PRNU Kwangkalan</h3>
-    <form id="asetForm" onsubmit="saveAsset(event)" class="space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <select id="asetKategori" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
-          <option value="tidak_bergerak">1. Aset Tidak Bergerak (Bangunan / Tanah / Sawah)</option>
-          <option value="bergerak">2. Aset Bergerak (Motor / Mobil / Ambulan)</option>
-        </select>
-        <input id="asetSubKategori" type="text" placeholder="Jenis Data (cth: Bangunan, Sawah, Motor, Mobil)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      <!-- ===== TAB: ASET RANTING ===== -->
+<section id="tab-assets" class="hidden space-y-5">
+  <div class="card p-4 sm:p-5">
+    <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Kelola Data Aset Ranting PRNU Kwangkalan</h3>
+    <form id="asetForm" onsubmit="saveAsset(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <!-- Baris 1: Kode Inventaris (Urutan Pertama) -->
+      <input id="asetKodeInventaris" type="text" placeholder="Kode Inventaris (cth: INV-001/PRNU/2026)" class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <!-- Baris 2: Kategori & Jenis Data -->
+      <select id="asetKategori" required class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="tidak_bergerak">1. Aset Tidak Bergerak (Bangunan / Tanah / Sawah)</option>
+        <option value="bergerak">2. Aset Bergerak (Motor / Mobil / Ambulan)</option>
+      </select>
+      <input id="asetSubKategori" type="text" placeholder="Jenis Data (cth: Bangunan, Sawah, Motor, Mobil)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <!-- Baris 3: Nama Aset & Jumlah -->
+      <input id="asetNama" type="text" required placeholder="Nama Aset (cth: Gedung MWC / Motor Operasional)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="asetJumlah" type="text" placeholder="Jumlah (cth: 1 Unit / 250 m²)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <!-- Baris 4: Tahun Penerimaan & Asal/Sumber -->
+      <input id="asetTahunPenerimaan" type="text" placeholder="Tahun Penerimaan (cth: 2024)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="asetAsalSumber" type="text" placeholder="Asal / Sumber (cth: Wakaf / Hibah / Pembelian Kas)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <!-- Baris 5: Lokasi/Pengguna & Kondisi/Luas -->
+      <input id="asetPenggunaLokasi" type="text" placeholder="Lokasi (utk Tidak Bergerak) / Pengguna (utk Bergerak)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="asetKondisiLuas" type="text" placeholder="Luas & Status (utk Tanah) / Kondisi (utk Kendaraan)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <!-- Baris 6: Keterangan -->
+      <textarea id="asetDeskripsi" rows="3" placeholder="Keterangan tambahan / rincian surat / nomor polisi..." class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+
+      <!-- Baris 7: Upload File -->
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Foto Fisik Aset (JPG/PNG - opsional)</label>
+        <input id="asetFoto" type="file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Lampiran STNK / BPKB / Akta Waqaf (PDF/JPG - opsional)</label>
+        <input id="asetDokumen" type="file" accept=".pdf,image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white" />
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input id="asetNama" type="text" required placeholder="Nama Aset (cth: Gedung MWC / Motor Operasional)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-        <input id="asetJumlah" type="text" placeholder="Jumlah (cth: 1 Unit / 250 m²)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input id="asetPenggunaLokasi" type="text" placeholder="Lokasi (utk Tidak Bergerak) / Pengguna (utk Bergerak)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-        <input id="asetKondisiLuas" type="text" placeholder="Luas & Status (utk Tanah) / Kondisi (utk Kendaraan)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
-      </div>
-
-      <textarea id="asetDeskripsi" rows="3" placeholder="Keterangan tambahan / rincian surat / nomor polisi..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Foto Fisik Aset (JPG/PNG - opsional)</label>
-          <input id="asetFoto" type="file" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Lampiran STNK / BPKB / Akta Waqaf (PDF/JPG - opsional)</label>
-          <input id="asetDokumen" type="file" accept=".pdf,image/*" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-        </div>
-      </div>
-
-      <div class="flex gap-3">
-        <button id="btnSaveAset" type="submit" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 rounded-xl text-sm transition shadow-sm">
+      <div class="md:col-span-2 flex gap-2 pt-1">
+        <button type="submit" id="btnSaveAset" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
           Simpan Data Aset
         </button>
-        <button id="btnCancelAset" type="button" onclick="resetAssetForm()" class="hidden px-6 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl text-sm transition">
+        <button type="button" onclick="resetAssetForm()" id="btnCancelAset" class="hidden px-5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">
           Batal
         </button>
       </div>
     </form>
   </div>
 
-  <!-- Tabel Data Aset -->
-  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="card overflow-hidden">
     <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse">
-        <thead>
-          <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+          <tr>
             <th class="px-4 py-3">Foto</th>
-            <th class="px-4 py-3">Kategori</th>
+            <th class="px-4 py-3">Kode & Kategori</th>
             <th class="px-4 py-3">Nama Aset & Jumlah</th>
+            <th class="px-4 py-3">Tahun & Sumber</th>
             <th class="px-4 py-3">Lokasi / Pengguna & Kondisi</th>
             <th class="px-4 py-3">Lampiran</th>
             <th class="px-4 py-3 text-right">Aksi</th>
           </tr>
         </thead>
-        <tbody id="assetTableBody" class="divide-y divide-slate-100 text-xs">
-          <tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data aset</td></tr>
-        </tbody>
+        <tbody id="assetTableBody" class="divide-y divide-slate-100"></tbody>
       </table>
     </div>
   </div>
@@ -1835,7 +1837,7 @@ async function loadAssets() {
   const tbody = document.getElementById('assetTableBody');
   const { data, error } = await sb.from('assets').select('*').order('created_at', { ascending: false });
   if (error) {
-    tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-rose-500">Gagal memuat aset: ' + error.message + '</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-rose-500">Gagal memuat aset: ' + error.message + '</td></tr>';
     return;
   }
   assetRows = data || [];
@@ -1847,16 +1849,21 @@ async function loadAssets() {
           : '<div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">' + (r.kategori === 'bergerak' ? '🚗' : '🏢') + '</div>') +
       '</td>' +
       '<td class="px-4 py-3">' +
-        '<div class="font-extrabold text-emerald-700">' + (r.kategori === 'bergerak' ? '2. Bergerak' : '1. Tidak Bergerak') + '</div>' +
-        '<div class="text-slate-500">' + (r.sub_kategori || '-') + '</div>' +
+        '<div class="font-extrabold text-slate-900">' + (r.kode_inventaris || '-') + '</div>' +
+        '<div class="font-bold text-emerald-700 text-xs">' + (r.kategori === 'bergerak' ? '2. Bergerak' : '1. Tidak Bergerak') + '</div>' +
+        '<div class="text-slate-500 text-xs">' + (r.sub_kategori || '-') + '</div>' +
       '</td>' +
       '<td class="px-4 py-3">' +
         '<div class="font-extrabold text-slate-900">' + (r.nama || '-') + '</div>' +
-        '<div class="text-slate-500">Jumlah: ' + (r.jumlah || '-') + '</div>' +
+        '<div class="text-slate-500 text-xs">Jumlah: ' + (r.jumlah || '-') + '</div>' +
+      '</td>' +
+      '<td class="px-4 py-3">' +
+        '<div class="text-slate-800 font-semibold">' + (r.tahun_penerimaan || '-') + '</div>' +
+        '<div class="text-slate-500 text-xs">' + (r.asal_sumber || '-') + '</div>' +
       '</td>' +
       '<td class="px-4 py-3">' +
         '<div class="text-slate-800">' + (r.pengguna_lokasi || '-') + '</div>' +
-        '<div class="text-slate-400">' + (r.kondisi_luas || '-') + '</div>' +
+        '<div class="text-slate-400 text-xs">' + (r.kondisi_luas || '-') + '</div>' +
       '</td>' +
       '<td class="px-4 py-3">' +
         (r.dokumen_url
@@ -1868,7 +1875,7 @@ async function loadAssets() {
         '<button onclick="deleteAsset(\'' + r.id + '\')" class="text-rose-600 font-bold hover:underline">Hapus</button>' +
       '</td>' +
     '</tr>'
-  ).join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data aset</td></tr>';
+  ).join('') || '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Belum ada data aset</td></tr>';
 }
 
 async function saveAsset(e) {
@@ -1887,10 +1894,13 @@ async function saveAsset(e) {
     const dokUrl = dokFile ? await uploadAsetFile(dokFile, 'dok') : (existing ? existing.dokumen_url : null);
 
     const payload = {
+      kode_inventaris: document.getElementById('asetKodeInventaris').value.trim(),
       kategori: document.getElementById('asetKategori').value,
       sub_kategori: document.getElementById('asetSubKategori').value.trim(),
       nama: document.getElementById('asetNama').value.trim(),
       jumlah: document.getElementById('asetJumlah').value.trim(),
+      tahun_penerimaan: document.getElementById('asetTahunPenerimaan').value.trim(),
+      asal_sumber: document.getElementById('asetAsalSumber').value.trim(),
       pengguna_lokasi: document.getElementById('asetPenggunaLokasi').value.trim(),
       kondisi_luas: document.getElementById('asetKondisiLuas').value.trim(),
       deskripsi: document.getElementById('asetDeskripsi').value.trim(),
@@ -1920,10 +1930,13 @@ function editAsset(id) {
   const r = assetRows.find(x => String(x.id) === String(id));
   if (!r) return;
   editingAssetId = r.id;
+  document.getElementById('asetKodeInventaris').value = r.kode_inventaris || '';
   document.getElementById('asetKategori').value = r.kategori || 'tidak_bergerak';
   document.getElementById('asetSubKategori').value = r.sub_kategori || '';
   document.getElementById('asetNama').value = r.nama || '';
   document.getElementById('asetJumlah').value = r.jumlah || '';
+  document.getElementById('asetTahunPenerimaan').value = r.tahun_penerimaan || '';
+  document.getElementById('asetAsalSumber').value = r.asal_sumber || '';
   document.getElementById('asetPenggunaLokasi').value = r.pengguna_lokasi || '';
   document.getElementById('asetKondisiLuas').value = r.kondisi_luas || '';
   document.getElementById('asetDeskripsi').value = r.deskripsi || '';
