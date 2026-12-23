@@ -1169,7 +1169,21 @@ function renderLayananList() {
   const content = document.getElementById('layananContent');
 
   content.innerHTML = LAYANAN_GROUPS.map(g => {
-    const items = layananRows.filter(r => (r.kategori || '').toLowerCase() === g.key);
+    const items = layananRows
+  .filter(r => (r.kategori || '').toLowerCase() === g.key)
+  .sort((a, b) => {
+    if (g.key === 'peribadatan') {
+      const getRank = x => {
+        const teks = ((x.sub_kategori || '') + ' ' + (x.nama || '')).toLowerCase();
+        if (teks.includes('masjid')) return 1;
+        if (teks.includes('mushola') || teks.includes('musholla') || teks.includes('langgar')) return 2;
+        return 3;
+      };
+      const diff = getRank(a) - getRank(b);
+      if (diff !== 0) return diff;
+    }
+    return (a.nama || '').localeCompare(b.nama || '');
+  });
 
     const cardsHtml = items.length
       ? items.map(item =>
