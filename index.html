@@ -1150,15 +1150,19 @@ function closeLayananModal() {
 function scrollToLayanan(key) {
   LAYANAN_GROUPS.forEach(g => {
     const btn = document.getElementById('tabLay-' + g.key);
-    if (!btn) return;
-    if (g.key === key) {
-      btn.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shadow-sm transition';
-    } else {
-      btn.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition';
+    if (btn) {
+      if (g.key === key) {
+        btn.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shadow-sm transition';
+      } else {
+        btn.className = 'shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition';
+      }
+    }
+
+    const sec = document.getElementById('secLay-' + g.key);
+    if (sec) {
+      sec.style.display = (g.key === key) ? 'block' : 'none';
     }
   });
-  const sec = document.getElementById('secLay-' + key);
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderLayananList() {
