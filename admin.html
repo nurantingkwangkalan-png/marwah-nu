@@ -737,7 +737,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets'].forEach(t => {
+  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets', 'arsip-dok'].forEach(t => {
     const tabEl = document.getElementById('tab-' + t);
     const navEl = document.getElementById('nav-' + t);
     if (tabEl) tabEl.classList.toggle('hidden', t !== name);
