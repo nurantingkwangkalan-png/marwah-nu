@@ -75,6 +75,10 @@
       <button onclick="switchTab('assets')" id="nav-assets" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
   <span>🏢</span> Aset Ranting
 </button>
+      <button onclick="switchTab('arsip-dok')" id="nav-arsip-dok" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
+  <span>🗂️</span>
+  <span>Arsip Dokumen</span>
+</button>
     </nav>
 
     <div class="p-3 border-t border-slate-100">
@@ -559,6 +563,69 @@
     </div>
   </div>
 </section>
+      <!-- ===== TAB: ARSIP DOKUMEN (SK, AD/ART, PERKUM) ===== -->
+<section id="tab-arsip-dok" class="hidden space-y-5">
+  <div class="card p-4 sm:p-5">
+    <h3 class="font-extrabold text-slate-900 mb-4 text-sm sm:text-base">Kelola Arsip Dokumen Organisasi (SK, AD/ART, Perkum)</h3>
+    <form id="arsipDokForm" onsubmit="saveArsipDok(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <input id="adTipe" type="text" placeholder="Tipe Dokumen (cth: Peraturan Organisasi / SK)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="adJenis" type="text" placeholder="Jenis/Bentuk (cth: SK Pengurus / AD/ART / Perkum)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <input id="adSingkatan" type="text" placeholder="Singkatan Jenis (cth: SK PCNU / PERKUM)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="adNomor" type="text" placeholder="Nomor Dokumen (cth: 27)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <input id="adTahun" type="text" placeholder="Tahun (cth: 2026)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <select id="adStatus" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="Berlaku">Berlaku</option>
+        <option value="Tidak Berlaku">Tidak Berlaku</option>
+        <option value="Diubah">Diubah</option>
+      </select>
+
+      <input id="adJudul" type="text" required placeholder="Judul Lengkap Dokumen *" class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <input id="adBadan" type="text" placeholder="Badan / Penerbit (cth: PCNU Kota Kediri)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="adTempat" type="text" placeholder="Tempat Penetapan (cth: Kediri)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <input id="adTanggal" type="text" placeholder="Tanggal Penetapan (cth: 23 Desember 2026)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+      <input id="adSumber" type="text" placeholder="Sumber (cth: Arsip Sekretariat / Tidak Ada)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <input id="adTematik" type="text" placeholder="Tematik / Kategori (cth: Kepengurusan / Organisasi)" class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+
+      <textarea id="adAbstrak" rows="3" placeholder="Abstrak / Ringkasan isi dokumen (opsional)..." class="md:col-span-2 px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+
+      <div class="md:col-span-2">
+        <label class="block text-xs font-bold text-slate-600 mb-1">Upload File Dokumen (PDF / JPG / PNG - wajib utk dokumen baru)</label>
+        <input id="adFile" type="file" accept=".pdf,image/*" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white" />
+      </div>
+
+      <div class="md:col-span-2 flex gap-2 pt-1">
+        <button type="submit" id="btnSaveArsipDok" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm transition">
+          Simpan Arsip Dokumen
+        </button>
+        <button type="button" onclick="resetArsipDokForm()" id="btnCancelArsipDok" class="hidden px-5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">
+          Batal
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase">
+          <tr>
+            <th class="px-4 py-3">Jenis & Nomor</th>
+            <th class="px-4 py-3">Judul Dokumen</th>
+            <th class="px-4 py-3">Status & Tgl</th>
+            <th class="px-4 py-3">File</th>
+            <th class="px-4 py-3 text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="arsipDokTableBody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
       <!-- TAB ARSIP SURAT -->
 <section id="tab-surat" class="hidden space-y-6">
   <!-- Sub-tab & Tombol Cetak -->
@@ -685,11 +752,13 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     kartanu: 'Buku Induk KartaNU',
     surat: 'Arsip Surat Masuk & Keluar',
     layanan: 'Layanan Ranting PRNU Kwangkalan',
-    assets: 'Aset Ranting PRNU Kwangkalan'
+    assets: 'Aset Ranting PRNU Kwangkalan',
+'arsip-dok': 'Arsip Dokumen Organisasi'
   };
   document.getElementById('pageTitle').innerText = titles[name];
   if (name === 'layanan') loadServices();
   if (name === 'assets') loadAssets();
+      if (name === 'arsip-dok') loadArsipDok();
 
   // Otomatis tutup sidebar jika dibuka di layar HP/Tablet
   if (window.innerWidth < 1024) {
@@ -1960,6 +2029,146 @@ async function deleteAsset(id) {
   } else {
     showToast('Data aset dihapus.');
     await loadAssets();
+  }
+}
+    // ===== CRUD ARSIP DOKUMEN (SK, AD/ART, PERKUM) =====
+let arsipDokRows = [];
+let editingArsipDokId = null;
+
+async function uploadArsipDokFile(file) {
+  const ext = file.name.split('.').pop();
+  const path = 'arsip_dokumen/dok_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+  const { error } = await sb.storage.from('layanan-docs').upload(path, file, { upsert: true });
+  if (error) throw error;
+  const { data } = sb.storage.from('layanan-docs').getPublicUrl(path);
+  return { url: data.publicUrl, type: file.type || ext };
+}
+
+async function loadArsipDok() {
+  const tbody = document.getElementById('arsipDokTableBody');
+  if (!tbody) return;
+  const { data, error } = await sb.from('arsip_dokumen').select('*').order('created_at', { ascending: false });
+  if (error) {
+    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-rose-500">Gagal memuat arsip: ' + error.message + '</td></tr>';
+    return;
+  }
+  arsipDokRows = data || [];
+  tbody.innerHTML = arsipDokRows.map(r =>
+    '<tr class="hover:bg-slate-50">' +
+      '<td class="px-4 py-3">' +
+        '<div class="font-bold text-slate-800 text-xs">' + (r.jenis_dokumen || r.tipe_dokumen || '-') + '</div>' +
+        '<div class="text-slate-500 text-xs">No. ' + (r.nomor || '-') + ' / ' + (r.tahun || '-') + '</div>' +
+      '</td>' +
+      '<td class="px-4 py-3 font-semibold text-slate-900 max-w-xs">' + (r.judul || '-') + '</td>' +
+      '<td class="px-4 py-3">' +
+        '<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">' + (r.status || 'Berlaku') + '</span>' +
+        '<div class="text-slate-500 text-xs mt-0.5">' + (r.tanggal_penetapan || '-') + '</div>' +
+      '</td>' +
+      '<td class="px-4 py-3">' +
+        (r.file_url
+          ? '<a href="' + r.file_url + '" target="_blank" class="text-emerald-700 font-bold hover:underline text-xs">📄 Lihat File</a>'
+          : '<span class="text-slate-400 text-xs">-</span>') +
+      '</td>' +
+      '<td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">' +
+        '<button onclick="editArsipDok(\'' + r.id + '\')" class="text-amber-600 font-bold hover:underline text-xs">Edit</button>' +
+        '<button onclick="deleteArsipDok(\'' + r.id + '\')" class="text-rose-600 font-bold hover:underline text-xs">Hapus</button>' +
+      '</td>' +
+    '</tr>'
+  ).join('') || '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">Belum ada arsip dokumen</td></tr>';
+}
+
+async function saveArsipDok(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btnSaveArsipDok');
+  const isEditing = Boolean(editingArsipDokId);
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+
+  try {
+    const existing = isEditing ? arsipDokRows.find(r => String(r.id) === String(editingArsipDokId)) : null;
+    const file = document.getElementById('adFile').files[0];
+    let fileUrl = existing ? existing.file_url : null;
+    let fileType = existing ? existing.file_type : null;
+
+    if (file) {
+      const uploaded = await uploadArsipDokFile(file);
+      fileUrl = uploaded.url;
+      fileType = uploaded.type;
+    }
+
+    const payload = {
+      tipe_dokumen: document.getElementById('adTipe').value.trim(),
+      jenis_dokumen: document.getElementById('adJenis').value.trim(),
+      singkatan_jenis: document.getElementById('adSingkatan').value.trim(),
+      nomor: document.getElementById('adNomor').value.trim(),
+      tahun: document.getElementById('adTahun').value.trim(),
+      status: document.getElementById('adStatus').value,
+      judul: document.getElementById('adJudul').value.trim(),
+      badan_penerbit: document.getElementById('adBadan').value.trim(),
+      tempat_penetapan: document.getElementById('adTempat').value.trim(),
+      tanggal_penetapan: document.getElementById('adTanggal').value.trim(),
+      sumber: document.getElementById('adSumber').value.trim(),
+      tematik: document.getElementById('adTematik').value.trim(),
+      abstrak: document.getElementById('adAbstrak').value.trim(),
+      file_url: fileUrl,
+      file_type: fileType
+    };
+
+    const { error } = isEditing
+      ? await sb.from('arsip_dokumen').update(payload).eq('id', editingArsipDokId)
+      : await sb.from('arsip_dokumen').insert(payload);
+
+    if (error) {
+      showToast('Gagal menyimpan arsip: ' + error.message, true);
+    } else {
+      showToast(isEditing ? 'Arsip dokumen diperbarui!' : 'Arsip dokumen berhasil diunggah!');
+      editingArsipDokId = null;
+      resetArsipDokForm();
+      await loadArsipDok();
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerText = editingArsipDokId ? 'Update Arsip Dokumen' : 'Simpan Arsip Dokumen';
+  }
+}
+
+function editArsipDok(id) {
+  const r = arsipDokRows.find(x => String(x.id) === String(id));
+  if (!r) return;
+  editingArsipDokId = r.id;
+  document.getElementById('adTipe').value = r.tipe_dokumen || '';
+  document.getElementById('adJenis').value = r.jenis_dokumen || '';
+  document.getElementById('adSingkatan').value = r.singkatan_jenis || '';
+  document.getElementById('adNomor').value = r.nomor || '';
+  document.getElementById('adTahun').value = r.tahun || '';
+  document.getElementById('adStatus').value = r.status || 'Berlaku';
+  document.getElementById('adJudul').value = r.judul || '';
+  document.getElementById('adBadan').value = r.badan_penerbit || '';
+  document.getElementById('adTempat').value = r.tempat_penetapan || '';
+  document.getElementById('adTanggal').value = r.tanggal_penetapan || '';
+  document.getElementById('adSumber').value = r.sumber || '';
+  document.getElementById('adTematik').value = r.tematik || '';
+  document.getElementById('adAbstrak').value = r.abstrak || '';
+  document.getElementById('btnSaveArsipDok').innerText = 'Update Arsip Dokumen';
+  document.getElementById('btnCancelArsipDok').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetArsipDokForm() {
+  editingArsipDokId = null;
+  document.getElementById('arsipDokForm').reset();
+  document.getElementById('btnSaveArsipDok').innerText = 'Simpan Arsip Dokumen';
+  document.getElementById('btnCancelArsipDok').classList.add('hidden');
+}
+
+async function deleteArsipDok(id) {
+  if (!confirm('Yakin ingin menghapus arsip dokumen ini?')) return;
+  const { error } = await sb.from('arsip_dokumen').delete().eq('id', id);
+  if (error) {
+    showToast('Gagal menghapus arsip: ' + error.message, true);
+  } else {
+    showToast('Arsip dokumen dihapus.');
+    await loadArsipDok();
   }
 }
     loadAll();
