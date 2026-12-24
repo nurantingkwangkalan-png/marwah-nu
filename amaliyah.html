@@ -43,15 +43,19 @@
         </svg>
       </a>
 
-      <!-- Tab Pill Atas -->
-      <div class="flex-1 bg-white/20 p-1 rounded-full grid grid-cols-2 text-xs font-bold">
+      <!-- Tab Pill Atas (3 Pilihan) -->
+      <div class="flex-1 bg-white/20 p-1 rounded-full grid grid-cols-3 text-[11px] font-bold">
         <button type="button" onclick="switchAmaliyahTab('asmaul')" id="tabBtn-asmaul"
-          class="py-1.5 px-2 rounded-full bg-white text-[#007d34] shadow-sm transition truncate">
+          class="py-1.5 px-1 rounded-full bg-white text-[#007d34] shadow-sm transition truncate">
           Asma'ul Husna
         </button>
         <button type="button" onclick="switchAmaliyahTab('syiir')" id="tabBtn-syiir"
-          class="py-1.5 px-2 rounded-full text-white/95 hover:text-white transition truncate">
+          class="py-1.5 px-1 rounded-full text-white/95 hover:text-white transition truncate">
           Syi'ir Do'a
+        </button>
+        <button type="button" onclick="switchAmaliyahTab('fadhilah')" id="tabBtn-fadhilah"
+          class="py-1.5 px-1 rounded-full text-white/95 hover:text-white transition truncate">
+          Fadhilah
         </button>
       </div>
 
@@ -187,99 +191,122 @@
       </div>
 
       <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
-        <!-- Pembuka Syi'ir -->
+        <!-- Bait 1 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size font-bold text-slate-900">
             يَا رَبَّنَا يَا رَبَّنَا اغْفِرْ لَنَا ذُنُوْبَنَا<br />
-            وَاكْشِفْ لَنَا كُلَّ الْأَذَى * وَفَرِّجْ مَا أَهَمَّنَا
+            وَائْذَنْ لَنَا نَيْلَ الْمُنَى سَهِّلْ لِمَا أَهَمَّنَا
           </div>
         </div>
 
+        <!-- Bait 2 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size text-slate-900">
             يَا رَبَّنَا يَا رَبَّنَا نَسْأَلُ عِلْمًا نَافِعًا<br />
-            وَأَرْزَاقًا مُبَارَكًا * وَأَبْدَانًا مُصَحَّحًا
+            وَأَرْزَاقًا مُبَارَكًا وَأَبْدَانًا مُصَحَّحًا
           </div>
         </div>
 
-        <!-- Fadhilah Kalimat Thayyibah -->
-        <div class="px-5 py-4 bg-emerald-50/50 text-center">
-          <div class="font-arab font-bold text-[#007d34] text-2xl">﴿ فَضِيْلَةُ كَلِمَةٍ طَيِّبَةٍ ﴾</div>
-        </div>
-
+        <!-- Bait 3 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size text-slate-900">
-            لَا إِلٰهَ إِلَّا اللهُ * قَدْ أَتَانَا فِي الْأَخْبَارِ<br />
+            يَا رَبَّنَا يَا رَبَّنَا هَبْ لَنَا سَعَةَ الدُّنْيَا<br />
+            وَاجْعَلْ أَوْسَعَ رِزْقِكَ لَنَا عِنْدَ كِبَرِنَا
+          </div>
+        </div>
+
+        <!-- Bait 4 -->
+        <div class="px-5 py-5">
+          <div class="font-arab arab-size text-slate-900">
+            يَا رَبَّنَا يَا رَبَّنَا أَصْلِحْ لَنَا فِيْ دِيْنِنَا<br />
+            وَدُنْيَانَا وَأُخْرَانَا وَأَصْلِحْ ذُرِّيَّاتِنَا
+          </div>
+        </div>
+
+        <!-- Bait 5 -->
+        <div class="px-5 py-5">
+          <div class="font-arab arab-size text-slate-900">
+            يَا رَبَّنَا يَا رَبَّنَا لِمَنْ بَغَى وَكَادَنَا<br />
+            بِسُوْءٍ وَحَسَدَنَا اِكْفِنَاهُمْ مَا يُؤْذِيْنَا
+          </div>
+        </div>
+
+        <!-- Bait 6 -->
+        <div class="px-5 py-5">
+          <div class="font-arab arab-size text-slate-900">
+            يَا رَبَّنَا يَا رَبَّنَا صَلِّ عَلَى أَحْمَدَ الْأَمِيْنِ<br />
+            وَآلِهِ وَصَحْبِهِ وَالتَّابِعِيْنَ أَجْمَعِيْنَ
+          </div>
+        </div>
+
+        <!-- Penutup & Penyusun -->
+        <div class="px-5 py-5 bg-emerald-50/40">
+          <div class="font-arab arab-size font-bold text-[#007d34]">
+            آمِيْنَ آمِيْنَ آمِيْنَ آمِيْنَ وَيَا إِلٰهَ الْعَالَمِيْنَ<br />
+            آمِيْنَ آمِيْنَ آمِيْنَ آمِيْنَ وَيَا مُجِيْبَ السَّائِلِيْنَ
+          </div>
+          <div class="font-arab text-slate-400 text-base mt-4 leading-loose">
+            قَدْ أَلَّفَ هٰذَا الدُّعَاءَ<br />
+            مُحَمَّدُ فُؤَادِ تَقِيِّ الدِّينِ يُونُسَ بْنِ مُحَمَّدٍ نَوَوِي يُونُسَ بْنِ مُحَمَّدٍ يُونُسَ بْنِ عَبْدِ اللهِ بْنِ عُمَرَ قَدِيْرِي<br />
+            تَغَمَّدَهُمُ اللهُ تَعَالَى بِرَحْمَتِهِ وَرِضْوَانِهِ فِي الدَّارَيْنِ آمِيْنَ<br />
+            فِيْ نَهَارِ يَوْمِ الْأَرْبِعَاءِ فَاهِيْع ١٤ رَبِيْعِ الثَّانِي ١٤٣٠ هـ / ١٥-٤-٢٠٠٩ م
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 3: FADHILAH KALIMAT THAYYIBAH ==================== -->
+    <section id="panel-fadhilah" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center">
+        <div class="font-arab font-bold text-[#007d34] text-3xl leading-relaxed">﴿ فَضِيْلَةُ كَلِمَةٍ طَيِّبَةٍ ﴾</div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+        <!-- Nomor 1 -->
+        <div class="px-5 py-5">
+          <div class="font-arab arab-size text-slate-900">
+            لَا إِلٰهَ إِلَّا اللهُ ﴿١﴾ قَدْ أَتَانَا فِي الْأَخْبَارِ<br />
             لَا إِلٰهَ إِلَّا اللهُ * هِيَ أَفْضَلُ الْأَذْكَارِ
           </div>
         </div>
 
+        <!-- Nomor 2 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size text-slate-900">
-            لَا إِلٰهَ إِلَّا اللهُ * بِهَا تَحْصُلُ الْأَمَانَ<br />
+            لَا إِلٰهَ إِلَّا اللهُ ﴿٢﴾ بِهَا تَحْصُلُ الْأَمَانُ<br />
             لَا إِلٰهَ إِلَّا اللهُ * هِيَ مِفْتَاحُ الْجِنَانِ
           </div>
         </div>
 
+        <!-- Nomor 3 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size text-slate-900">
-            لَا إِلٰهَ إِلَّا اللهُ * بِهَا تَمْحُو السَّيِّئَاتِ<br />
+            لَا إِلٰهَ إِلَّا اللهُ ﴿٣﴾ بِهَا تَمْحُو السَّيِّئَاتِ<br />
             لَا إِلٰهَ إِلَّا اللهُ * هِيَ تَرْفَعُ الدَّرَجَاتِ
           </div>
         </div>
 
+        <!-- Nomor 4 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size text-slate-900">
-            لَا إِلٰهَ إِلَّا اللهُ * أَفْضَلُ ذِكْرِ الْعِبَادِ<br />
+            لَا إِلٰهَ إِلَّا اللهُ ﴿٤﴾ أَفْضَلُ ذِكْرِ الْعِبَادِ<br />
             لَا إِلٰهَ إِلَّا اللهُ * هِيَ أَفْضَلُ مِنْ جِهَادِ
           </div>
         </div>
 
+        <!-- Nomor 5 -->
         <div class="px-5 py-5">
           <div class="font-arab arab-size text-slate-900">
-            لَا إِلٰهَ إِلَّا اللهُ * هِيَ حِصْنُ السَّعَادَةِ<br />
+            لَا إِلٰهَ إِلَّا اللهُ ﴿٥﴾ هِيَ حِصْنُ السَّعَادَةِ<br />
             لَا إِلٰهَ إِلَّا اللهُ * مَنْ دَخَلَهَا نَجَاةٌ
           </div>
         </div>
 
-        <!-- Penutup Doa Syi'ir -->
-        <div class="px-5 py-5">
-          <div class="font-arab arab-size text-slate-900">
-            يَا رَبَّنَا يَا رَبَّنَا هَبْ لَنَا سَعَةَ الدُّنْيَا<br />
-            وَاجْعَلْ أَوْسَعَ رِزْقِكَ * لَنَا عِنْدَ كِبَرِنَا
-          </div>
-        </div>
-
-        <div class="px-5 py-5">
-          <div class="font-arab arab-size text-slate-900">
-            يَا رَبَّنَا يَا رَبَّنَا أَصْلِحْ لَنَا فِيْ دِيْنِنَا<br />
-            وَدُنْيَانَا وَأُخْرَانَا * وَأَصْلِحْ ذُرِّيَّاتِنَا
-          </div>
-        </div>
-
-        <div class="px-5 py-5">
-          <div class="font-arab arab-size text-slate-900">
-            يَا رَبَّنَا يَا رَبَّنَا لِمَنْ بَغَى وَكَادَنَا<br />
-            بِسُوْءٍ وَحَسَدَنَا * كُفَّنَا مَا يُؤْذِيْنَا
-          </div>
-        </div>
-
-        <div class="px-5 py-5">
-          <div class="font-arab arab-size text-slate-900">
-            يَا رَبَّنَا يَا رَبَّنَا صَلِّ عَلَى أَحْمَدَ الْأَمِيْنِ<br />
-            وَآلِهِ وَصَحْبِهِ * وَالتَّابِعِيْنَ أَجْمَعِيْنَ
-          </div>
-        </div>
-
+        <!-- Penyusun & Tanggal -->
         <div class="px-5 py-5 bg-emerald-50/40">
-          <div class="font-arab arab-size font-bold text-[#007d34]">
-            آمِيْنَ آمِيْنَ آمِيْنَ آمِيْنَ * وَيَا إِلٰهَ الْعَالَمِيْنَ<br />
-            آمِيْنَ آمِيْنَ آمِيْنَ آمِيْنَ * وَيَا مُجِيْبَ السَّائِلِيْنَ
-          </div>
-          <div class="font-arab text-slate-400 text-base mt-3 leading-loose">
-            قَدْ أَلَّفَ هٰذَا الدُّعَاءَ<br />
-            مُحَمَّدُ فُؤَادِ تَقِيِّ الدِّينِ يُونُسَ بْنِ مُحَمَّدٍ نُورِي يُونُسَ بْنِ مُحَمَّدٍ يُونُسَ بْنِ عَبْدِ اللهِ بْنِ عُمَرَ قَدِيْرِي<br />
-            تَغَمَّدَهُمُ اللهُ تَعَالَى بِرَحْمَتِهِ وَرِضْوَانِهِ فِي الدَّارَيْنِ آمِيْنَ
+          <div class="font-arab text-slate-400 text-base leading-loose">
+            لِلْفَقِيْرِ مُحَمَّدِ فُؤَادِ تَقِيِّ الدِّينِ يُونُسَ بْنِ مُحَمَّدٍ نَوَوِي يُونُسَ بْنِ مُحَمَّدٍ يُونُسَ الْفَلَكِيِّ<br />
+            صَبَاحَ يَوْمِ السَّبْتِ فَاهِيْع ٦ رَبِيْعِ الْأَوَّلِ ١٤٣٩ هـ / ٢٥ نُوْفَمْبِر ٢٠١٧ م
           </div>
         </div>
       </div>
@@ -291,7 +318,7 @@
     let currentArabSize = 26;
 
     function switchAmaliyahTab(tab) {
-      const tabs = ['asmaul', 'syiir'];
+      const tabs = ['asmaul', 'syiir', 'fadhilah'];
       tabs.forEach(t => {
         const isActive = t === tab;
         const btn = document.getElementById('tabBtn-' + t);
