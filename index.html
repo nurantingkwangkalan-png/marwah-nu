@@ -219,10 +219,10 @@
         <span class="text-lg leading-none">🏠</span>
         <span class="text-[10px] font-bold mt-1">Beranda</span>
       </button>
-      <button onclick="openInfo('Jadwal Rapat', 'Agenda rapat pengurus ranting dapat dikelola lewat Dashboard Web Admin.')" class="flex flex-col items-center text-slate-400">
-        <span class="text-lg leading-none">📋</span>
-        <span class="text-[10px] font-semibold mt-1">Rapat</span>
-      </button>
+      <button onclick="openArsip()" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
+  <span class="text-lg leading-none">🗂️</span>
+  <span class="text-[10px] font-semibold mt-1">Arsip</span>
+</button>
       <button onclick="openInfo('Pengumuman Resmi', 'Seluruh informasi terbaru PRNU Kwangkalan akan tampil di sini.')" class="flex flex-col items-center text-slate-400">
         <span class="text-lg leading-none">📢</span>
         <span class="text-[10px] font-semibold mt-1">Info</span>
@@ -234,6 +234,69 @@
     </nav>
   </div>
 <!-- HALAMAN LAYANAN RANTING ALA LIVIN' (FULLSCREEN MOBILE) -->
+  <!-- ===== HALAMAN ARSIP DOKUMEN (MODEL JDIH) ===== -->
+<div id="arsipModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
+  <!-- Header -->
+  <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 pt-4 pb-3 shrink-0 shadow-md">
+    <div class="flex items-center justify-between">
+      <button onclick="closeArsip()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div class="text-center">
+        <h2 class="text-base font-extrabold tracking-tight">Arsip Dokumen</h2>
+        <p class="text-[11px] text-emerald-100">PRNU Kwangkalan • SK, AD/ART, Perkum</p>
+      </div>
+      <div class="w-9"></div>
+    </div>
+  </div>
+
+  <!-- Search & Count -->
+  <div class="px-4 py-3 bg-white border-b border-slate-200 shrink-0 space-y-2.5">
+    <div class="flex items-center justify-between">
+      <div>
+        <span class="text-sm font-extrabold text-slate-900">Dokumen Organisasi</span>
+        <span id="arsipCount" class="ml-1.5 text-xs font-semibold text-slate-500">0 Hasil</span>
+      </div>
+      <select id="arsipSort" onchange="renderArsipList()" class="text-xs font-bold text-slate-700 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white outline-none focus:ring-2 focus:ring-emerald-600">
+        <option value="terbaru">Terbaru ↓↑</option>
+        <option value="terlama">Terlama ↑↓</option>
+      </select>
+    </div>
+    <input id="arsipSearch" type="text" oninput="renderArsipList()" placeholder="Cari judul, nomor SK, AD/ART, Perkum..." class="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+  </div>
+
+  <!-- Daftar Kartu Dokumen -->
+  <div id="arsipContent" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+</div>
+
+<!-- ===== MODAL PRATINJAU DOKUMEN (PDF / FOTO) ===== -->
+<div id="arsipPreviewModal" class="fixed inset-0 z-[60] hidden flex-col bg-black/70 p-3 sm:p-5">
+  <div class="bg-white rounded-2xl w-full h-full max-w-2xl mx-auto flex flex-col overflow-hidden shadow-2xl">
+    <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between shrink-0">
+      <h3 class="text-sm font-extrabold text-slate-900 truncate pr-2">Pratinjau Dokumen</h3>
+      <button onclick="closeArsipPreview()" class="px-3 py-1 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Tutup</button>
+    </div>
+    <div id="arsipPreviewBody" class="flex-1 bg-slate-100 overflow-auto flex items-center justify-center p-2"></div>
+    <div class="px-4 py-2.5 border-t border-slate-200 flex justify-end gap-2 shrink-0 bg-white">
+      <a id="arsipPreviewDownload" href="#" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">Buka / Unduh</a>
+      <button onclick="closeArsipPreview()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL DETAIL DOKUMEN (MODEL TAB INFORMASI / FULLTEKS / ABSTRAK) ===== -->
+<div id="arsipDetailModal" class="fixed inset-0 z-[60] hidden flex-col bg-slate-50">
+  <div class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shrink-0 shadow-sm">
+    <button onclick="closeArsipDetail()" class="text-xs font-bold text-slate-700 flex items-center gap-1 hover:text-emerald-700">
+      <span>←</span> Kembali
+    </button>
+    <span class="text-xs font-extrabold text-slate-900">Detail Dokumen</span>
+    <div class="w-12"></div>
+  </div>
+  <div id="arsipDetailBody" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+</div>
 <div id="layananModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
   <!-- Header Hijau Tua ala Livin' -->
   <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 pt-4 pb-3 shrink-0 rounded-b-3xl shadow-md">
@@ -1389,6 +1452,220 @@ function openAsetDetail(id) {
 
 function closeAsetDetail() {
   const modal = document.getElementById('asetDetailModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+    // ===== FITUR ARSIP DOKUMEN (MODEL JDIH) =====
+let arsipRows = [];
+let activeArsipDetail = null;
+
+async function openArsip() {
+  const modal = document.getElementById('arsipModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+
+  const content = document.getElementById('arsipContent');
+  content.innerHTML = '<div class="text-center py-10 text-slate-400 text-xs">Memuat arsip dokumen...</div>';
+
+  const { data, error } = await sb.from('arsip_dokumen').select('*').order('created_at', { ascending: false });
+  if (error) {
+    content.innerHTML = '<div class="text-center py-10 text-rose-500 text-xs">Gagal memuat arsip: ' + error.message + '</div>';
+    return;
+  }
+  arsipRows = data || [];
+  renderArsipList();
+}
+
+function closeArsip() {
+  const modal = document.getElementById('arsipModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function renderArsipList() {
+  const content = document.getElementById('arsipContent');
+  const q = (document.getElementById('arsipSearch').value || '').toLowerCase().trim();
+  const sort = document.getElementById('arsipSort').value;
+
+  let filtered = arsipRows.filter(r => {
+    const text = [r.judul, r.nomor, r.tahun, r.jenis_dokumen, r.tipe_dokumen, r.tematik].join(' ').toLowerCase();
+    return !q || text.includes(q);
+  });
+
+  if (sort === 'terlama') {
+    filtered = [...filtered].reverse();
+  }
+
+  document.getElementById('arsipCount').innerText = filtered.length + ' Hasil';
+
+  if (!filtered.length) {
+    content.innerHTML = '<div class="p-8 rounded-2xl border border-dashed border-slate-200 bg-white text-center text-xs text-slate-400">Belum ada dokumen arsip yang ditemukan.</div>';
+    return;
+  }
+
+  content.innerHTML = filtered.map(item =>
+    '<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex gap-3">' +
+      '<div class="w-16 shrink-0 flex flex-col items-center justify-center rounded-xl bg-slate-50 border border-slate-200 p-2 text-slate-400">' +
+        '<span class="text-3xl leading-none">📄</span>' +
+        '<span class="text-[9px] font-bold mt-1 uppercase">' + (item.file_type && item.file_type.includes('pdf') ? 'PDF' : 'DOK') + '</span>' +
+      '</div>' +
+      '<div class="min-w-0 flex-1 space-y-1.5">' +
+        '<div class="flex items-start justify-between gap-2">' +
+          '<p class="text-[11px] font-semibold text-slate-500 truncate">' + (item.jenis_dokumen || item.tipe_dokumen || 'Dokumen Organisasi') + '</p>' +
+          '<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">👁 ' + (item.views || 0) + '</span>' +
+        '</div>' +
+        '<div class="flex flex-wrap items-center gap-1.5">' +
+          '<span class="text-xs font-extrabold text-slate-900">' + (item.nomor ? 'Nomor ' + item.nomor : 'Dokumen') + (item.tahun ? ' Tahun ' + item.tahun : '') + '</span>' +
+          '<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full border border-emerald-400 bg-emerald-50 text-emerald-700 text-[10px] font-bold">✓ ' + (item.status || 'Berlaku') + '</span>' +
+        '</div>' +
+        '<p class="text-xs font-semibold text-slate-800 leading-snug">' + (item.judul || '-') + '</p>' +
+        '<p class="text-[10px] text-slate-500">Ditetapkan: ' + (item.tanggal_penetapan || '-') + '</p>' +
+        '<div class="flex gap-2 pt-1">' +
+          '<button onclick="openArsipPreview(\'' + item.id + '\')" class="px-3 py-1.5 rounded-lg border border-sky-600 text-sky-700 text-xs font-bold hover:bg-sky-50 transition">Pratinjau</button>' +
+          '<button onclick="openArsipDetail(\'' + item.id + '\')" class="px-3 py-1.5 rounded-lg border border-sky-600 text-sky-700 text-xs font-bold hover:bg-sky-50 transition">Detail</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+async function incrementArsipView(id) {
+  const row = arsipRows.find(x => String(x.id) === String(id));
+  if (!row) return;
+  const newViews = (row.views || 0) + 1;
+  row.views = newViews;
+  await sb.from('arsip_dokumen').update({ views: newViews }).eq('id', id);
+  renderArsipList();
+}
+
+function openArsipPreview(id) {
+  const r = arsipRows.find(x => String(x.id) === String(id));
+  if (!r) return;
+  incrementArsipView(id);
+
+  const modal = document.getElementById('arsipPreviewModal');
+  const body = document.getElementById('arsipPreviewBody');
+  const dl = document.getElementById('arsipPreviewDownload');
+
+  if (!r.file_url) {
+    body.innerHTML = '<div class="text-center text-xs text-slate-500 p-6">File dokumen belum diunggah.</div>';
+    dl.classList.add('hidden');
+  } else {
+    dl.href = r.file_url;
+    dl.classList.remove('hidden');
+    const isPdf = (r.file_type && r.file_type.includes('pdf')) || r.file_url.toLowerCase().endsWith('.pdf');
+    if (isPdf) {
+      body.innerHTML = '<iframe src="https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(r.file_url) + '" class="w-full h-full rounded-lg border-0 bg-white"></iframe>';
+    } else {
+      body.innerHTML = '<img src="' + r.file_url + '" class="max-w-full max-h-full rounded-lg object-contain shadow" alt="Pratinjau Dokumen">';
+    }
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeArsipPreview() {
+  const modal = document.getElementById('arsipPreviewModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.getElementById('arsipPreviewBody').innerHTML = '';
+}
+
+function openArsipDetail(id) {
+  const r = arsipRows.find(x => String(x.id) === String(id));
+  if (!r) return;
+  activeArsipDetail = r;
+  incrementArsipView(id);
+
+  const modal = document.getElementById('arsipDetailModal');
+  const body = document.getElementById('arsipDetailBody');
+
+  const shareText = encodeURIComponent((r.judul || 'Dokumen PRNU Kwangkalan') + (r.file_url ? '\nLink: ' + r.file_url : ''));
+
+  body.innerHTML =
+    '<div class="space-y-1.5">' +
+      '<p class="text-[11px] font-semibold text-slate-500">' + (r.jenis_dokumen || r.tipe_dokumen || 'Dokumen Organisasi') + '</p>' +
+      '<div class="flex flex-wrap items-center gap-2">' +
+        '<h2 class="text-base font-extrabold text-slate-900">' + (r.nomor ? 'Nomor ' + r.nomor : 'Dokumen') + (r.tahun ? ' Tahun ' + r.tahun : '') + '</h2>' +
+        '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-emerald-400 bg-emerald-50 text-emerald-700 text-[10px] font-bold">✓ ' + (r.status || 'Berlaku') + '</span>' +
+      '</div>' +
+      '<p class="text-sm font-bold text-slate-800 leading-snug">' + (r.judul || '-') + '</p>' +
+    '</div>' +
+
+    '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">' +
+      '<div class="flex border-b border-slate-200 text-xs font-bold">' +
+        '<button onclick="switchArsipDetailTab(\'info\')" id="adTabInfo" class="flex-1 py-2.5 text-sky-700 border-b-2 border-sky-700">Informasi</button>' +
+        '<button onclick="switchArsipDetailTab(\'fullteks\')" id="adTabFull" class="flex-1 py-2.5 text-slate-500 border-b-2 border-transparent">Fullteks</button>' +
+        '<button onclick="switchArsipDetailTab(\'abstrak\')" id="adTabAbstrak" class="flex-1 py-2.5 text-slate-500 border-b-2 border-transparent">Abstrak</button>' +
+      '</div>' +
+
+      '<div id="adContentInfo" class="p-4 text-xs">' +
+        '<table class="w-full">' +
+          '<tbody class="divide-y divide-slate-100">' +
+            '<tr><td class="py-2 pr-2 text-slate-500 w-36 align-top">Tipe Dokumen</td><td class="py-2 text-slate-800 font-medium">: ' + (r.tipe_dokumen || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Judul</td><td class="py-2 text-slate-800 font-medium">: ' + (r.judul || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Badan / Penerbit</td><td class="py-2 text-slate-800 font-medium">: ' + (r.badan_penerbit || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Nomor</td><td class="py-2 text-slate-800 font-medium">: ' + (r.nomor || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Tahun</td><td class="py-2 text-slate-800 font-medium">: ' + (r.tahun || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Jenis / Bentuk</td><td class="py-2 text-slate-800 font-medium">: ' + (r.jenis_dokumen || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Singkatan Jenis</td><td class="py-2 text-slate-800 font-medium">: ' + (r.singkatan_jenis || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Tempat Penetapan</td><td class="py-2 text-slate-800 font-medium">: ' + (r.tempat_penetapan || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Tanggal Penetapan</td><td class="py-2 text-slate-800 font-medium">: ' + (r.tanggal_penetapan || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Sumber</td><td class="py-2 text-slate-800 font-medium">: ' + (r.sumber || '-') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Status</td><td class="py-2 text-emerald-700 font-bold">: ' + (r.status || 'Berlaku') + '</td></tr>' +
+            '<tr><td class="py-2 pr-2 text-slate-500 align-top">Tematik</td><td class="py-2 text-slate-800 font-medium">: ' + (r.tematik || '-') + '</td></tr>' +
+          '</tbody>' +
+        '</table>' +
+      '</div>' +
+
+      '<div id="adContentFull" class="hidden p-4 text-center space-y-3">' +
+        (r.file_url
+          ? '<p class="text-xs text-slate-600">File dokumen tersedia dan dapat dibuka atau diunduh.</p>' +
+            '<div class="flex justify-center gap-2">' +
+              '<button onclick="openArsipPreview(\'' + r.id + '\')" class="px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-bold hover:bg-sky-800">👁 Pratinjau File</button>' +
+              '<a href="' + r.file_url + '" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">⬇ Unduh Dokumen</a>' +
+            '</div>'
+          : '<p class="text-xs text-slate-400">Belum ada file terlampir.</p>') +
+      '</div>' +
+
+      '<div id="adContentAbstrak" class="hidden p-4 text-xs text-slate-700 leading-relaxed whitespace-pre-line">' +
+        (r.abstrak || 'Belum ada ringkasan / abstrak untuk dokumen ini.') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">' +
+      '<div><p class="text-[11px] font-bold text-slate-500">Detail Status</p><p class="text-xs font-extrabold text-slate-900 mt-0.5">● ' + (r.status || 'Berlaku') + '</p></div>' +
+      '<a href="https://wa.me/?text=' + shareText + '" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100">Bagikan WA</a>' +
+    '</div>';
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function switchArsipDetailTab(tab) {
+  const tabs = [
+    { key: 'info', btn: 'adTabInfo', box: 'adContentInfo' },
+    { key: 'fullteks', btn: 'adTabFull', box: 'adContentFull' },
+    { key: 'abstrak', btn: 'adTabAbstrak', box: 'adContentAbstrak' }
+  ];
+  tabs.forEach(t => {
+    const b = document.getElementById(t.btn);
+    const c = document.getElementById(t.box);
+    if (t.key === tab) {
+      b.className = 'flex-1 py-2.5 text-sky-700 border-b-2 border-sky-700';
+      c.classList.remove('hidden');
+    } else {
+      b.className = 'flex-1 py-2.5 text-slate-500 border-b-2 border-transparent';
+      c.classList.add('hidden');
+    }
+  });
+}
+
+function closeArsipDetail() {
+  const modal = document.getElementById('arsipDetailModal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
 }
