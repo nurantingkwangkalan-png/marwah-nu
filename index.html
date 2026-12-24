@@ -97,7 +97,7 @@
     <div id="hcPanelBox" class="bg-white border border-slate-300 rounded-b-2xl rounded-tr-2xl relative z-10">
       <!-- ISI TAB 1: KAS (Saldo Kas Ranting Kiri + Rekening Infaq Kanan) -->
       <div id="hcPanel-kas" class="p-4">
-        <div class="grid grid-cols-2 divide-x divide-slate-200/80">
+        <div class="grid grid-cols-[1.05fr_1.45fr] divide-x divide-slate-200/80">
           <!-- KIRI: SALDO KAS -->
           <div onclick="openFinanceModal()" class="pr-3 cursor-pointer active:opacity-75 transition">
             <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
@@ -118,12 +118,13 @@
             <div>
               <div class="text-[11px] font-semibold text-slate-500">Rekening Infaq</div>
               <div class="text-[11px] font-extrabold text-slate-900 mt-1 leading-tight">BMT NU Kota Kediri • Ranting NU Kwangkalan (Moh Ihwan)</div>
-              <div id="rekeningInfaqText" class="text-[11px] font-bold text-[#007d34] mt-0.5 tracking-wide">01.28.000221.01</div>
-            </div>
-            <button type="button" onclick="copyRekeningInfaq()"
-              class="mt-2 w-fit px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#007d34] text-[10px] font-bold border border-emerald-200 transition">
-              Salin No. Rek
-            </button>
+              <div class="flex items-center justify-between gap-2 mt-1">
+         <div id="rekeningInfaqText" class="text-[11px] font-bold text-[#007d34] tracking-wide truncate">01.28.000221.01</div>
+         <button type="button" onclick="copyRekeningInfaq()"
+           class="shrink-0 px-2.5 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#007d34] text-[10px] font-bold border border-emerald-200 transition">
+           Salin
+         </button>
+       </div>
           </div>
         </div>
       </div>
