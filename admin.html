@@ -79,6 +79,10 @@
   <span>🗂️</span>
   <span>Arsip Dokumen</span>
 </button>
+      <button onclick="switchTab('banom')" id="nav-banom" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
+  <span>🤝</span>
+  <span>Banom NU</span>
+</button>
     </nav>
 
     <div class="p-3 border-t border-slate-100">
@@ -626,6 +630,109 @@
     </div>
   </div>
 </section>
+      <!-- TAB BANOM NU -->
+<section id="tab-banom" class="hidden space-y-6">
+  <!-- Form Tambah / Edit Pengurus Banom (Fleksibel) -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+    <h3 id="banomFormTitle" class="text-sm sm:text-base font-extrabold text-slate-900 mb-1">Tambah Pengurus Banom NU</h3>
+    <p class="text-xs text-slate-500 mb-4">Nama Banom & Jabatan bisa dipilih dari saran otomatis atau diketik bebas sesuai struktur masing-masing Banom.</p>
+
+    <form id="banomForm" onsubmit="saveBanom(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Banom *</label>
+        <input id="banomNama" type="text" list="banomList" required placeholder="Contoh: Muslimat NU"
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <datalist id="banomList">
+          <option value="Muslimat NU"></option>
+          <option value="Fatayat NU"></option>
+          <option value="GP Ansor"></option>
+          <option value="IPNU"></option>
+          <option value="IPPNU"></option>
+          <option value="ISNU"></option>
+          <option value="Pagar Nusa"></option>
+          <option value="JATMAN"></option>
+        </datalist>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pengurus *</label>
+        <input id="banomPengurus" type="text" required placeholder="Nama lengkap & gelar"
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan (Fleksibel) *</label>
+        <input id="banomJabatan" type="text" list="banomJabatanList" required placeholder="Ketik bebas jabatan..."
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <datalist id="banomJabatanList">
+          <option value="Ketua"></option>
+          <option value="Wakil Ketua"></option>
+          <option value="Sekretaris"></option>
+          <option value="Wakil Sekretaris"></option>
+          <option value="Bendahara"></option>
+          <option value="Wakil Bendahara"></option>
+          <option value="Penasehat / Pembina"></option>
+          <option value="Koordinator Bidang"></option>
+          <option value="Anggota"></option>
+        </datalist>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Urutan Tampil</label>
+        <input id="banomUrutan" type="number" min="1" value="1"
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Foto Pengurus (Opsional)</label>
+        <input id="banomFoto" type="file" accept="image/*"
+          class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-semibold" />
+        <p class="text-[11px] text-slate-400 mt-1">Jika dikosongkan, otomatis tampil ikon hijau di aplikasi warga.</p>
+      </div>
+
+      <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-2 pt-1">
+        <button type="submit" id="btnSaveBanom"
+          class="px-5 py-2.5 rounded-xl bg-[#007d34] hover:bg-[#00662a] text-white text-sm font-bold transition">
+          Simpan Pengurus Banom
+        </button>
+        <button type="button" id="btnCancelBanom" onclick="resetBanomForm()"
+          class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+          Batal Edit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Filter & Tabel Daftar Pengurus Banom -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Daftar Pengurus Banom NU</h3>
+        <p id="banomAdminCount" class="text-xs text-slate-500">0 Pengurus</p>
+      </div>
+      <select id="banomFilter" onchange="renderBanomAdminTable()"
+        class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500">
+        <option value="">Semua Banom</option>
+      </select>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+            <th class="py-2.5 px-3">Urut</th>
+            <th class="py-2.5 px-3">Foto</th>
+            <th class="py-2.5 px-3">Nama Pengurus</th>
+            <th class="py-2.5 px-3">Banom</th>
+            <th class="py-2.5 px-3">Jabatan</th>
+            <th class="py-2.5 px-3 text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="banomTableBody" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
       <!-- TAB ARSIP SURAT -->
 <section id="tab-surat" class="hidden space-y-6">
   <!-- Sub-tab & Tombol Cetak -->
@@ -737,7 +844,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets', 'arsip-dok'].forEach(t => {
+  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets', 'arsip-dok', 'banom'].forEach(t => {
     const tabEl = document.getElementById('tab-' + t);
     const navEl = document.getElementById('nav-' + t);
     if (tabEl) tabEl.classList.toggle('hidden', t !== name);
@@ -753,12 +860,15 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     surat: 'Arsip Surat Masuk & Keluar',
     layanan: 'Layanan Ranting PRNU Kwangkalan',
     assets: 'Aset Ranting PRNU Kwangkalan',
-'arsip-dok': 'Arsip Dokumen Organisasi'
+'arsip-dok': 'Arsip Dokumen Organisasi',
+    banom: 'Kelola Pengurus Banom NU'
   };
   document.getElementById('pageTitle').innerText = titles[name];
   if (name === 'layanan') loadServices();
   if (name === 'assets') loadAssets();
       if (name === 'arsip-dok') loadArsipDok();
+      if (name === 'banom') loadBanomAdmin();
+```[cite: 22]
 
   // Otomatis tutup sidebar jika dibuka di layar HP/Tablet
   if (window.innerWidth < 1024) {
@@ -2169,6 +2279,143 @@ async function deleteArsipDok(id) {
   } else {
     showToast('Arsip dokumen dihapus.');
     await loadArsipDok();
+  }
+}
+// ===== KELOLA PENGURUS BANOM NU =====
+let banomAdminRows = [];
+let editingBanomId = null;
+
+async function loadBanomAdmin() {
+  const tbody = document.getElementById('banomTableBody');
+  tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Memuat data pengurus Banom...</td></tr>';
+
+  const { data, error } = await sb.from('banom_pengurus').select('*').order('nama_banom', { ascending: true }).order('urutan', { ascending: true });
+  if (error) {
+    tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-rose-600">Gagal memuat data: ' + error.message + '</td></tr>';
+    return;
+  }
+  banomAdminRows = data || [];
+  updateBanomFilterOptions();
+  renderBanomAdminTable();
+}
+
+function updateBanomFilterOptions() {
+  const select = document.getElementById('banomFilter');
+  const current = select.value;
+  const uniqueBanoms = [...new Set(banomAdminRows.map(r => (r.nama_banom || '').trim()).filter(Boolean))];
+  select.innerHTML = '<option value="">Semua Banom</option>' +
+    uniqueBanoms.map(b => '<option value="' + b.replace(/"/g, '"') + '">' + b + '</option>').join('');
+  if (uniqueBanoms.includes(current)) select.value = current;
+}
+
+function renderBanomAdminTable() {
+  const tbody = document.getElementById('banomTableBody');
+  const filter = (document.getElementById('banomFilter').value || '').toLowerCase();
+  const filtered = filter
+    ? banomAdminRows.filter(r => (r.nama_banom || '').toLowerCase() === filter)
+    : banomAdminRows;
+
+  document.getElementById('banomAdminCount').innerText = filtered.length + ' Pengurus';
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada data pengurus Banom. Silakan tambahkan lewat form di atas.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p =>
+    '<tr class="hover:bg-slate-50">' +
+      '<td class="py-2.5 px-3 font-bold text-slate-600">' + (p.urutan || 1) + '</td>' +
+      '<td class="py-2.5 px-3">' +
+        (p.foto_url
+          ? '<img src="' + p.foto_url + '" class="w-9 h-9 rounded-full object-cover border border-emerald-100" alt="Foto">'
+          : '<div class="w-9 h-9 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-sm">🟢</div>') +
+      '</td>' +
+      '<td class="py-2.5 px-3 font-bold text-slate-900">' + (p.nama_pengurus || '-') + '</td>' +
+      '<td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">' + (p.nama_banom || '-') + '</span></td>' +
+      '<td class="py-2.5 px-3 text-slate-700 font-medium">' + (p.jabatan || '-') + '</td>' +
+      '<td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">' +
+        '<button onclick="editBanom(\'' + p.id + '\')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold">Edit</button>' +
+        '<button onclick="deleteBanom(\'' + p.id + '\')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>' +
+      '</td>' +
+    '</tr>'
+  ).join('');
+}
+
+async function saveBanom(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btnSaveBanom');
+  btn.disabled = true;
+  btn.innerText = 'Menyimpan...';
+
+  try {
+    const nama_banom = document.getElementById('banomNama').value.trim();
+    const nama_pengurus = document.getElementById('banomPengurus').value.trim();
+    const jabatan = document.getElementById('banomJabatan').value.trim();
+    const urutan = parseInt(document.getElementById('banomUrutan').value, 10) || 1;
+    const fotoFile = document.getElementById('banomFoto').files[0];
+
+    const payload = { nama_banom, nama_pengurus, jabatan, urutan };
+
+    if (fotoFile) {
+      const ext = fotoFile.name.split('.').pop();
+      const fileName = 'banom-' + Date.now() + '.' + ext;
+      const { error: upErr } = await sb.storage.from('galeri').upload(fileName, fotoFile);
+      if (upErr) throw upErr;
+      const { data: urlData } = sb.storage.from('galeri').getPublicUrl(fileName);
+      payload.foto_url = urlData.publicUrl;
+    }
+
+    let error;
+    if (editingBanomId) {
+      ({ error } = await sb.from('banom_pengurus').update(payload).eq('id', editingBanomId));
+    } else {
+      ({ error } = await sb.from('banom_pengurus').insert([payload]));
+    }
+    if (error) throw error;
+
+    showToast(editingBanomId ? 'Data pengurus Banom diperbarui!' : 'Pengurus Banom berhasil ditambahkan!');
+    resetBanomForm();
+    await loadBanomAdmin();
+  } catch (err) {
+    showToast('Gagal menyimpan: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = editingBanomId ? 'Update Pengurus Banom' : 'Simpan Pengurus Banom';
+  }
+}
+
+function editBanom(id) {
+  const item = banomAdminRows.find(r => r.id === id);
+  if (!item) return;
+  editingBanomId = id;
+  document.getElementById('banomFormTitle').innerText = 'Edit Pengurus Banom NU';
+  document.getElementById('banomNama').value = item.nama_banom || '';
+  document.getElementById('banomPengurus').value = item.nama_pengurus || '';
+  document.getElementById('banomJabatan').value = item.jabatan || '';
+  document.getElementById('banomUrutan').value = item.urutan || 1;
+  document.getElementById('banomFoto').value = '';
+  document.getElementById('btnSaveBanom').innerText = 'Update Pengurus Banom';
+  document.getElementById('btnCancelBanom').classList.remove('hidden');
+  document.getElementById('banomForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetBanomForm() {
+  editingBanomId = null;
+  document.getElementById('banomForm').reset();
+  document.getElementById('banomUrutan').value = 1;
+  document.getElementById('banomFormTitle').innerText = 'Tambah Pengurus Banom NU';
+  document.getElementById('btnSaveBanom').innerText = 'Simpan Pengurus Banom';
+  document.getElementById('btnCancelBanom').classList.add('hidden');
+}
+
+async function deleteBanom(id) {
+  if (!confirm('Yakin ingin menghapus pengurus Banom ini?')) return;
+  const { error } = await sb.from('banom_pengurus').delete().eq('id', id);
+  if (error) {
+    showToast('Gagal menghapus: ' + error.message, true);
+  } else {
+    showToast('Pengurus Banom berhasil dihapus.');
+    await loadBanomAdmin();
   }
 }
     loadAll();
