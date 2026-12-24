@@ -164,10 +164,10 @@
             <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
           </button>
 
-          <button onclick="openInfo('Program Kerja', 'Pantau realisasi program kerja ranting periode 2023–2028.')" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl shadow-sm">📅</div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Program</span>
-          </button>
+          <button onclick="openBanom()" class="icon-tile flex flex-col items-center">
+  <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl shadow-sm">🤝</div>
+  <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Banom</span>
+</button>
 
           <button onclick="openFinanceModal()" class="icon-tile flex flex-col items-center">
             <div class="w-12 h-12 rounded-2xl bg-yellow-50 border border-yellow-200/70 flex items-center justify-center text-xl shadow-sm">💰</div>
@@ -234,6 +234,30 @@
     </nav>
   </div>
 <!-- HALAMAN LAYANAN RANTING ALA LIVIN' (FULLSCREEN MOBILE) -->
+  <!-- ===== HALAMAN BANOM NU (TAB GESER + SUSUNAN PENGURUS) ===== -->
+<div id="banomModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
+  <!-- Header Hijau -->
+  <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 pt-4 pb-3 shrink-0 rounded-b-3xl shadow-md">
+    <div class="flex items-center justify-between">
+      <button onclick="closeBanom()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div class="text-center">
+        <h2 class="text-base font-extrabold tracking-tight">Banom NU</h2>
+        <p class="text-[11px] text-emerald-100">PRNU Kwangkalan • Badan Otonom</p>
+      </div>
+      <div class="w-9"></div>
+    </div>
+
+    <!-- Tab Geser ke Samping (Otomatis dari Database + Default) -->
+    <div id="banomTabs" class="flex gap-2 overflow-x-auto no-scrollbar pt-4 pb-1 -mx-1 px-1"></div>
+  </div>
+
+  <!-- Daftar Kartu Susunan Pengurus Banom -->
+  <div id="banomContent" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+</div>
   <!-- ===== HALAMAN ARSIP DOKUMEN (MODEL JDIH) ===== -->
 <div id="arsipModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
   <!-- Header -->
@@ -1668,6 +1692,97 @@ function closeArsipDetail() {
   const modal = document.getElementById('arsipDetailModal');
   modal.classList.add('hidden');
   modal.classList.remove('flex');
+}
+    // ===== FITUR BANOM NU (TAB GESER + SUSUNAN PENGURUS) =====
+let banomRows = [];
+let activeBanomTab = 'Muslimat NU';
+const DEFAULT_BANOMS = ['Muslimat NU', 'Fatayat NU', 'GP Ansor', 'IPNU', 'IPPNU'];
+
+async function openBanom() {
+  const modal = document.getElementById('banomModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+
+  const content = document.getElementById('banomContent');
+  content.innerHTML = '<div class="text-center py-10 text-slate-400 text-xs">Memuat data pengurus Banom...</div>';
+
+  const { data, error } = await sb.from('banom_pengurus').select('*').order('urutan', { ascending: true });
+  if (error) {
+    content.innerHTML = '<div class="text-center py-10 text-rose-500 text-xs">Gagal memuat data Banom: ' + error.message + '</div>';
+    return;
+  }
+  banomRows = data || [];
+  renderBanomTabs();
+  renderBanomContent();
+}
+
+function closeBanom() {
+  const modal = document.getElementById('banomModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function getAllBanomNames() {
+  const fromDb = banomRows.map(r => (r.nama_banom || '').trim()).filter(Boolean);
+  return [...new Set([...DEFAULT_BANOMS, ...fromDb])];
+}
+
+function renderBanomTabs() {
+  const tabsBox = document.getElementById('banomTabs');
+  const names = getAllBanomNames();
+  if (!names.includes(activeBanomTab)) activeBanomTab = names[0];
+
+  tabsBox.innerHTML = names.map(name => {
+    const isActive = name === activeBanomTab;
+    return '<button onclick="selectBanomTab(\'' + name.replace(/'/g, "\\'") + '\')" ' +
+      'class="shrink-0 px-3.5 py-2 rounded-xl text-xs transition ' +
+      (isActive ? 'bg-white text-emerald-800 font-extrabold shadow-sm' : 'bg-white/15 text-white font-bold') + '">' +
+      name + '</button>';
+  }).join('');
+}
+
+function selectBanomTab(name) {
+  activeBanomTab = name;
+  renderBanomTabs();
+  renderBanomContent();
+}
+
+function renderBanomContent() {
+  const content = document.getElementById('banomContent');
+  const list = banomRows
+    .filter(r => (r.nama_banom || '').trim().toLowerCase() === activeBanomTab.toLowerCase())
+    .sort((a, b) => (a.urutan || 0) - (b.urutan || 0));
+
+  const headerHtml =
+    '<div class="flex items-center justify-between px-1 mb-1">' +
+      '<h3 class="text-sm font-extrabold text-slate-900">Pengurus ' + activeBanomTab + '</h3>' +
+      '<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">' + list.length + ' Orang</span>' +
+    '</div>';
+
+  if (!list.length) {
+    content.innerHTML = headerHtml +
+      '<div class="p-8 rounded-2xl border border-dashed border-slate-200 bg-white text-center text-xs text-slate-400">Belum ada data pengurus pada ' + activeBanomTab + '.</div>';
+    return;
+  }
+
+  const cardsHtml = list.map(p =>
+    '<div class="bg-white rounded-2xl border border-slate-100 p-3.5 shadow-sm flex items-center gap-3.5">' +
+      (p.foto_url
+        ? '<img src="' + p.foto_url + '" class="w-12 h-12 rounded-full object-cover border border-emerald-100 shrink-0" alt="' + (p.nama_pengurus || 'Foto') + '">'
+        : '<div class="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg shrink-0">🟢</div>') +
+      '<div class="min-w-0 flex-1">' +
+        '<p class="text-sm font-extrabold text-slate-900 truncate">' + (p.nama_pengurus || '-') + '</p>' +
+        '<div class="flex flex-wrap items-center gap-1.5 mt-0.5">' +
+          '<span class="text-xs font-bold text-emerald-700">' + (p.jabatan || '-') + '</span>' +
+          '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">' + activeBanomTab + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+
+  content.innerHTML = headerHtml + cardsHtml;
 }
   </script>
   <!-- ===== FULLSCREEN MODAL: ASET RANTING ===== -->
