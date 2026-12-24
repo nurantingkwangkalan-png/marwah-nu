@@ -43,19 +43,27 @@
         </svg>
       </a>
 
-      <!-- Tab Pill Atas (3 Pilihan) -->
-      <div class="flex-1 bg-white/20 p-1 rounded-full grid grid-cols-3 text-[11px] font-bold">
+      <!-- Tab Pill Atas (5 Pilihan - Bisa Digeser) -->
+      <div class="flex-1 bg-white/20 p-1 rounded-full flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-bold">
         <button type="button" onclick="switchAmaliyahTab('asmaul')" id="tabBtn-asmaul"
-          class="py-1.5 px-1 rounded-full bg-white text-[#007d34] shadow-sm transition truncate">
+          class="py-1.5 px-3 rounded-full bg-white text-[#007d34] shadow-sm transition whitespace-nowrap shrink-0">
           Asma'ul Husna
         </button>
         <button type="button" onclick="switchAmaliyahTab('syiir')" id="tabBtn-syiir"
-          class="py-1.5 px-1 rounded-full text-white/95 hover:text-white transition truncate">
+          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
           Syi'ir Do'a
         </button>
         <button type="button" onclick="switchAmaliyahTab('fadhilah')" id="tabBtn-fadhilah"
-          class="py-1.5 px-1 rounded-full text-white/95 hover:text-white transition truncate">
+          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
           Fadhilah
+        </button>
+        <button type="button" onclick="switchAmaliyahTab('tahlil')" id="tabBtn-tahlil"
+          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
+          Tahlil
+        </button>
+        <button type="button" onclick="switchAmaliyahTab('yasin')" id="tabBtn-yasin"
+          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
+          Yasin
         </button>
       </div>
 
@@ -312,13 +320,39 @@
       </div>
     </section>
 
+    <!-- ==================== PANEL 4: TAHLIL (LENGKAP) ==================== -->
+    <section id="panel-tahlil" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center">
+        <div class="font-arab font-bold text-[#007d34] text-3xl leading-relaxed">التَّهْلِيْلُ</div>
+      </div>
+
+      <div id="tahlilContent" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+        <!-- Teks Tahlil lengkap akan kita masukkan di sini -->
+        <div class="px-5 py-6 text-center text-xs text-slate-400">
+          Siap diisi teks Arab Tahlil versi lengkap...
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 5: SURAH YASIN (83 AYAT) ==================== -->
+    <section id="panel-yasin" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center">
+        <div class="font-arab font-bold text-[#007d34] text-3xl leading-relaxed">سُوْرَةُ يٰسٓ</div>
+        <div class="font-arab text-slate-800 text-2xl mt-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      </div>
+
+      <div id="yasinContent" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+        <div class="px-5 py-10 text-center text-xs text-slate-400">Memuat Surah Yasin...</div>
+      </div>
+    </section>
+
   </main>
 
   <script>
     let currentArabSize = 26;
 
     function switchAmaliyahTab(tab) {
-      const tabs = ['asmaul', 'syiir', 'fadhilah'];
+      const tabs = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin'];
       tabs.forEach(t => {
         const isActive = t === tab;
         const btn = document.getElementById('tabBtn-' + t);
@@ -331,6 +365,9 @@
           btn.classList.toggle('text-white/95', !isActive);
         }
       });
+      if (tab === 'yasin' && !window.yasinLoaded) {
+  loadYasin();
+}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -353,6 +390,39 @@
       applyArabSize();
     }
 
+    // Ubah angka biasa (1,2,3) ke angka Arab (١,٢,٣)
+    function toArabicNumber(num) {
+      const digits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      return String(num).split('').map(d => digits[d] || d).join('');
+    }
+
+    async function loadYasin() {
+      const box = document.getElementById('yasinContent');
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah/36/quran-uthmani');
+        const json = await res.json();
+        const ayahs = json?.data?.ayahs || [];
+        if (!ayahs.length) throw new Error('Data kosong');
+
+        box.innerHTML = ayahs.map((a, idx) => {
+          let text = a.text;
+          // Hapus basmalah yang menempel di ayat 1 (karena sudah tampil di header)
+          if (idx === 0) {
+            text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '');
+          }
+          return `
+            <div class="px-5 py-5">
+              <div class="font-arab arab-size text-slate-900" style="text-align: right;">
+                ${text} <span class="text-[#007d34] font-bold">﴿${toArabicNumber(a.numberInSurah)}﴾</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        window.yasinLoaded = true;
+      } catch (e) {
+        box.innerHTML = '<div class="px-5 py-8 text-center text-xs text-rose-500">Gagal memuat Surah Yasin. Periksa koneksi internet Anda.</div>';
+      }
+    }
     // Load saved font size
     const savedFs = parseInt(localStorage.getItem('marwah_arab_fs'), 10);
     if (!isNaN(savedFs)) {
