@@ -71,9 +71,28 @@
       </div>
     </header>
 
-    <!-- KARTU KEMBAR ALA MYTELKOMSEL: SALDO KAS & AGENDA TERDEKAT -->
-    <section class="px-4 -mt-14 relative z-20">
-      <div class="glass-card rounded-3xl p-4 grid grid-cols-2 divide-x divide-slate-100">
+    <!-- KARTU RINGKASAN ALA MYTELKOMSEL (3 TAB: KAS, AGENDA, KONTAK) -->
+<section class="px-4 -mt-14 relative z-20">
+  <div class="glass-card rounded-3xl shadow-lg border border-slate-100 overflow-hidden bg-white">
+    <!-- Baris Tab Atas (3 Pilihan) -->
+    <div class="grid grid-cols-3 bg-slate-100/90 border-b border-slate-200/70 text-xs font-bold">
+      <button type="button" onclick="switchHomeCardTab('kas')" id="hcTab-kas"
+        class="py-3 text-center transition rounded-tr-2xl bg-white text-[#007d34] shadow-sm">
+        Kas
+      </button>
+      <button type="button" onclick="switchHomeCardTab('agenda')" id="hcTab-agenda"
+        class="py-3 text-center transition rounded-t-2xl text-slate-500 hover:text-emerald-700">
+        Agenda
+      </button>
+      <button type="button" onclick="switchHomeCardTab('kontak')" id="hcTab-kontak"
+        class="py-3 text-center transition rounded-tl-2xl text-slate-500 hover:text-emerald-700">
+        Kontak
+      </button>
+    </div>
+
+    <!-- ISI TAB 1: KAS (Saldo Kas Ranting Kiri + Rekening Infaq Kanan) -->
+    <div id="hcPanel-kas" class="p-4">
+      <div class="grid grid-cols-2 divide-x divide-slate-200/80">
         <!-- KIRI: SALDO KAS -->
         <div onclick="openFinanceModal()" class="pr-3 cursor-pointer active:opacity-75 transition">
           <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
@@ -84,26 +103,64 @@
             Memuat...
           </div>
           <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
-            <span id="dbDot" class="inline-block w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span id="dbDot" class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             <span id="dbStatusText">Menghubungkan</span>
           </div>
         </div>
 
-        <!-- KANAN: AGENDA TERDEKAT -->
-        <div class="pl-3.5">
-          <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>Agenda Terdekat</span>
-            <span id="agendaCountdown" class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border-emerald-200/70">...</span>
+        <!-- KANAN: REKENING INFAQ -->
+        <div class="pl-3.5 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500">Rekening Infaq</div>
+            <div class="text-[12px] font-extrabold text-slate-900 mt-1 leading-tight">BRI • PRNU Kwangkalan</div>
+            <div id="rekeningInfaqText" class="text-[11px] font-bold text-[#007d34] mt-0.5 tracking-wide">0000-00-000000-00-0</div>
           </div>
-          <div id="agendaTitle" class="text-[13px] font-bold text-slate-900 mt-1.5 leading-snug line-clamp-1">
-            Memuat jadwal...
-          </div>
-          <div id="agendaDate" class="text-[10px] text-slate-400 mt-0.5 truncate">
-            PRNU Kwangkalan
-          </div>
+          <button type="button" onclick="copyRekeningInfaq()"
+            class="mt-2 w-fit px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#007d34] text-[10px] font-bold border border-emerald-200 transition">
+            Salin No. Rek
+          </button>
         </div>
       </div>
-    </section>
+    </div>
+
+    <!-- ISI TAB 2: AGENDA TERDEKAT -->
+    <div id="hcPanel-agenda" class="hidden p-4">
+      <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+        <span>Agenda Terdekat</span>
+        <span id="agendaCountdown" class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full">...</span>
+      </div>
+      <div id="agendaTitle" class="text-[14px] font-bold text-slate-900 mt-1.5 leading-snug line-clamp-1">
+        Memuat jadwal...
+      </div>
+      <div id="agendaDate" class="text-[11px] text-slate-400 mt-0.5 truncate">
+        PRNU Kwangkalan
+      </div>
+    </div>
+
+    <!-- ISI TAB 3: KONTAK WA RANTING (2 NOMOR) -->
+    <div id="hcPanel-kontak" class="hidden p-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a href="https://wa.me/6281234567890" target="_blank"
+          class="flex items-center justify-between p-2.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200/80 transition">
+          <div>
+            <div class="text-[11px] font-bold text-slate-900">Admin / Sekretaris</div>
+            <div class="text-[11px] font-semibold text-[#007d34]">0812-3456-7890</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#007d34] text-white text-[10px] font-bold">Chat WA</span>
+        </a>
+
+        <a href="https://wa.me/6289876543210" target="_blank"
+          class="flex items-center justify-between p-2.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200/80 transition">
+          <div>
+            <div class="text-[11px] font-bold text-slate-900">Bendahara / Layanan</div>
+            <div class="text-[11px] font-semibold text-[#007d34]">0898-7654-3210</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#007d34] text-white text-[10px] font-bold">Chat WA</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
     <!-- STATISTIK RINGKAS -->
     <section class="px-4 mt-3.5">
@@ -1783,6 +1840,33 @@ function renderBanomContent() {
   ).join('');
 
   content.innerHTML = headerHtml + cardsHtml;
+}
+    // ===== KARTU RINGKASAN BERANDA ALA MYTELKOMSEL (3 TAB) =====
+function switchHomeCardTab(tab) {
+  ['kas', 'agenda', 'kontak'].forEach(t => {
+    const btn = document.getElementById('hcTab-' + t);
+    const panel = document.getElementById('hcPanel-' + t);
+    const isActive = t === tab;
+
+    if (panel) panel.classList.toggle('hidden', !isActive);
+    if (btn) {
+      btn.classList.toggle('bg-white', isActive);
+      btn.classList.toggle('text-[#007d34]', isActive);
+      btn.classList.toggle('shadow-sm', isActive);
+      btn.classList.toggle('text-slate-500', !isActive);
+    }
+  });
+}
+
+function copyRekeningInfaq() {
+  const el = document.getElementById('rekeningInfaqText');
+  const rek = el ? el.innerText.replace(/[^0-9]/g, '') : '';
+  if (!rek) return;
+  navigator.clipboard.writeText(rek).then(() => {
+    alert('Nomor rekening infaq berhasil disalin: ' + rek);
+  }).catch(() => {
+    alert('No. Rek: ' + rek);
+  });
 }
   </script>
   <!-- ===== FULLSCREEN MODAL: ASET RANTING ===== -->
