@@ -45,33 +45,35 @@
       </div>
 
       <!-- TEKS / BANNER PENGUMUMAN BERGULIR OTOMATIS -->
-      <div class="mt-4 relative z-10 overflow-hidden">
-        <div id="heroBannerTrack" class="flex transition-transform duration-700 ease-out">
-          <div class="min-w-full pr-2">
-            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full mb-1">Selamat Datang</span>
-            <p class="text-xs text-emerald-50 leading-relaxed font-medium">
-              Marwah NU Kwangkalan (Manajemen Administrasi Ranting untuk Warga &amp; Jam'iyah NU) - Layanan informasi resmi PRNU Kwangkalan.
-            </p>
-          </div>
-          <div class="min-w-full pr-2">
-            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/20 text-white px-2 py-0.5 rounded-full mb-1">Agenda Ranting</span>
-            <p class="text-xs text-emerald-50 leading-relaxed font-medium">
-              Pantau jadwal Lailatul Ijtima', kegiatan rutin, serta dokumentasi terbaru ranting di sini.
-            </p>
-          </div>
-          <div class="min-w-full pr-2">
-            <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full mb-1">Transparansi Kas</span>
-            <p class="text-xs text-emerald-50 leading-relaxed font-medium">
-              Saldo kas ranting diperbarui secara real-time langsung dari database pengurus.
-            </p>
-          </div>
-        </div>
-        <div id="heroBannerDots" class="flex items-center gap-1.5 mt-2.5">
-          <span class="h-1 w-4 rounded-full bg-white transition-all duration-300"></span>
-          <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
-          <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
-        </div>
+      <div id="heroBannerWrap" class="mt-4 relative z-10 overflow-hidden select-none cursor-pointer">
+    <div id="heroBannerTrack" class="flex transition-transform duration-700 ease-out">
+      <!-- Slide 1: Selamat Datang -->
+      <div class="min-w-full pr-2">
+        <span id="banner1Tag" class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded-full mb-1">Selamat Datang</span>
+        <p id="banner1Text" class="text-xs text-emerald-50 leading-relaxed font-medium">
+          Marwah NU Kwangkalan (Manajemen Administrasi Ranting untuk Warga & Jam'iyah NU) - Layanan informasi resmi PRNU Kwangkalan.
+        </p>
       </div>
+      <!-- Slide 2: Informasi Ranting -->
+      <div class="min-w-full pr-2">
+        <span id="banner2Tag" class="inline-block text-[9px] font-bold uppercase tracking-wider bg-white/20 text-white px-2 py-0.5 rounded-full mb-1">Informasi Ranting</span>
+        <p id="banner2Text" class="text-xs text-emerald-50 leading-relaxed font-medium">
+          Pantau jadwal Lailatul Ijtima', kegiatan rutin, serta informasi resmi ranting di sini.
+        </p>
+      </div>
+      <!-- Slide 3: Waktu Sholat Otomatis (Kota Kediri, WIB) -->
+      <div class="min-w-full pr-2">
+        <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-amber-400/90 text-emerald-950 px-2 py-0.5 rounded-full mb-1">Jadwal Sholat • Kota Kediri</span>
+        <div id="sholatMain" class="text-sm font-extrabold text-white tracking-tight">Memuat waktu sholat...</div>
+        <div id="sholatSub" class="text-[11px] text-emerald-100 mt-0.5">Menghitung mundur • WIB</div>
+      </div>
+    </div>
+    <div id="heroBannerDots" class="flex items-center gap-1.5 mt-2.5">
+      <span class="h-1 w-4 rounded-full bg-amber-400 transition-all duration-300"></span>
+      <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+      <span class="h-1 w-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+    </div>
+  </div>
     </header>
 
    <!-- KARTU RINGKASAN ALA MYTELKOMSEL (FOLDER TAB TIPIS & MENYATU) -->
@@ -725,15 +727,20 @@ function slideProfil(idx) {
           `).join('');
 
           if (galData.length > 1) {
-            let idx = 0;
-            setInterval(() => {
-              idx = (idx + 1) % galData.length;
-              track.style.transform = `translateX(-${idx * 100}%)`;
-              Array.from(dotsWrap.children).forEach((d, i) => {
-                d.className = `h-1.5 rounded-full transition-all duration-300 ${i === idx ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/50'}`;
-              });
-            }, 4000);
-          }
+          let idx = 0;
+          let galPaused = false;
+          setInterval(() => {
+            if (galPaused) return;
+            idx = (idx + 1) % galData.length;
+            track.style.transform = `translateX(-${idx * 100}%)`;
+            Array.from(dotsWrap.children).forEach((d, i) => {
+              d.className = `h-1.5 rounded-full transition-all duration-300 ${i === idx ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/50'}`;
+            });
+          }, 4000);
+          // Berhenti saat gambar ditekan/disentuh, lanjut saat dilepas
+          ['mousedown', 'touchstart'].forEach(ev => track.addEventListener(ev, () => galPaused = true, { passive: true }));
+          ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => track.addEventListener(ev, () => galPaused = false, { passive: true }));
+        }
         }
 
         dbDot.className = "inline-block w-1.5 h-1.5 rounded-full bg-emerald-500";
@@ -747,17 +754,64 @@ function slideProfil(idx) {
         dbBadge.className = "text-xs font-bold text-red-600 mt-0.5";
       }
     }
-// Auto-slide banner teks di header
+// Auto-slide banner teks di header (tahan untuk berhenti)
     let heroIdx = 0;
+    let heroPaused = false;
+    const heroWrap = document.getElementById('heroBannerWrap');
     const heroTrack = document.getElementById('heroBannerTrack');
     const heroDots = document.getElementById('heroBannerDots').children;
     setInterval(() => {
+      if (heroPaused) return;
       heroIdx = (heroIdx + 1) % 3;
       heroTrack.style.transform = `translateX(-${heroIdx * 100}%)`;
       Array.from(heroDots).forEach((d, i) => {
         d.className = `h-1 rounded-full transition-all duration-300 ${i === heroIdx ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/40'}`;
       });
     }, 4500);
+    ['mousedown', 'touchstart'].forEach(ev => heroWrap.addEventListener(ev, () => heroPaused = true, { passive: true }));
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => heroWrap.addEventListener(ev, () => heroPaused = false, { passive: true }));
+
+    // Jadwal Sholat Otomatis Kota Kediri (Kemenag RI / WIB)
+    let sholatTimings = null;
+    async function initJadwalSholatKediri() {
+      try {
+        const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Kediri&country=Indonesia&method=20');
+        const json = await res.json();
+        sholatTimings = json.data.timings;
+        updateSholatCountdown();
+        setInterval(updateSholatCountdown, 1000);
+      } catch (e) {
+        document.getElementById('sholatMain').innerText = 'Jadwal sholat offline';
+      }
+    }
+    function updateSholatCountdown() {
+      if (!sholatTimings) return;
+      const list = [
+        { name: 'Subuh', time: sholatTimings.Fajr },
+        { name: 'Dzuhur', time: sholatTimings.Dhuhr },
+        { name: 'Ashar', time: sholatTimings.Asr },
+        { name: 'Maghrib', time: sholatTimings.Maghrib },
+        { name: 'Isya', time: sholatTimings.Isha }
+      ];
+      const now = new Date();
+      let next = null;
+      for (const s of list) {
+        const [h, m] = s.time.split(':').map(Number);
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+        if (target > now) { next = { ...s, target }; break; }
+      }
+      if (!next) {
+        const [h, m] = list[0].time.split(':').map(Number);
+        next = { name: list[0].name, time: list[0].time, target: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, h, m, 0) };
+      }
+      const diff = Math.max(0, Math.floor((next.target - now) / 1000));
+      const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const ss = String(diff % 60).padStart(2, '0');
+      document.getElementById('sholatMain').innerText = `${next.name} ${next.time} WIB`;
+      document.getElementById('sholatSub').innerText = `- ${hh} : ${mm} : ${ss} menuju ${next.name}`;
+    }
+    initJadwalSholatKediri();
     loadBeranda();
     let livinAllData = [];
 let selectedLivinMonth = 'ALL';
