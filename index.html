@@ -66,6 +66,7 @@
         <span class="inline-block text-[9px] font-bold uppercase tracking-wider bg-amber-400/90 text-emerald-950 px-2 py-0.5 rounded-full mb-1">Jadwal Sholat • Kota Kediri</span>
         <div id="sholatMain" class="text-sm font-extrabold text-white tracking-tight">Memuat waktu sholat...</div>
         <div id="sholatSub" class="text-[11px] text-emerald-100 mt-0.5">Menghitung mundur • WIB</div>
+        <div id="sholatDate" class="text-[10px] text-emerald-100/90 mt-0.5 font-medium">Memuat tanggal...</div>
       </div>
     </div>
     <div id="heroBannerDots" class="flex items-center gap-1.5 mt-2.5">
@@ -778,6 +779,19 @@ function slideProfil(idx) {
         const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Kediri&country=Indonesia&method=20');
         const json = await res.json();
         sholatTimings = json.data.timings;
+
+        // Ambil & format tanggal Masehi (Indonesia) + Hijriah
+        const now = new Date();
+        const tglMasehi = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        const hijri = json.data.date.hijri;
+        const namaBulanHijri = {
+          1:'Muharram', 2:'Safar', 3:'Rabiul Awal', 4:'Rabiul Akhir',
+          5:'Jumadil Awal', 6:'Jumadil Akhir', 7:'Rajab', 8:'Sya\'ban',
+          9:'Ramadhan', 10:'Syawal', 11:'Dzulqa\'dah', 12:'Dzulhijjah'
+        };
+        const tglHijri = `${hijri.day} ${namaBulanHijri[hijri.month.number] || hijri.month.en} ${hijri.year} H`;
+        document.getElementById('sholatDate').innerText = `${tglMasehi} • ${tglHijri}`;
+
         updateSholatCountdown();
         setInterval(updateSholatCountdown, 1000);
       } catch (e) {
