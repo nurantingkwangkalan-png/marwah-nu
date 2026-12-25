@@ -715,7 +715,7 @@ function slideProfil(idx) {
         if (galData && galData.length > 0) {
           track.innerHTML = galData.map(g => `
             <div class="min-w-full relative h-44">
-              <img src="${g.image_url}" alt="${g.title}" class="w-full h-full object-cover" />
+              <img src="${g.image_url}" alt="${g.title}" class="w-full h-full object-cover pointer-events-none select-none" style="-webkit-touch-callout: none;" draggable="false" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-4">
                 <h3 class="text-white text-sm font-bold leading-tight">${g.title}</h3>
                 <p class="text-white/80 text-[11px] mt-0.5 line-clamp-1">${g.caption || ''}</p>
@@ -741,6 +741,7 @@ function slideProfil(idx) {
           // Berhenti saat gambar ditekan/disentuh, lanjut saat dilepas
           ['mousedown', 'touchstart'].forEach(ev => track.addEventListener(ev, () => galPaused = true, { passive: true }));
           ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => track.addEventListener(ev, () => galPaused = false, { passive: true }));
+            track.addEventListener('contextmenu', e => e.preventDefault());
         }
         }
 
