@@ -35,38 +35,29 @@
   <!-- HEADER HIJAU ALA NU ONLINE -->
   <header class="sticky top-0 z-30 bg-[#007d34] text-white shadow-md">
     <div class="max-w-md mx-auto px-3 py-3 flex items-center justify-between gap-2">
-      <!-- Tombol Kembali ke Beranda -->
-      <a href="index.html" aria-label="Kembali"
+      <!-- Tombol Kembali (ke Daftar atau Beranda) -->
+      <button type="button" onclick="handleBackAmaliyah()" aria-label="Kembali"
         class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
-      </a>
+      </button>
 
-      <!-- Tab Pill Atas (5 Pilihan - Bisa Digeser) -->
-      <div class="flex-1 bg-white/20 p-1 rounded-full flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-bold">
-        <button type="button" onclick="switchAmaliyahTab('asmaul')" id="tabBtn-asmaul"
-          class="py-1.5 px-3 rounded-full bg-white text-[#007d34] shadow-sm transition whitespace-nowrap shrink-0">
-          Asma'ul Husna
+      <!-- Tab Pill Atas (3 Kelompok ala NU Online) -->
+      <div class="flex-1 bg-white/20 p-1 rounded-full grid grid-cols-3 gap-1 text-[11px] font-bold">
+        <button type="button" onclick="selectGroup('yasin_tahlil')" id="grpBtn-yasin_tahlil"
+          class="py-1.5 px-1.5 rounded-full bg-white text-[#007d34] shadow-sm transition whitespace-nowrap text-center truncate">
+          Yasin & Tahlil
         </button>
-        <button type="button" onclick="switchAmaliyahTab('syiir')" id="tabBtn-syiir"
-          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
-          Syi'ir Do'a
+        <button type="button" onclick="selectGroup('wirid_doa')" id="grpBtn-wirid_doa"
+          class="py-1.5 px-1.5 rounded-full text-white/95 hover:text-white transition whitespace-nowrap text-center truncate">
+          Wirid & Do'a
         </button>
-        <button type="button" onclick="switchAmaliyahTab('fadhilah')" id="tabBtn-fadhilah"
-          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
-          Fadhilah
-        </button>
-        <button type="button" onclick="switchAmaliyahTab('tahlil')" id="tabBtn-tahlil"
-          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
-          Tahlil
-        </button>
-        <button type="button" onclick="switchAmaliyahTab('yasin')" id="tabBtn-yasin"
-          class="py-1.5 px-3 rounded-full text-white/95 hover:text-white transition whitespace-nowrap shrink-0">
-          Yasin
+        <button type="button" onclick="selectGroup('lain')" id="grpBtn-lain"
+          class="py-1.5 px-1.5 rounded-full text-white/95 hover:text-white transition whitespace-nowrap text-center truncate">
+          Amaliyah Lain
         </button>
       </div>
-
       <!-- Tombol Ukuran Huruf aA -->
       <div class="relative shrink-0">
         <button type="button" onclick="toggleFontMenu()"
@@ -88,9 +79,40 @@
 
   <!-- KONTEN UTAMA -->
   <main class="flex-1 max-w-md w-full mx-auto px-4 pt-5 pb-24">
+    <!-- VIEW DAFTAR AMALIYAH (ALA NU ONLINE) -->
+    <section id="amaliyahListView" class="space-y-3">
+      <!-- Pencarian -->
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+        <input id="amaliyahSearch" type="text" oninput="renderAmaliyahList()"
+          placeholder="Cari bacaan amaliyah..."
+          class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/80 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#007d34]/30 focus:bg-white transition" />
+      </div>
+
+      <!-- Daftar Kartu Bernomor (Diisi otomatis oleh JavaScript) -->
+      <div id="amaliyahCards" class="space-y-2.5"></div>
+    </section>
+
+    <!-- PLACEHOLDER: ISTIGHOTSAH -->
+    <section id="panel-istighotsah" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 text-center space-y-2">
+        <div class="text-3xl">🤲</div>
+        <h2 class="text-base font-extrabold text-slate-900">Istighotsah</h2>
+        <p class="text-xs text-slate-500">Teks bacaan Istighotsah akan segera menyusul.</p>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER: BILAL TARAWIH -->
+    <section id="panel-bilal" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200/80 text-center space-y-2">
+        <div class="text-3xl">🌙</div>
+        <h2 class="text-base font-extrabold text-slate-900">Bilal Tarawih</h2>
+        <p class="text-xs text-slate-500">Teks bacaan Bilal Tarawih akan segera menyusul.</p>
+      </div>
+    </section>
 
     <!-- ==================== PANEL 1: ASMA'UL HUSNA ==================== -->
-    <section id="panel-asmaul" class="space-y-4">
+    <section id="panel-asmaul" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center">
         <div class="font-arab font-bold text-[#007d34] text-3xl leading-relaxed">الأَسْمَاءُ الْحُسْنَى</div>
         <div class="font-arab text-slate-500 text-lg mt-1 leading-loose">
@@ -407,25 +429,103 @@
   <script>
     let currentArabSize = 26;
 
-    function switchAmaliyahTab(tab) {
-      const tabs = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin'];
-      tabs.forEach(t => {
-        const isActive = t === tab;
-        const btn = document.getElementById('tabBtn-' + t);
-        const panel = document.getElementById('panel-' + t);
-        if (panel) panel.classList.toggle('hidden', !isActive);
+    // Data dinamis daftar amaliyah (mudah ditambah sewaktu-waktu)
+    const AMALIYAH_DATA = {
+      yasin_tahlil: [
+        { id: 'yasin', title: 'Yasin', sub: 'Surah Yasin 83 ayat' },
+        { id: 'tahlil', title: 'Tahlil', sub: 'Susunan bacaan tahlil & doa arwah' },
+        { id: 'istighotsah', title: 'Istighotsah', sub: 'Teks menyusul' }
+      ],
+      wirid_doa: [
+        { id: 'asmaul', title: "Asma'ul Husna", sub: '99 Nama Allah (11 bait)' },
+        { id: 'syiir', title: "Syi'ir Do'a", sub: 'Bacaan syi\'ir & doa (7 bait)' },
+        { id: 'fadhilah', title: 'Fadhilah Kalimah Toyyibah', sub: 'Keutamaan kalimat thayyibah (5 bait)' }
+      ],
+      lain: [
+        { id: 'bilal', title: 'Bilal Tarawih', sub: 'Teks menyusul' }
+      ]
+    };
+
+    const ALL_PANELS = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin', 'istighotsah', 'bilal'];
+    let currentGroup = 'yasin_tahlil';
+    let isReading = false;
+
+    function selectGroup(groupKey) {
+      currentGroup = groupKey;
+      isReading = false;
+
+      // Update gaya tombol tab aktif di header
+      Object.keys(AMALIYAH_DATA).forEach(k => {
+        const btn = document.getElementById('grpBtn-' + k);
+        const active = k === groupKey;
         if (btn) {
-          btn.classList.toggle('bg-white', isActive);
-          btn.classList.toggle('text-[#007d34]', isActive);
-          btn.classList.toggle('shadow-sm', isActive);
-          btn.classList.toggle('text-white/95', !isActive);
+          btn.classList.toggle('bg-white', active);
+          btn.classList.toggle('text-[#007d34]', active);
+          btn.classList.toggle('shadow-sm', active);
+          btn.classList.toggle('text-white/95', !active);
         }
       });
-      if (tab === 'yasin' && !window.yasinLoaded) {
-  loadYasin();
-}
+
+      // Sembunyikan semua panel bacaan, tampilkan daftar bernomor
+      ALL_PANELS.forEach(p => {
+        const el = document.getElementById('panel-' + p);
+        if (el) el.classList.add('hidden');
+      });
+      document.getElementById('amaliyahListView').classList.remove('hidden');
+
+      renderAmaliyahList();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    function renderAmaliyahList() {
+      const q = (document.getElementById('amaliyahSearch')?.value || '').trim().toLowerCase();
+      const items = (AMALIYAH_DATA[currentGroup] || []).filter(item =>
+        item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+      );
+
+      const wrap = document.getElementById('amaliyahCards');
+      if (!items.length) {
+        wrap.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200/80">Bacaan tidak ditemukan.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = items.map((item, idx) => `
+        <button type="button" onclick="openAmaliyahPanel('${item.id}')"
+          class="w-full flex items-stretch bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden text-left hover:border-emerald-300 active:scale-[0.99] transition">
+          <div class="w-12 bg-emerald-50 text-[#007d34] font-extrabold text-base flex items-center justify-center shrink-0">
+            ${idx + 1}
+          </div>
+          <div class="px-4 py-3.5 flex-1 min-w-0">
+            <div class="text-sm font-bold text-slate-900 leading-snug">${item.title}</div>
+            <div class="text-xs text-slate-500 mt-0.5 truncate">${item.sub}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openAmaliyahPanel(id) {
+      isReading = true;
+      document.getElementById('amaliyahListView').classList.add('hidden');
+      ALL_PANELS.forEach(p => {
+        const el = document.getElementById('panel-' + p);
+        if (el) el.classList.toggle('hidden', p !== id);
+      });
+      if (id === 'yasin' && !window.yasinLoaded) {
+        loadYasin();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBackAmaliyah() {
+      if (isReading) {
+        selectGroup(currentGroup);
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Tampilkan daftar awal saat halaman dibuka
+    selectGroup('yasin_tahlil');
 
     function toggleFontMenu() {
       document.getElementById('fontMenu').classList.toggle('hidden');
