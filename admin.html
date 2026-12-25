@@ -848,7 +848,7 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
     }
 
     function switchTab(name) {
-  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets', 'arsip-dok', 'banom'].forEach(t => {
+  ['dashboard', 'keuangan', 'agenda', 'galeri', 'pengurus', 'kartanu', 'surat', 'layanan', 'assets', 'arsip-dok', 'banom', 'banners'].forEach(t => {
     const tabEl = document.getElementById('tab-' + t);
     const navEl = document.getElementById('nav-' + t);
     if (tabEl) tabEl.classList.toggle('hidden', t !== name);
@@ -874,7 +874,6 @@ let editingFinId = null, editingAgId = null, editingGalId = null;
       if (name === 'arsip-dok') loadArsipDok();
       if (name === 'banom') loadBanomAdmin();
       if (name === 'banners') loadBannersAdmin();
-```[cite: 28, 31]
 
   // Otomatis tutup sidebar jika dibuka di layar HP/Tablet
   if (window.innerWidth < 1024) {
