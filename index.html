@@ -850,6 +850,9 @@ function slideProfil(idx) {
     }
     loadHeroBanners();
     loadBeranda();
+    if (window.location.hash === '#profil') {
+      openProfilRanting();
+    }
     let livinAllData = [];
 let selectedLivinMonth = 'ALL';
 const shortMonths = {
