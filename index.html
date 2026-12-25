@@ -826,6 +826,26 @@ function slideProfil(idx) {
       document.getElementById('sholatSub').innerText = `- ${hh} : ${mm} : ${ss} menuju ${next.name}`;
     }
     initJadwalSholatKediri();
+    // Ambil teks Slide 1 & Slide 2 Banner Atas dari Supabase
+    async function loadHeroBanners() {
+      try {
+        const { data } = await sb.from('banners').select('*').order('id', { ascending: true });
+        if (!data) return;
+        const s1 = data.find(b => b.slide_key === 'slide1');
+        const s2 = data.find(b => b.slide_key === 'slide2');
+        if (s1) {
+          document.getElementById('banner1Tag').innerText = s1.tag;
+          document.getElementById('banner1Text').innerText = s1.content;
+        }
+        if (s2) {
+          document.getElementById('banner2Tag').innerText = s2.tag;
+          document.getElementById('banner2Text').innerText = s2.content;
+        }
+      } catch (e) {
+        console.warn('Banner default digunakan:', e);
+      }
+    }
+    loadHeroBanners();
     loadBeranda();
     let livinAllData = [];
 let selectedLivinMonth = 'ALL';
