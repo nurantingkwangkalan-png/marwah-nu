@@ -23,10 +23,83 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     /* Kunci semua modal fullscreen agar tetap selebar layar HP (440px) di tengah laptop/PC */
   .fixed.inset-0 { max-width: 440px; margin-left: auto; margin-right: auto; }
+    /* Splash Screen ala Livin' (nuansa hijau modern) */
+  #splashScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 440px;
+    margin: 0 auto;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.40) 0%, transparent 50%),
+      linear-gradient(145deg, #004d20 0%, #007d34 50%, #065f46 100%);
+    overflow: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #splashScreen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .splash-glow {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+    animation: splashPulse 2.4s ease-in-out infinite;
+  }
+  .splash-logo-wrap {
+    position: relative;
+    z-index: 2;
+    animation: splashZoom 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes splashZoom {
+    from { opacity: 0; transform: scale(0.82); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes splashPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
+  <!-- SPLASH SCREEN PEMBUKA -->
+<div id="splashScreen">
+  <div></div>
+
+  <div class="splash-logo-wrap flex flex-col items-center text-center px-6 relative">
+    <div class="splash-glow"></div>
+    <!-- Lingkaran cahaya & logo NU -->
+    <div class="w-28 h-28 rounded-full bg-white/15 backdrop-blur-md border border-white/30 shadow-2xl flex items-center justify-center p-3 mb-5 relative z-10">
+      <img src="logo-nu.png" alt="Logo NU" class="w-full h-full object-contain drop-shadow-lg"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div style="display:none;" class="w-full h-full rounded-full bg-emerald-500/30 items-center justify-center text-white font-extrabold text-2xl tracking-wider">NU</div>
+    </div>
+
+    <h1 class="text-3xl font-extrabold text-white tracking-wide drop-shadow relative z-10">MARWAH NU</h1>
+    <p class="text-xs font-medium text-emerald-100/90 mt-1.5 tracking-widest uppercase relative z-10">PRNU Kwangkalan</p>
+
+    <!-- Titik loading halus -->
+    <div class="flex items-center gap-1.5 mt-7 relative z-10">
+      <span class="w-2 h-2 rounded-full bg-white/80 animate-bounce" style="animation-delay:0ms"></span>
+      <span class="w-2 h-2 rounded-full bg-white/80 animate-bounce" style="animation-delay:150ms"></span>
+      <span class="w-2 h-2 rounded-full bg-white/80 animate-bounce" style="animation-delay:300ms"></span>
+    </div>
+  </div>
+
+  <div class="pb-8 px-6 text-center relative z-10">
+    <p class="text-[11px] font-semibold text-white/90">Pengurus Ranting Nahdlatul Ulama</p>
+    <p class="text-[10px] text-emerald-100/75 mt-0.5">Lingkungan Kwangkalan • Kota Kediri</p>
+  </div>
+</div>
   <div class="app-shell">
     <!-- HEADER LUX -->
     <!-- HEADER LUX DENGAN LOGO NU & BANNER BERGULIR -->
@@ -2348,5 +2421,15 @@ function copyRekeningInfaq() {
     </div>
   </div>
 </div>
+  <script>
+  window.addEventListener('load', () => {
+    const splash = document.getElementById('splashScreen');
+    if (splash) {
+      setTimeout(() => {
+        splash.classList.add('hide');
+      }, 1800);
+    }
+  });
+</script>
 </body>
 </html>
