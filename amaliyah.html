@@ -951,7 +951,35 @@
         <div class="px-5 py-10 text-center text-xs text-slate-400">Memuat Surah Yasin...</div>
       </div>
     </section>
+<!-- PANEL: TAKBIRAN IDUL FITRI -->
+<section id="panel-takbiran" class="hidden space-y-4">
+  <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 text-center">
+    <h2 class="text-base font-extrabold text-[#007d34]">Lafal Takbiran Idul Fitri</h2>
+    <p class="text-xs text-slate-500 mt-0.5">Bacaan Takbir Malam & Hari Raya Idul Fitri</p>
+  </div>
 
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
+    <div class="p-4 font-arab arab-size text-slate-900 leading-loose" style="text-align:right;" dir="rtl">
+      اللهُ أَكْبَرُ اللهُ أَكْبَرُ اللهُ أَكْبَرُ
+    </div>
+
+    <div class="p-4 font-arab arab-size text-slate-900 leading-loose" style="text-align:right;" dir="rtl">
+      لَا إِلَهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ، اللهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ
+    </div>
+
+    <div class="p-4 font-arab arab-size text-slate-900 leading-loose" style="text-align:right;" dir="rtl">
+      اللهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلَّهِ كَثِيْرًا وَسُبْحَانَ اللهِ بُكْرَةً وَأَصِيْلًا لَا إِلَهَ إِلَّا اللهُ وَلَا نَعْبُدُ إِلَّا إِيَّاهُ مُخْلِصِيْنَ لَهُ الدِّيْنَ وَلَوْ كَرِهَ الْكَافِرُوْنَ
+    </div>
+
+    <div class="p-4 font-arab arab-size text-slate-900 leading-loose" style="text-align:right;" dir="rtl">
+      لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ صَدَقَ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَأَعَزَّ جُنْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ
+    </div>
+
+    <div class="p-4 font-arab arab-size text-slate-900 leading-loose" style="text-align:right;" dir="rtl">
+      لَا إِلَهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ، اللهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ
+    </div>
+  </div>
+</section>
   </main>
 
   <script>
@@ -971,11 +999,12 @@
         { id: 'doa-tahun', title: "Do'a Akhir & Awal Tahun", sub: 'Pondok Pesantren Lirboyo' }
       ],
       lain: [
-        { id: 'bilal', title: 'Bilal Tarawih', sub: '20 Rakaat & Witir • PRNU Kwangkalan' }
-      ]
-    };
+    { id: 'bilal', title: 'Bilal Tarawih', sub: '20 Rakaat & Witir • PRNU Kwangkalan' },
+    { id: 'takbiran', title: 'Takbiran Idul Fitri', sub: 'Lafal Takbiran Hari Raya Idul Fitri' }
+  ]
+};
 
-    const ALL_PANELS = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin', 'istighotsah', 'bilal', 'doa-tahun'];
+const ALL_PANELS = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin', 'istighotsah', 'bilal', 'doa-tahun', 'takbiran'];
     let currentGroup = 'yasin_tahlil';
     let isReading = false;
 
