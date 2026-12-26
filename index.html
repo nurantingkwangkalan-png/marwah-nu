@@ -2081,6 +2081,196 @@ function copyRekeningInfaq() {
     alert('No. Rek: ' + rek);
   });
 }
+    // ===== NOTULA RAPAT (MOBILE WARGA) =====
+  let mobileNotulaData = [];
+
+  const _origSwitchMobileSuratTab = typeof switchMobileSuratTab === 'function' ? switchMobileSuratTab : null;
+  window.switchMobileSuratTab = function(tab) {
+    const btnMasuk = document.getElementById('btnTabSuratMasuk');
+    const btnKeluar = document.getElementById('btnTabSuratKeluar');
+    const btnNotula = document.getElementById('btnTabSuratNotula');
+    const searchEl = document.getElementById('mobileSuratSearch');
+
+    if (tab === 'notula') {
+      if (btnMasuk) btnMasuk.className = 'py-2 rounded-xl text-[11px] font-bold transition text-white/90';
+      if (btnKeluar) btnKeluar.className = 'py-2 rounded-xl text-[11px] font-bold transition text-white/90';
+      if (btnNotula) btnNotula.className = 'py-2 rounded-xl text-[11px] font-bold transition bg-white text-emerald-800 shadow-sm';
+      if (searchEl) {
+        searchEl.placeholder = 'Cari notula rapat, tempat...';
+        searchEl.value = '';
+        searchEl.oninput = renderMobileNotula;
+      }
+      loadMobileNotula();
+    } else {
+      if (btnNotula) btnNotula.className = 'py-2 rounded-xl text-[11px] font-bold transition text-white/90';
+      if (searchEl) {
+        searchEl.placeholder = 'Cari nomor, perihal, pengirim...';
+        searchEl.oninput = function() { if (typeof mobileSuratLimit !== 'undefined') mobileSuratLimit = 10; if (typeof renderMobileSurat === 'function') renderMobileSurat(); };
+      }
+      if (_origSwitchMobileSuratTab) _origSwitchMobileSuratTab(tab);
+    }
+  };
+
+  async function loadMobileNotula() {
+    const infoEl = document.getElementById('mobileSuratInfo');
+    const listEl = document.getElementById('mobileSuratList');
+    if (infoEl) infoEl.innerText = 'Memuat notula rapat...';
+    if (listEl) listEl.innerHTML = '';
+
+    const client = typeof sb !== 'undefined' ? sb : (typeof supabaseClient !== 'undefined' ? supabaseClient : null);
+    if (!client) {
+      if (infoEl) infoEl.innerText = 'Koneksi database tidak ditemukan.';
+      return;
+    }
+
+    const { data, error } = await client.from('notulensi').select('*').order('tanggal', { ascending: false });
+    if (error) {
+      if (infoEl) infoEl.innerText = 'Gagal memuat notula: ' + error.message;
+      return;
+    }
+    mobileNotulaData = data || [];
+    renderMobileNotula();
+  }
+
+  function renderMobileNotula() {
+    const infoEl = document.getElementById('mobileSuratInfo');
+    const listEl = document.getElementById('mobileSuratList');
+    if (!listEl) return;
+
+    const q = (document.getElementById('mobileSuratSearch')?.value || '').toLowerCase();
+    const yearVal = document.getElementById('mobileSuratYear')?.value || 'all';
+
+    const filtered = mobileNotulaData.filter(r => {
+      const matchText = (r.agenda || '').toLowerCase().includes(q) || (r.tempat || '').toLowerCase().includes(q);
+      const matchYear = yearVal === 'all' || (r.tanggal || '').startsWith(yearVal);
+      return matchText && matchYear;
+    });
+
+    if (infoEl) infoEl.innerText = 'Menampilkan ' + filtered.length + ' notula rapat';
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="py-10 text-center text-slate-400 text-xs bg-white rounded-2xl border border-dashed border-slate-200">Belum ada notula rapat.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((r, i) => `
+      <div onclick="openMobileNotulaDetail(${r.id})" class="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm flex items-center gap-3 active:scale-[0.98] transition cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+          ${i + 1}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-extrabold text-slate-900 leading-snug truncate">${r.agenda || '-'}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5 truncate">${r.tanggal || '-'} • ${r.tempat || '-'}</div>
+        </div>
+        <div class="text-slate-400 text-lg font-bold shrink-0">›</div>
+      </div>
+    `).join('');
+  }
+
+  function openMobileNotulaDetail(id) {
+    const r = mobileNotulaData.find(x => x.id === id);
+    if (!r) return;
+    const old = document.getElementById('mobileNotulaDetailModal');
+    if (old) old.remove();
+
+    const pesertaHtml = (r.peserta || []).map((p, i) => `
+      <tr class="border-b border-slate-100">
+        <td class="py-2 pr-2 text-slate-500">${i + 1}</td>
+        <td class="py-2 font-semibold text-slate-800">${p.nama || '-'}</td>
+        <td class="py-2 text-slate-500">${p.jabatan || '-'}</td>
+        <td class="py-2 text-right text-[10px] font-bold text-emerald-700">Hadir</td>
+      </tr>
+    `).join('') || '<tr><td colspan="4" class="py-3 text-center text-slate-400 italic">Belum ada data peserta</td></tr>';
+
+    const modal = document.createElement('div');
+    modal.id = 'mobileNotulaDetailModal';
+    modal.className = 'fixed inset-0 z-[60] bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4';
+    modal.innerHTML = `
+      <div class="bg-white w-full max-w-[440px] max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="bg-gradient-to-r from-[#006622] to-[#007d34] text-white px-4 py-3.5 flex items-center justify-between">
+          <span class="text-sm font-bold">Detail Notula Rapat</span>
+          <button onclick="document.getElementById('mobileNotulaDetailModal').remove()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center font-bold">✕</button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="bg-slate-50 rounded-2xl p-3 space-y-1 border border-slate-200">
+            <div><span class="text-slate-500">Agenda:</span> <b class="text-slate-900">${r.agenda || '-'}</b></div>
+            <div><span class="text-slate-500">Tanggal:</span> ${r.tanggal || '-'} (${r.waktu || '-'})</div>
+            <div><span class="text-slate-500">Tempat:</span> ${r.tempat || '-'}</div>
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 mb-1">Masukan / Aspirasi</div>
+            <div class="p-3 rounded-xl border border-slate-200 bg-white whitespace-pre-line text-slate-700">${r.masukan || '-'}</div>
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 mb-1">Kesimpulan & Keputusan</div>
+            <div class="p-3 rounded-xl border border-slate-200 bg-white whitespace-pre-line text-slate-700">${r.kesimpulan || '-'}</div>
+          </div>
+          <div>
+            <div class="font-bold text-slate-800 mb-1">Daftar Hadir (${(r.peserta || []).length} Orang)</div>
+            <table class="w-full text-left border-collapse">
+              <tbody>${pesertaHtml}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="p-3 border-t border-slate-200 bg-white flex gap-2">
+          <button onclick="printMobileNotulaPDF(${r.id})" class="flex-1 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold">Unduh / Cetak PDF</button>
+          <button onclick="document.getElementById('mobileNotulaDetailModal').remove()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  function printMobileNotulaPDF(id) {
+    const r = mobileNotulaData.find(x => x.id === id);
+    if (!r) return;
+    const pesertaRows = (r.peserta || []).map((p, i) => `
+      <tr>
+        <td style="border:1px solid #333;padding:6px;text-align:center;">${i + 1}</td>
+        <td style="border:1px solid #333;padding:6px;">${p.nama || '-'}</td>
+        <td style="border:1px solid #333;padding:6px;">${p.jabatan || '-'}</td>
+        <td style="border:1px solid #333;padding:6px;text-align:center;color:#007d34;font-weight:bold;">Hadir (Terverifikasi)</td>
+      </tr>
+    `).join('') || '<tr><td colspan="4" style="border:1px solid #333;padding:6px;text-align:center;">Belum ada data peserta</td></tr>';
+
+    const win = window.open('', '_blank');
+    win.document.write(`
+      <html><head><title>Notula Rapat - ${r.agenda}</title></head>
+      <body style="font-family:Arial,sans-serif;padding:24px;color:#111;">
+        <h2 style="text-align:center;margin-bottom:4px;">NOTULA RAPAT & DAFTAR HADIR</h2>
+        <p style="text-align:center;margin-top:0;font-size:13px;">PRNU Kwangkalan • Kota Kediri</p>
+        <hr/>
+        <table style="width:100%;font-size:13px;margin:12px 0;">
+          <tr><td style="width:150px;"><b>Hari / Tanggal</b></td><td>: ${r.tanggal || '-'}</td></tr>
+          <tr><td><b>Waktu</b></td><td>: ${r.waktu || '-'}</td></tr>
+          <tr><td><b>Tempat</b></td><td>: ${r.tempat || '-'}</td></tr>
+          <tr><td><b>Agenda Rapat</b></td><td>: ${r.agenda || '-'}</td></tr>
+        </table>
+        <h4 style="margin-bottom:4px;">Masukan / Aspirasi / Tanggapan</h4>
+        <div style="border:1px solid #ccc;padding:10px;min-height:40px;white-space:pre-line;font-size:13px;">${r.masukan || '-'}</div>
+        <h4 style="margin-bottom:4px;">Kesimpulan dan Keputusan</h4>
+        <div style="border:1px solid #ccc;padding:10px;min-height:40px;white-space:pre-line;font-size:13px;">${r.kesimpulan || '-'}</div>
+        <h4 style="margin-bottom:6px;">Daftar Hadir Peserta</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="border:1px solid #333;padding:6px;width:40px;">No</th>
+              <th style="border:1px solid #333;padding:6px;text-align:left;">Nama</th>
+              <th style="border:1px solid #333;padding:6px;text-align:left;">Jabatan</th>
+              <th style="border:1px solid #333;padding:6px;width:170px;">Status / Tanda Tangan</th>
+            </tr>
+          </thead>
+          <tbody>${pesertaRows}</tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;margin-top:36px;font-size:13px;text-align:center;">
+          <div style="width:45%;">Pimpinan Rapat<br/><br/><br/><br/><b><u>${r.pimpinan || '..................'}</u></b></div>
+          <div style="width:45%;">Notulis<br/><br/><br/><br/><b><u>${r.notulis || '..................'}</u></b></div>
+        </div>
+        <script>window.onload=function(){window.print();}<\/script>
+      </body></html>
+    `);
+    win.document.close();
+  }
   </script>
   <!-- ===== FULLSCREEN MODAL: ASET RANTING ===== -->
 <div id="asetModal" class="fixed inset-0 z-[120] hidden flex-col bg-slate-50">
