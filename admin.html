@@ -409,12 +409,23 @@
       <input id="memPhone" type="text" placeholder="No. HP / WA" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
       <input id="memAddress" type="text" placeholder="Alamat Lengkap" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
       <input id="memJob" type="text" placeholder="Pekerjaan / Keterangan" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-      <select id="memStatus" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
-        <option value="Aktif">Aktif</option>
-        <option value="Pasif">Pasif</option>
-        <option value="Pindah">Pindah</option>
-        <option value="Wafat">Wafat</option>
-      </select>
+        <input id="memEducation" type="text" placeholder="Pendidikan Terakhir (misal: SMA / S1)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <select id="memTraining" onchange="toggleOtherTraining()" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <option value="">Diklat / Pengkaderan (Opsional)</option>
+          <option value="Belum Pernah">Belum Pernah</option>
+          <option value="PKPNU">PKPNU</option>
+          <option value="MKNU">MKNU</option>
+          <option value="PPWK">PPWK</option>
+          <option value="Lainnya">Lainnya (Ketik sendiri)</option>
+        </select>
+        <input id="memTrainingOther" type="text" placeholder="Sebutkan jenis pengkaderan..." class="hidden px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <select id="memStatus" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <option value="Aktif">Aktif</option>
+          <option value="Menunggu">Menunggu</option>
+          <option value="Pasif">Pasif</option>
+          <option value="Pindah">Pindah</option>
+          <option value="Wafat">Wafat</option>
+        </select>
       <input id="memFile" type="file" accept="image/*" class="md:col-span-3 px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600" />
       <div class="md:col-span-3 flex gap-2">
         <button id="memSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
@@ -1407,11 +1418,13 @@ async function loadMembers() {
           '<td class="px-4 py-2.5 font-mono text-xs font-bold text-slate-700">' + (m.nia || m.kartanu_no || '-') + '</td>' +
           '<td class="px-4 py-2.5 font-semibold text-slate-800">' + m.full_name + '</td>' +
           '<td class="px-4 py-2.5 text-slate-500 text-xs">' + (m.rt_rw || '-') + '</td>' +
-          '<td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (m.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600') + '">' + (m.status || 'Aktif') + '</span></td>' +
+          '<td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (m.status === 'Aktif' ? 'bg-emerald-100 text-emerald-700' : m.status === 'Menunggu' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-600') + '">' + (m.status || 'Aktif') + '</span></td>' +
           '<td class="px-4 py-2.5 text-center space-x-2">' +
+            (m.status === 'Menunggu' ? '<button onclick="approveMember(\'' + m.id + '\')" class="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1 rounded-lg">Setujui</button>' : '') +
             '<button onclick="viewMember(\'' + m.id + '\')" class="text-xs font-bold text-emerald-700 hover:underline">Detail</button>' +
-'<button onclick="editMember(\'' + m.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
-'<button onclick="deleteItem(\'members\', \'' + m.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+            '<button onclick="editMember(\'' + m.id + '\')" class="text-xs font-bold text-amber-600 hover:underline">Edit</button>' +
+            '<button onclick="deleteItem(\'members\', \'' + m.id + '\')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>' +
+          '</td>' +
           '</td>' +
         '</tr>').join('') || '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data anggota</td></tr>';
 }
@@ -1461,6 +1474,18 @@ function editMember(id) {
   document.getElementById('memAddress').value = m.address || '';
   document.getElementById('memJob').value = m.job || '';
   document.getElementById('memStatus').value = m.status || 'Aktif';
+  document.getElementById('memEducation').value = m.education || '';
+      const stdTrainings = ['', 'Belum Pernah', 'PKPNU', 'MKNU', 'PPWK'];
+      const trVal = m.training || '';
+      if (stdTrainings.includes(trVal)) {
+        document.getElementById('memTraining').value = trVal;
+        document.getElementById('memTrainingOther').value = '';
+        document.getElementById('memTrainingOther').classList.add('hidden');
+      } else {
+        document.getElementById('memTraining').value = 'Lainnya';
+        document.getElementById('memTrainingOther').value = trVal;
+        document.getElementById('memTrainingOther').classList.remove('hidden');
+      }
   document.getElementById('memFile').value = '';
   document.getElementById('memSubmitBtn').innerText = 'Simpan Perubahan Anggota';
   document.getElementById('memCancelBtn').classList.remove('hidden');
@@ -1476,10 +1501,34 @@ function cancelEditMember() {
   document.getElementById('memPhone').value = '';
   document.getElementById('memAddress').value = '';
   document.getElementById('memJob').value = '';
-  document.getElementById('memFile').value = '';
-  document.getElementById('memSubmitBtn').innerText = 'Simpan ke Buku Induk';
-  document.getElementById('memCancelBtn').classList.add('hidden');
-}
+      document.getElementById('memEducation').value = '';
+      document.getElementById('memTraining').value = '';
+      document.getElementById('memTrainingOther').value = '';
+      document.getElementById('memTrainingOther').classList.add('hidden');
+      document.getElementById('memFile').value = '';
+      document.getElementById('memSubmitBtn').innerText = 'Simpan ke Buku Induk';
+      document.getElementById('memCancelBtn').classList.add('hidden');
+    }
+
+    function toggleOtherTraining() {
+      const val = document.getElementById('memTraining').value;
+      const otherEl = document.getElementById('memTrainingOther');
+      if (val === 'Lainnya') {
+        otherEl.classList.remove('hidden');
+        otherEl.focus();
+      } else {
+        otherEl.classList.add('hidden');
+        otherEl.value = '';
+      }
+    }
+
+    async function approveMember(id) {
+      if (!confirm('Setujui pendaftaran KTA ini agar masuk ke Buku Induk resmi?')) return;
+      const { error } = await sb.from('members').update({ status: 'Aktif' }).eq('id', id);
+      if (error) return showToast('Gagal menyetujui: ' + error.message, true);
+      showToast('Pendaftaran KTA disetujui!');
+      loadMembers();
+    }
 
 async function saveMember(e) {
   e.preventDefault();
@@ -1504,8 +1553,12 @@ async function saveMember(e) {
     phone: document.getElementById('memPhone').value,
     address: document.getElementById('memAddress').value,
     job: document.getElementById('memJob').value,
-    status: document.getElementById('memStatus').value
-  };
+        education: document.getElementById('memEducation').value,
+        training: document.getElementById('memTraining').value === 'Lainnya'
+          ? document.getElementById('memTrainingOther').value.trim()
+          : document.getElementById('memTraining').value,
+        status: document.getElementById('memStatus').value
+      };
   if (photoUrl) payload.photo_url = photoUrl;
 
   const { error } = editingMemId
