@@ -175,53 +175,85 @@
             <p class="text-[11px] text-slate-400">Akses cepat administrasi ranting</p>
           </div>
           <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full">
-            7 Pilar
+            8 Pilar
           </span>
         </div>
 
-        <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
-        <!-- BARIS ATAS: Pengurus, KartaNU, Banom, Layanan -->
-        <button onclick="openPengurusModal()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-xl shadow-sm">👥</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Pengurus</span>
-        </button>
+       <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+          <!-- BARIS ATAS: Pengurus, KartaNU, Banom, Layanan -->
+          <button onclick="openPengurusModal()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#e0f2fe] border border-[#bae6fd] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0H5zm13.5-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1.5 2a5.5 5.5 0 0 1 4 5.3V20h-3.2a8.4 8.4 0 0 0-1.6-4.5c.3-.3.5-.9.8-1.5z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Pengurus</span>
+          </button>
 
-        <button onclick="openKartanuModal()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-xl shadow-sm">💳</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
-        </button>
+          <button onclick="openKartanuModal()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#dcfce7] border border-[#bbf7d0] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#16a34a]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M3 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H3zm4 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-3 8c0-1.7 1.3-3 3-3s3 1.3 3 3H4zm9-7h6v2h-6v-2zm0 4h4v2h-4v-2z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
+          </button>
 
-        <button onclick="openBanom()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl shadow-sm">🤝</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Banom</span>
-        </button>
+          <button onclick="openBanom()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#ffedd5] border border-[#fed7aa] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#ea580c]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm0 11.5c-2.2 0-4.1-1.1-5.2-2.8.1-1.7 3.5-2.7 5.2-2.7s5.1 1 5.2 2.7c-1.1 1.7-3 2.8-5.2 2.8z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Banom</span>
+          </button>
 
-        <button onclick="openLayanan()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-xl shadow-sm">🏥</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
-        </button>
+          <button onclick="openLayanan()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#ffe4e6] border border-[#fecdd3] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-3 10h-3v3h-2v-3H8v-2h3V8h2v3h3v2z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
+          </button>
 
-        <!-- BARIS BAWAH: Surat, Keuangan, Aset, Arsip -->
-        <button onclick="openSurat()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-[#daf8d5] border border-[#b9efa9] flex items-center justify-center text-xl shadow-sm">✉️</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
-        </button>
+          <!-- BARIS BAWAH: Surat, Keuangan, Aset, Arsip -->
+          <button onclick="openSurat()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#e0e7ff] border border-[#c7d2fe] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#4f46e5]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l8 5.1 8-5.1V6H4zm16 12V8.8l-7.4 4.7a1 1 0 0 1-1.2 0L4 8.8V18h16z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
+          </button>
 
-        <button onclick="openFinanceModal()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-[#daf8d5] border border-[#b9efa9] flex items-center justify-center text-xl shadow-sm">💰</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Keuangan</span>
-        </button>
+          <button onclick="openFinanceModal()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#daf8d5] border border-[#b9efa9] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#15803d]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 7H5a1 1 0 0 1 0-2h14V3H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-3 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Keuangan</span>
+          </button>
 
-        <button onclick="openAset()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xl shadow-sm">🕌</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Aset</span>
-        </button>
+          <button onclick="openAset()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#f3e8ff] border border-[#e9d5ff] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#9333ea]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L4 7v2h16V7l-8-5zM6 11v7H4v2h16v-2h-2v-7h-3v7h-2v-7h-2v7H9v-7H6z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Aset</span>
+          </button>
 
-        <button onclick="openArsip()" class="icon-tile flex flex-col items-center">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-xl shadow-sm">📁</div>
-          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Arsip</span>
-        </button>
-      </div>
+          <button onclick="openArsip()" class="icon-tile flex flex-col items-center">
+            <div class="w-12 h-12 rounded-2xl bg-[#ccfbf1] border border-[#99f6e4] flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6 text-[#0d9488]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm-2 7h8v2H8v-2zm0 4h5v2H8v-2z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Arsip</span>
+          </button>
+        </div>
       </div>
     </section>
 
