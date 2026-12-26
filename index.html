@@ -1646,8 +1646,8 @@ function filterAset(key) {
     const btn = document.getElementById('tabAset-' + g.key);
     if (btn) {
       btn.className = (g.key === key)
-        ? 'shrink-0 px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shadow-sm transition'
-        : 'shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition';
+  ? 'py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-800 shadow-sm'
+  : 'py-2 rounded-xl text-xs font-bold transition text-white/90';
     }
     const sec = document.getElementById('secAset-' + g.key);
     if (sec) sec.style.display = (g.key === key) ? 'block' : 'none';
@@ -2288,14 +2288,14 @@ function copyRekeningInfaq() {
     </div>
 
     <!-- Kapsul Filter 2 Kategori -->
-    <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-      <button id="tabAset-tidak_bergerak" onclick="filterAset('tidak_bergerak')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold shadow-sm transition">
-        🏢 Tidak Bergerak
-      </button>
-      <button id="tabAset-bergerak" onclick="filterAset('bergerak')" class="shrink-0 px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold transition">
-        🚗 Aset Bergerak
-      </button>
-    </div>
+    <div class="grid grid-cols-2 gap-1.5 bg-black/20 p-1 rounded-2xl mt-2">
+  <button id="tabAset-tidak_bergerak" onclick="filterAset('tidak_bergerak')" class="py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-800 shadow-sm">
+    🏢 Tidak Bergerak
+  </button>
+  <button id="tabAset-bergerak" onclick="filterAset('bergerak')" class="py-2 rounded-xl text-xs font-bold transition text-white/90">
+    🚗 Aset Bergerak
+  </button>
+</div>
   </div>
 
   <!-- Daftar Aset -->
