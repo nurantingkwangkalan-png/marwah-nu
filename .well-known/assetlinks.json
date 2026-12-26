@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.marwah_nu.twa",
+        "sha256_cert_fingerprints": ["C9:19:0B:BA:32:AD:DB:C2:42:F9:DA:16:E6:0C:BA:81:BF:B8:DC:02:11:61:DE:87:76:52:17:22:77:B4:B9:FA"]
+      }
+    }]
