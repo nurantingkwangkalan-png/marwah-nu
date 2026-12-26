@@ -1194,9 +1194,11 @@ async function loadPublicKartanu() {
               '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] px-4 py-2.5 flex items-center justify-between text-white">' +
                 '<div class="flex items-center gap-2">' +
                   '<img src="logo-nu.png" crossorigin="anonymous" class="w-5 h-5 object-contain bg-white rounded-full p-0.5 shrink-0" />' +
-                  '<span class="text-[10px] font-bold tracking-wider uppercase leading-none">Kartu Tanda Anggota NU</span>' +
+                  '<span style="position:relative; top:-1.5px;" class="text-[10px] font-bold tracking-wider uppercase leading-none">Kartu Tanda Anggota NU</span>' +
                 '</div>' +
-                '<span class="inline-flex items-center justify-center text-[10px] font-bold leading-none px-2.5 py-1 rounded-full bg-white/20">' + (m.status || 'Aktif') + '</span>' +
+                '<span class="inline-flex items-center justify-center h-5 px-2.5 rounded-full bg-white/20">' +
+                  '<span style="position:relative; top:-1.5px;" class="text-[10px] font-bold leading-none">' + (m.status || 'Aktif') + '</span>' +
+                '</span>' +
               '</div>' +
               // Isi Kartu
               '<div class="px-4 pt-3.5 pb-3 flex gap-3 items-start">' +
