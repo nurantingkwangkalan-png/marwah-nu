@@ -175,85 +175,53 @@
             <p class="text-[11px] text-slate-400">Akses cepat administrasi ranting</p>
           </div>
           <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-full">
-            8 Pilar
+            7 Pilar
           </span>
         </div>
 
-       <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
-          <!-- BARIS ATAS: Pengurus, KartaNU, Banom, Layanan -->
-          <button onclick="openPengurusModal()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#e0f2fe] border border-[#bae6fd] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0H5zm13.5-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1.5 2a5.5 5.5 0 0 1 4 5.3V20h-3.2a8.4 8.4 0 0 0-1.6-4.5c.3-.3.5-.9.8-1.5z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Pengurus</span>
-          </button>
+        <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+        <!-- BARIS ATAS: Pengurus, KartaNU, Banom, Layanan -->
+        <button onclick="openPengurusModal()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-center text-xl shadow-sm">👥</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Pengurus</span>
+        </button>
 
-          <button onclick="openKartanuModal()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#dcfce7] border border-[#bbf7d0] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#16a34a]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M3 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H3zm4 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-3 8c0-1.7 1.3-3 3-3s3 1.3 3 3H4zm9-7h6v2h-6v-2zm0 4h4v2h-4v-2z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
-          </button>
+        <button onclick="openKartanuModal()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-xl shadow-sm">💳</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">KartaNU</span>
+        </button>
 
-          <button onclick="openBanom()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#ffedd5] border border-[#fed7aa] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#ea580c]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2L4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm0 11.5c-2.2 0-4.1-1.1-5.2-2.8.1-1.7 3.5-2.7 5.2-2.7s5.1 1 5.2 2.7c-1.1 1.7-3 2.8-5.2 2.8z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Banom</span>
-          </button>
+        <button onclick="openBanom()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-xl shadow-sm">🤝</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Banom</span>
+        </button>
 
-          <button onclick="openLayanan()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#ffe4e6] border border-[#fecdd3] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-3 10h-3v3h-2v-3H8v-2h3V8h2v3h3v2z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
-          </button>
+        <button onclick="openLayanan()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-xl shadow-sm">🏥</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Layanan</span>
+        </button>
 
-          <!-- BARIS BAWAH: Surat, Keuangan, Aset, Arsip -->
-          <button onclick="openSurat()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#e0e7ff] border border-[#c7d2fe] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#4f46e5]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l8 5.1 8-5.1V6H4zm16 12V8.8l-7.4 4.7a1 1 0 0 1-1.2 0L4 8.8V18h16z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
-          </button>
+        <!-- BARIS BAWAH: Surat, Keuangan, Aset, Arsip -->
+        <button onclick="openSurat()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-[#daf8d5] border border-[#b9efa9] flex items-center justify-center text-xl shadow-sm">✉️</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Surat</span>
+        </button>
 
-          <button onclick="openFinanceModal()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#daf8d5] border border-[#b9efa9] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#15803d]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 7H5a1 1 0 0 1 0-2h14V3H5a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-3 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Keuangan</span>
-          </button>
+        <button onclick="openFinanceModal()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-[#daf8d5] border border-[#b9efa9] flex items-center justify-center text-xl shadow-sm">💰</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Keuangan</span>
+        </button>
 
-          <button onclick="openAset()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#f3e8ff] border border-[#e9d5ff] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#9333ea]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2L4 7v2h16V7l-8-5zM6 11v7H4v2h16v-2h-2v-7h-3v7h-2v-7h-2v7H9v-7H6z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Aset</span>
-          </button>
+        <button onclick="openAset()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xl shadow-sm">🕌</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Aset</span>
+        </button>
 
-          <button onclick="openArsip()" class="icon-tile flex flex-col items-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#ccfbf1] border border-[#99f6e4] flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6 text-[#0d9488]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm-2 7h8v2H8v-2zm0 4h5v2H8v-2z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Arsip</span>
-          </button>
-        </div>
+        <button onclick="openArsip()" class="icon-tile flex flex-col items-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-xl shadow-sm">📁</div>
+          <span class="text-[11px] font-semibold text-slate-700 mt-1.5">Arsip</span>
+        </button>
+      </div>
       </div>
     </section>
 
@@ -289,55 +257,26 @@
     </section>
 
    <!-- NAVIGASI BAWAH -->
-  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2 flex items-center justify-around z-30">
-    <!-- Beranda (Aktif) -->
-    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center group">
-      <div class="w-9 h-7 rounded-xl bg-[#dcfce7] flex items-center justify-center">
-        <svg class="w-4 h-4 text-[#15803d]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3l9-8z"/>
-        </svg>
-      </div>
-      <span class="text-[10px] font-bold text-[#15803d] mt-1">Beranda</span>
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-3 py-2.5 flex items-center justify-around z-30">
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center text-emerald-800">
+      <span class="text-lg leading-none">🏠</span>
+      <span class="text-[10px] font-bold mt-1">Beranda</span>
     </button>
-
-    <!-- Amaliyah -->
-    <a href="amaliyah.html" class="flex flex-col items-center group">
-      <div class="w-9 h-7 rounded-xl bg-[#e0f2fe]/80 group-hover:bg-[#e0f2fe] flex items-center justify-center transition">
-        <svg class="w-4 h-4 text-[#0284c7]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 5.2C10.3 4.2 8.2 3.8 6 4c-1.4.1-2.7.5-3.4.9A1 1 0 0 0 2 5.8v12.4a1 1 0 0 0 1.4.9c.7-.3 1.7-.6 2.9-.7 1.8-.1 3.7.2 5.2 1.1a1 1 0 0 0 1 0c1.5-.9 3.4-1.2 5.2-1.1 1.2.1 2.2.4 2.9.7a1 1 0 0 0 1.4-.9V5.8a1 1 0 0 0-.6-.9c-.7-.4-2-.8-3.4-.9-2.2-.2-4.3.2-6 1.2zM11 17.3a11 11 0 0 0-4.9-.9c-1 0-1.7.2-2.1.3V6.4c.5-.2 1.2-.4 2.1-.4 1.8-.1 3.5.3 4.9 1.2v10.1zm9-0.6c-.4-.1-1.1-.3-2.1-.3a11 11 0 0 0-4.9.9V7.2c1.4-.9 3.1-1.3 4.9-1.2.9 0 1.6.2 2.1.4v10.3z"/>
-        </svg>
-      </div>
-      <span class="text-[10px] font-semibold text-slate-600 mt-1">Amaliyah</span>
+    <a href="amaliyah.html" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
+      <span class="text-lg leading-none">📖</span>
+      <span class="text-[10px] font-semibold mt-1">Amaliyah</span>
     </a>
-
-    <!-- Kalender -->
-    <a href="kalender.html" class="flex flex-col items-center group">
-      <div class="w-9 h-7 rounded-xl bg-[#ffe4e6]/80 group-hover:bg-[#ffe4e6] flex items-center justify-center transition">
-        <svg class="w-4 h-4 text-[#e11d48]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zm12 8H5v9h14v-9zM7 12h3v3H7v-3zm5 0h5v2h-5v-2z"/>
-        </svg>
-      </div>
-      <span class="text-[10px] font-semibold text-slate-600 mt-1">Kalender</span>
+    <a href="kalender.html" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
+      <span class="text-lg leading-none">📅</span>
+      <span class="text-[10px] font-semibold mt-1">Kalender</span>
     </a>
-
-    <!-- Daftar KTA -->
-    <a href="daftar-kta.html" class="flex flex-col items-center group">
-      <div class="w-9 h-7 rounded-xl bg-[#ffedd5]/80 group-hover:bg-[#ffedd5] flex items-center justify-center transition">
-        <svg class="w-4 h-4 text-[#ea580c]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M3 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H3zm4 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-3 8c0-1.7 1.3-3 3-3s3 1.3 3 3H4zm9-7h6v2h-6v-2zm0 4h4v2h-4v-2z"/>
-        </svg>
-      </div>
-      <span class="text-[10px] font-semibold text-slate-600 mt-1">Daftar KTA</span>
+    <a href="daftar-kta.html" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
+      <span class="text-lg leading-none">🪪</span>
+      <span class="text-[10px] font-semibold mt-1">Daftar KTA</span>
     </a>
-
-    <!-- Profil -->
-    <button onclick="openProfilRanting()" class="flex flex-col items-center group">
-      <div class="w-9 h-7 rounded-xl bg-[#f3e8ff]/80 group-hover:bg-[#f3e8ff] flex items-center justify-center transition">
-        <svg class="w-4 h-4 text-[#9333ea]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2L3 7v2h18V7l-9-5zM5 11v7H3v2h18v-2h-2v-7h-3v7h-2v-7h-2v7H8v-7H5z"/>
-        </svg>
-      </div>
-      <span class="text-[10px] font-semibold text-slate-600 mt-1">Profil</span>
+    <button onclick="openProfilRanting()" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
+      <span class="text-lg leading-none">🏛️</span>
+      <span class="text-[10px] font-semibold mt-1">Profil</span>
     </button>
   </nav>
   </div>
@@ -481,63 +420,49 @@
   </div>
   <div id="layDetailBody" class="flex-1 overflow-y-auto p-4 space-y-4 pb-10 bg-slate-50"></div>
 </div>
-  <!-- HALAMAN ARSIP SURAT & NOTULA (MODEL AMALIYAH) -->
+  <!-- HALAMAN ARSIP SURAT (FULLSCREEN MOBILE) -->
 <div id="suratModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
-  <!-- Header Hijau + 3 Tab Kapsul -->
-  <div class="bg-[#007d34] text-white px-3 py-3 shrink-0 shadow-md flex items-center gap-2">
-    <button onclick="closeSuratModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition" aria-label="Kembali">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-
-    <div class="flex-1 bg-black/15 p-1 rounded-full grid grid-cols-3 gap-1">
-      <button id="btnTabSuratMasuk" onclick="switchMobileSuratTab('masuk')" class="py-1.5 px-1 rounded-full text-[11px] font-bold transition bg-white text-[#007d34] shadow-sm truncate">Surat Masuk</button>
-      <button id="btnTabSuratKeluar" onclick="switchMobileSuratTab('keluar')" class="py-1.5 px-1 rounded-full text-[11px] font-bold transition text-white/90 truncate">Surat Keluar</button>
-      <button id="btnTabSuratNotula" onclick="switchMobileSuratTab('notula')" class="py-1.5 px-1 rounded-full text-[11px] font-bold transition text-white/90 truncate">Notula Rapat</button>
-    </div>
-
-    <div class="w-2 shrink-0"></div>
-  </div>
-
-  <!-- Pencarian & Filter Tahun -->
-  <div class="px-4 pt-3 pb-2 bg-slate-50 shrink-0 flex gap-2">
-    <div class="relative flex-1 min-w-0">
-      <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-      </svg>
-      <input id="mobileSuratSearch" oninput="mobileSuratLimit=10; renderMobileSurat()" type="text" placeholder="Cari surat masuk..." class="w-full pl-9 pr-3 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-slate-800 text-xs outline-none focus:bg-white focus:border-emerald-500 transition" />
-    </div>
-    <select id="mobileSuratYear" onchange="mobileSuratLimit=10; renderMobileSurat()" class="px-2.5 py-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold outline-none shrink-0">
-      <option value="all">Semua</option>
-    </select>
-  </div>
-
-  <!-- Info Jumlah Data -->
-  <div id="mobileSuratInfo" class="px-4 pb-1.5 text-[11px] font-semibold text-slate-400 shrink-0">
-    Memuat data...
-  </div>
-
-  <!-- Daftar Kartu Bernomor (Ala Amaliyah) -->
-  <div id="mobileSuratList" class="flex-1 overflow-y-auto px-4 pb-8 space-y-2.5"></div>
-</div>
-
-<!-- MODAL DETAIL & PDF NOTULA RAPAT -->
-<div id="notulaDetailModal" class="fixed inset-0 z-[60] hidden flex-col bg-slate-50">
-  <div class="bg-[#007d34] text-white px-4 py-3 shrink-0 shadow-md flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2 min-w-0">
-      <button onclick="closeNotulaDetail()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition" aria-label="Kembali">
+  <!-- Header Hijau Tua ala Livin' -->
+  <div class="bg-gradient-to-br from-[#005f27] via-[#007d34] to-[#00a846] text-white px-4 pt-4 pb-5 shrink-0 rounded-b-3xl shadow-md">
+    <div class="flex items-center justify-between">
+      <button onclick="closeSuratModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Kembali">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
-      <span class="text-sm font-bold truncate">Detail Notula Rapat</span>
+      <div class="text-center">
+        <h2 class="text-base font-extrabold tracking-tight">Arsip Surat Ranting</h2>
+        <p class="text-[11px] text-emerald-100">PRNU Kwangkalan • Pesantren Kediri</p>
+      </div>
+      <div class="w-9"></div>
     </div>
-    <button onclick="printCurrentNotulaPDF()" class="px-3 py-1.5 rounded-xl bg-white text-[#007d34] text-[11px] font-extrabold shadow-sm shrink-0 hover:bg-emerald-50 transition">
-      Unduh PDF
-    </button>
+
+    <!-- Tab Surat Masuk & Keluar -->
+    <div class="grid grid-cols-2 gap-1.5 bg-black/20 p-1 rounded-2xl mt-4">
+      <button id="btnTabSuratMasuk" onclick="switchMobileSuratTab('masuk')" class="py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-800 shadow-sm">
+        📥 Surat Masuk
+      </button>
+      <button id="btnTabSuratKeluar" onclick="switchMobileSuratTab('keluar')" class="py-2 rounded-xl text-xs font-bold transition text-white/90">
+        📤 Surat Keluar
+      </button>
+    </div>
+
+    <!-- Pencarian & Filter Tahun -->
+    <div class="flex gap-2 mt-3">
+      <input id="mobileSuratSearch" oninput="mobileSuratLimit=10; renderMobileSurat()" type="text" placeholder="Cari nomor, perihal, pengirim..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-xs outline-none shadow-sm placeholder:text-slate-400" />
+      <select id="mobileSuratYear" onchange="mobileSuratLimit=10; renderMobileSurat()" class="px-2.5 py-2.5 rounded-xl bg-white text-slate-800 text-xs font-bold outline-none shadow-sm shrink-0">
+        <option value="all">Semua</option>
+      </select>
+    </div>
   </div>
-  <div id="notulaDetailContent" class="flex-1 overflow-y-auto p-4 pb-10 space-y-4"></div>
+
+  <!-- Info Jumlah Data -->
+  <div id="mobileSuratInfo" class="px-4 pt-3 pb-1 text-[11px] font-semibold text-slate-500 shrink-0">
+    Memuat data...
+  </div>
+
+  <!-- Daftar Surat (Area Scroll Penuh) -->
+  <div id="mobileSuratList" class="flex-1 overflow-y-auto px-4 pb-8 space-y-2.5"></div>
 </div>
   <!-- HALAMAN STRUKTUR & PENGURUS ALA LIVIN' (FULLSCREEN MOBILE) -->
 <div id="pengurusModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-50">
@@ -1350,34 +1275,14 @@ async function openSurat() {
   infoEl.innerText = 'Memuat arsip surat...';
   listEl.innerHTML = '<div class="py-10 text-center text-slate-400 text-xs">Mengambil data dari database...</div>';
 
- let mobileNotulaRows = [];
-let currentDetailNotula = null;
-
-async function openSurat() {
-  const modal = document.getElementById('suratModal');
-  const listEl = document.getElementById('mobileSuratList');
-  const infoEl = document.getElementById('mobileSuratInfo');
-
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
-
-  infoEl.innerText = 'Memuat data...';
-  listEl.innerHTML = '<div class="py-10 text-center text-slate-400 text-xs">Mengambil data dari database...</div>';
-
-  const [resLetters, resNotula] = await Promise.all([
-    sb.from('letters').select('*').order('tanggal', { ascending: false }),
-    sb.from('notulensi').select('*').order('tanggal', { ascending: false })
-  ]);
-
-  if (resLetters.error) {
+  const { data, error } = await sb.from('letters').select('*').order('tanggal', { ascending: false });
+  if (error) {
     infoEl.innerText = 'Gagal memuat data';
     listEl.innerHTML = '<div class="py-8 text-center text-rose-600 text-xs bg-rose-50 rounded-2xl border border-rose-200">Gagal memuat data surat. Coba lagi nanti.</div>';
     return;
   }
 
-  mobileSuratRows = resLetters.data || [];
-  mobileNotulaRows = resNotula.data || [];
+  mobileSuratRows = data || [];
   mobileSuratLimit = 10;
   populateMobileSuratYears();
   renderMobileSurat();
@@ -1394,9 +1299,13 @@ function populateMobileSuratYears() {
   const sel = document.getElementById('mobileSuratYear');
   if (!sel) return;
   const current = sel.value || 'all';
-  const allRows = mobileSuratTab === 'notula' ? mobileNotulaRows : mobileSuratRows;
-  const years = [...new Set(allRows.map(r => (r.tanggal || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
-  sel.innerHTML = '<option value="all">Semua</option>' + years.map(y => '<option value="' + y + '">' + y + '</option>').join('');
+  const years = [...new Set(mobileSuratRows
+    .map(r => (r.tanggal || '').slice(0, 4))
+    .filter(Boolean)
+  )].sort((a, b) => b.localeCompare(a));
+
+  sel.innerHTML = '<option value="all">Semua Thn</option>' +
+    years.map(y => '<option value="' + y + '">' + y + '</option>').join('');
   sel.value = years.includes(current) || current === 'all' ? current : 'all';
 }
 
@@ -1406,21 +1315,13 @@ function switchMobileSuratTab(jenis) {
 
   const btnMasuk = document.getElementById('btnTabSuratMasuk');
   const btnKeluar = document.getElementById('btnTabSuratKeluar');
-  const btnNotula = document.getElementById('btnTabSuratNotula');
-  const searchEl = document.getElementById('mobileSuratSearch');
-
-  const activeCls = 'py-1.5 px-1 rounded-full text-[11px] font-bold transition bg-white text-[#007d34] shadow-sm truncate';
-  const idleCls = 'py-1.5 px-1 rounded-full text-[11px] font-bold transition text-white/90 truncate';
-
-  if (btnMasuk) btnMasuk.className = jenis === 'masuk' ? activeCls : idleCls;
-  if (btnKeluar) btnKeluar.className = jenis === 'keluar' ? activeCls : idleCls;
-  if (btnNotula) btnNotula.className = jenis === 'notula' ? activeCls : idleCls;
-
-  if (searchEl) {
-    searchEl.placeholder = jenis === 'notula' ? 'Cari notula rapat...' : (jenis === 'masuk' ? 'Cari surat masuk...' : 'Cari surat keluar...');
+  if (jenis === 'masuk') {
+    btnMasuk.className = 'py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-800 shadow-sm';
+    btnKeluar.className = 'py-2 rounded-xl text-xs font-bold transition text-white/90';
+  } else {
+    btnKeluar.className = 'py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-800 shadow-sm';
+    btnMasuk.className = 'py-2 rounded-xl text-xs font-bold transition text-white/90';
   }
-
-  populateMobileSuratYears();
   renderMobileSurat();
 }
 
@@ -1434,38 +1335,8 @@ function renderMobileSurat() {
   const infoEl = document.getElementById('mobileSuratInfo');
   const q = (document.getElementById('mobileSuratSearch')?.value || '').toLowerCase();
   const selYear = document.getElementById('mobileSuratYear')?.value || 'all';
-
-  if (mobileSuratTab === 'notula') {
-    const filtered = mobileNotulaRows.filter(r => {
-      const matchYear = selYear === 'all' || (r.tanggal || '').startsWith(selYear);
-      const matchSearch = !q || (r.agenda || '').toLowerCase().includes(q) || (r.tempat || '').toLowerCase().includes(q) || (r.pimpinan || '').toLowerCase().includes(q);
-      return matchYear && matchSearch;
-    });
-
-    const visibleList = filtered.slice(0, mobileSuratLimit);
-    const remaining = filtered.length - visibleList.length;
-    infoEl.innerText = 'Menampilkan ' + visibleList.length + ' dari ' + filtered.length + ' notula rapat';
-
-    const itemsHtml = visibleList.length
-      ? visibleList.map((r, idx) =>
-          '<button onclick="openNotulaDetail(' + r.id + ')" class="w-full text-left flex items-stretch bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden hover:border-emerald-300 transition">' +
-            '<div class="w-12 bg-[#edfbf2] flex items-center justify-center shrink-0 text-sm font-extrabold text-[#007d34]">' + (idx + 1) + '</div>' +
-            '<div class="flex-1 min-w-0 p-3.5">' +
-              '<div class="text-sm font-bold text-slate-900 leading-snug truncate">' + (r.agenda || '-') + '</div>' +
-              '<div class="text-[11px] text-slate-500 mt-0.5 truncate">' + (r.tanggal || '-') + (r.tempat ? ' • ' + r.tempat : '') + '</div>' +
-            '</div>' +
-          '</button>'
-        ).join('')
-      : '<div class="py-10 text-center text-slate-400 text-xs bg-white rounded-2xl border border-dashed border-slate-200">Belum ada notula rapat.</div>';
-
-    const loadMoreBtn = remaining > 0
-      ? '<button onclick="loadMoreMobileSurat()" class="w-full py-2.5 mt-2 rounded-xl border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold hover:bg-emerald-50 transition">Muat lebih banyak (' + remaining + ' tersisa)</button>'
-      : '';
-    listEl.innerHTML = itemsHtml + loadMoreBtn;
-    return;
-  }
-
   const isMasuk = mobileSuratTab === 'masuk';
+
   const filtered = mobileSuratRows.filter(r => {
     const matchJenis = r.jenis === mobileSuratTab;
     const matchYear = selYear === 'all' || (r.tanggal || '').startsWith(selYear);
@@ -1479,126 +1350,38 @@ function renderMobileSurat() {
 
   const visibleList = filtered.slice(0, mobileSuratLimit);
   const remaining = filtered.length - visibleList.length;
+
   infoEl.innerText = 'Menampilkan ' + visibleList.length + ' dari ' + filtered.length + ' surat ' + (isMasuk ? 'masuk' : 'keluar');
 
   const itemsHtml = visibleList.length
-    ? visibleList.map((r, idx) => {
-        const subText = (r.no_surat || '-') + (r.tanggal ? ' • ' + r.tanggal : '');
-        const clickAttr = r.file_url
-          ? 'onclick="window.open(\'' + r.file_url + '\', \'_blank\')"'
-          : 'onclick="alert(\'Surat ini belum memiliki lampiran file.\')"';
-        return (
-          '<button ' + clickAttr + ' class="w-full text-left flex items-stretch bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden hover:border-emerald-300 transition">' +
-            '<div class="w-12 bg-[#edfbf2] flex items-center justify-center shrink-0 text-sm font-extrabold text-[#007d34]">' + (idx + 1) + '</div>' +
-            '<div class="flex-1 min-w-0 p-3.5">' +
-              '<div class="text-sm font-bold text-slate-900 leading-snug truncate">' + (r.perihal || '-') + '</div>' +
-              '<div class="text-[11px] text-slate-500 mt-0.5 truncate">' + subText + '</div>' +
-            '</div>' +
-          '</button>'
-        );
+    ? visibleList.map(r => {
+        const docBtn = r.file_url
+          ? '<a href="' + r.file_url + '" target="_blank" class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 transition shadow-sm">📄 Lihat Dokumen</a>'
+          : '<span class="inline-block mt-2 text-[10px] text-slate-400 italic">Tanpa lampiran file</span>';
+
+        return '<div class="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-1">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ' + (isMasuk ? 'bg-sky-50 text-sky-700' : 'bg-amber-50 text-amber-700') + '">' + (r.kategori || (isMasuk ? 'Surat Masuk' : 'Surat Keluar')) + '</span>' +
+            '<span class="text-[10px] font-semibold text-slate-400 shrink-0">' + (r.tanggal || '-') + '</span>' +
+          '</div>' +
+          '<div class="text-sm font-extrabold text-slate-900 leading-snug pt-0.5">' + (r.perihal || '-') + '</div>' +
+          '<div class="text-[11px] font-bold text-emerald-700 break-all">' + (r.no_surat || '-') + '</div>' +
+          '<div class="text-xs text-slate-600">' +
+            (isMasuk
+              ? '<b>Dari:</b> ' + (r.pengirim || '-')
+              : '<b>Kepada:</b> ' + (r.tujuan || '-')) +
+          '</div>' +
+          (r.keterangan ? '<div class="text-[11px] text-slate-500"><b>Ket:</b> ' + r.keterangan + '</div>' : '') +
+          docBtn +
+        '</div>';
       }).join('')
     : '<div class="py-10 text-center text-slate-400 text-xs bg-white rounded-2xl border border-dashed border-slate-200">Tidak ada surat yang ditemukan.</div>';
 
   const loadMoreBtn = remaining > 0
     ? '<button onclick="loadMoreMobileSurat()" class="w-full py-2.5 mt-2 rounded-xl border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold hover:bg-emerald-50 transition">Muat lebih banyak (' + remaining + ' surat tersisa)</button>'
     : '';
+
   listEl.innerHTML = itemsHtml + loadMoreBtn;
-}
-
-function openNotulaDetail(id) {
-  const n = mobileNotulaRows.find(x => x.id === id);
-  if (!n) return;
-  currentDetailNotula = n;
-  const peserta = Array.isArray(n.peserta) ? n.peserta : [];
-
-  document.getElementById('notulaDetailContent').innerHTML =
-    '<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-sm">' +
-      '<h3 class="text-sm font-extrabold text-[#007d34] uppercase">Notula Rapat</h3>' +
-      '<p class="text-[11px] text-slate-500 font-semibold">Ranting NU Kwangkalan Kec. Pesantren Kota Kediri</p>' +
-      '<div class="border-t border-slate-100 pt-2 text-xs space-y-1 text-slate-700">' +
-        '<div><span class="text-slate-400 inline-block w-24">Tanggal</span>: <b>' + (n.tanggal || '-') + '</b></div>' +
-        '<div><span class="text-slate-400 inline-block w-24">Waktu</span>: ' + (n.waktu || '-') + '</div>' +
-        '<div><span class="text-slate-400 inline-block w-24">Tempat</span>: ' + (n.tempat || '-') + '</div>' +
-        '<div><span class="text-slate-400 inline-block w-24">Agenda</span>: <b>' + (n.agenda || '-') + '</b></div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm text-xs text-slate-700">' +
-      '<div><div class="font-bold text-slate-900 mb-1">Masukan / Aspirasi / Tanggapan</div><div class="whitespace-pre-line leading-relaxed">' + (n.masukan || '-') + '</div></div>' +
-      '<div class="border-t border-slate-100 pt-3"><div class="font-bold text-slate-900 mb-1">Kesimpulan dan Keputusan</div><div class="whitespace-pre-line leading-relaxed">' + (n.kesimpulan || '-') + '</div></div>' +
-    '</div>' +
-    '<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">' +
-      '<div class="font-bold text-xs text-slate-900 mb-2">Daftar Hadir Peserta (' + peserta.length + ' orang)</div>' +
-      '<div class="overflow-x-auto"><table class="w-full text-[11px] border-collapse">' +
-        '<thead><tr class="bg-slate-100 text-slate-600"><th class="p-2 text-left border border-slate-200 w-8">No</th><th class="p-2 text-left border border-slate-200">Nama</th><th class="p-2 text-left border border-slate-200">Jabatan</th><th class="p-2 text-left border border-slate-200">Tanda Tangan</th></tr></thead>' +
-        '<tbody>' + (peserta.length ? peserta.map((p, i) => '<tr><td class="p-2 border border-slate-200">' + (i + 1) + '</td><td class="p-2 border border-slate-200 font-semibold">' + (p.nama || '-') + '</td><td class="p-2 border border-slate-200">' + (p.jabatan || '-') + '</td><td class="p-2 border border-slate-200 text-emerald-700 font-bold">Hadir (Terverifikasi)</td></tr>').join('') : '<tr><td colspan="4" class="p-3 text-center text-slate-400 border border-slate-200">Belum ada data peserta.</td></tr>') + '</tbody>' +
-      '</table></div>' +
-    '</div>';
-
-  const m = document.getElementById('notulaDetailModal');
-  m.classList.remove('hidden');
-  m.classList.add('flex');
-}
-
-function closeNotulaDetail() {
-  const m = document.getElementById('notulaDetailModal');
-  m.classList.add('hidden');
-  m.classList.remove('flex');
-}
-
-function printCurrentNotulaPDF() {
-  const n = currentDetailNotula;
-  if (!n) return;
-  const peserta = Array.isArray(n.peserta) ? n.peserta : [];
-  const win = window.open('', '_blank');
-  const rowsHtml = peserta.map((p, i) =>
-    '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + (p.nama || '-') + '</td><td>' + (p.jabatan || '-') + '</td><td style="color:#007d34;font-weight:bold;">Hadir (Terverifikasi)</td></tr>'
-  ).join('');
-
-  win.document.write(`
-    <html><head><title>Notula Rapat - ${n.agenda || ''}</title>
-    <style>
-      body{font-family:Arial,sans-serif;padding:24px;color:#111;font-size:12px;line-height:1.5;}
-      h2,h3{text-align:center;margin:2px 0;}
-      .meta{margin:16px 0;} .meta td{padding:3px 6px;vertical-align:top;}
-      .box{margin:14px 0;} .box h4{margin:0 0 4px;border-bottom:1px solid #333;padding-bottom:2px;}
-      table.dh{width:100%;border-collapse:collapse;margin-top:12px;}
-      table.dh th, table.dh td{border:1px solid #333;padding:6px 8px;font-size:11px;}
-      table.dh th{background:#f1f5f9;}
-      .ttd{width:100%;margin-top:32px;text-align:center;} .ttd td{width:50%;}
-      .page-break{page-break-before:always;}
-    </style></head><body>
-    <h2>NOTULA RAPAT</h2>
-    <h3>RANTING NU KWANGKALAN KECAMATAN PESANTREN<br/>KOTA KEDIRI</h3>
-    <hr/>
-    <table class="meta">
-      <tr><td width="130">Hari / Tanggal</td><td>: ${n.tanggal || '-'}</td></tr>
-      <tr><td>Waktu</td><td>: ${n.waktu || '-'}</td></tr>
-      <tr><td>Tempat</td><td>: ${n.tempat || '-'}</td></tr>
-      <tr><td>Agenda Rapat</td><td>: <b>${n.agenda || '-'}</b></td></tr>
-    </table>
-    <div class="box"><h4>Masukan / Aspirasi / Tanggapan</h4><div style="white-space:pre-line;">${n.masukan || '-'}</div></div>
-    <div class="box"><h4>Kesimpulan dan Keputusan</h4><div style="white-space:pre-line;">${n.kesimpulan || '-'}</div></div>
-    <table class="ttd"><tr><td></td><td>Kediri, ${n.tanggal || '...................'}</td></tr>
-      <tr><td>Pimpinan Rapat<br/><br/><br/><br/><b>${n.pimpinan || '........................'}</b></td><td>Notulis<br/><br/><br/><br/><b>${n.notulis || '........................'}</b></td></tr>
-    </table>
-    <div class="page-break"></div>
-    <h2>DAFTAR HADIR RAPAT</h2>
-    <h3>RANTING NU KWANGKALAN KECAMATAN PESANTREN<br/>KOTA KEDIRI</h3>
-    <hr/>
-    <table class="meta">
-      <tr><td width="130">Hari / Tanggal</td><td>: ${n.tanggal || '-'}</td></tr>
-      <tr><td>Waktu</td><td>: ${n.waktu || '-'}</td></tr>
-      <tr><td>Tempat</td><td>: ${n.tempat || '-'}</td></tr>
-      <tr><td>Agenda Rapat</td><td>: <b>${n.agenda || '-'}</b></td></tr>
-    </table>
-    <table class="dh"><thead><tr><th width="36">NO</th><th>NAMA</th><th>JABATAN / PEKERJAAN</th><th width="160">TANDA TANGAN</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-    <table class="ttd"><tr><td></td><td>Kediri, ${n.tanggal || '...................'}</td></tr>
-      <tr><td>Pimpinan Rapat<br/><br/><br/><br/><b>${n.pimpinan || '........................'}</b></td><td>Notulis<br/><br/><br/><br/><b>${n.notulis || '........................'}</b></td></tr>
-    </table>
-    <script>window.onload=function(){window.print();}<\/script>
-    </body></html>
-  `);
-  win.document.close();
 }
     // ===== FITUR LAYANAN RANTING ALA LIVIN' (4 KATEGORI + DETAIL) =====
 let layananRows = [];
