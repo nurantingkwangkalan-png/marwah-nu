@@ -676,7 +676,7 @@ function slideProfil(idx) {
       try {
         // 1. Statistik Warga & Pengurus
         const [{ count: jmlWarga }, { count: jmlPengurus }] = await Promise.all([
-          sb.from('members').select('*', { count: 'exact' }).limit(1),
+          sb.from('members').select('*', { count: 'exact' }).eq('status', 'Aktif').limit(1),
           sb.from('officers').select('*', { count: 'exact' }).limit(1)
         ]);
         document.getElementById('statMembers').innerText = jmlWarga || 0;
