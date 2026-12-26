@@ -1194,10 +1194,10 @@ async function loadPublicKartanu() {
               '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] px-4 py-2.5 flex items-center justify-between text-white">' +
                 '<div class="flex items-center gap-2">' +
                   '<img src="logo-nu.png" crossorigin="anonymous" class="w-5 h-5 object-contain bg-white rounded-full p-0.5 shrink-0" />' +
-                  '<span style="position:relative; top:-1.5px;" class="text-[10px] font-bold tracking-wider uppercase leading-none">Kartu Tanda Anggota NU</span>' +
+                  '<span class="kta-fix-text text-[10px] font-bold tracking-wider uppercase leading-none">Kartu Tanda Anggota NU</span>' +
                 '</div>' +
                 '<span class="inline-flex items-center justify-center h-5 px-2.5 rounded-full bg-white/20">' +
-                  '<span style="position:relative; top:-1.5px;" class="text-[10px] font-bold leading-none">' + (m.status || 'Aktif') + '</span>' +
+                  '<span class="kta-fix-text text-[10px] font-bold leading-none">' + (m.status || 'Aktif') + '</span>' +
                 '</span>' +
               '</div>' +
               // Isi Kartu
@@ -1239,7 +1239,17 @@ async function loadPublicKartanu() {
         return;
       }
       try {
-        const canvas = await html2canvas(el, { scale: 3, useCORS: true, backgroundColor: '#ffffff' });
+        const canvas = await html2canvas(el, {
+  scale: 3,
+  useCORS: true,
+  backgroundColor: '#ffffff',
+  onclone: (clonedDoc) => {
+    clonedDoc.querySelectorAll('.kta-fix-text').forEach(node => {
+      node.style.position = 'relative';
+      node.style.top = '-6px';
+    });
+  }
+});
         const link = document.createElement('a');
         link.download = 'KartaNU_' + name + '.png';
         link.href = canvas.toDataURL('image/png');
