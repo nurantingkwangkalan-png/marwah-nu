@@ -22,6 +22,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -255,8 +256,8 @@
   </div>
     </section>
 
-    <!-- NAVIGASI BAWAH -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-6 py-2.5 flex items-center justify-between z-30">
+   <!-- NAVIGASI BAWAH -->
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-3 py-2.5 flex items-center justify-around z-30">
     <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center text-emerald-800">
       <span class="text-lg leading-none">🏠</span>
       <span class="text-[10px] font-bold mt-1">Beranda</span>
@@ -268,6 +269,10 @@
     <a href="kalender.html" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
       <span class="text-lg leading-none">📅</span>
       <span class="text-[10px] font-semibold mt-1">Kalender</span>
+    </a>
+    <a href="daftar-kta.html" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
+      <span class="text-lg leading-none">🪪</span>
+      <span class="text-[10px] font-semibold mt-1">Daftar KTA</span>
     </a>
     <button onclick="openProfilRanting()" class="flex flex-col items-center text-slate-400 hover:text-emerald-700 transition">
       <span class="text-lg leading-none">🏛️</span>
@@ -1156,53 +1161,82 @@ function filterPengurus(div) {
 }
 
 async function loadPublicKartanu() {
-  const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
-  if (error) return;
-  allMembersData = data || [];
-  allMembersData.sort((a, b) => {
-    const niaA = (a.nia || a.kartanu_no || '999999').trim();
-    const niaB = (b.nia || b.kartanu_no || '999999').trim();
-    return niaA.localeCompare(niaB, undefined, { numeric: true, sensitivity: 'base' });
-  });
-  document.getElementById('statTotalMem').innerText = allMembersData.length;
-  document.getElementById('statAktifMem').innerText = allMembersData.filter(m => (m.status || 'Aktif') === 'Aktif').length;
-  renderKartanu();
-}
+      const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
+      if (error) return;
+      // Sembunyikan pendaftar berstatus 'Menunggu'; tampilkan Aktif, Pindah, Wafat, Pasif
+      allMembersData = (data || []).filter(m => m.status !== 'Menunggu');
+      allMembersData.sort((a, b) => {
+        const niaA = (a.nia || a.kartanu_no || '999999').trim();
+        const niaB = (b.nia || b.kartanu_no || '999999').trim();
+        return niaA.localeCompare(niaB, undefined, { numeric: true, sensitivity: 'base' });
+      });
+      document.getElementById('statTotalMem').innerText = allMembersData.length;
+      document.getElementById('statAktifMem').innerText = allMembersData.filter(m => (m.status || 'Aktif') === 'Aktif').length;
+      renderKartanu();
+    }
 
-function renderKartanu() {
-  const q = (document.getElementById('searchKartanu').value || '').toLowerCase();
-  const rows = allMembersData.filter(m =>
-    (m.full_name || '').toLowerCase().includes(q) ||
-    (m.nia || m.kartanu_no || '').toLowerCase().includes(q) ||
-    (m.rt_rw || '').toLowerCase().includes(q)
-  );
+    function renderKartanu() {
+      const q = (document.getElementById('searchKartanu').value || '').toLowerCase();
+      const rows = allMembersData.filter(m =>
+        (m.full_name || '').toLowerCase().includes(q) ||
+        (m.nia || m.kartanu_no || '').toLowerCase().includes(q) ||
+        (m.rt_rw || '').toLowerCase().includes(q)
+      );
 
-  document.getElementById('kartanuList').innerHTML = rows.map(m =>
-    '<div class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">' +
-      '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] px-4 py-2 flex items-center justify-between text-white">' +
-        '<span class="text-[10px] font-bold tracking-wider uppercase">Kartu Tanda Anggota NU</span>' +
-        '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">' + (m.status || 'Aktif') + '</span>' +
-      '</div>' +
-      '<div class="p-4 flex gap-3 items-start">' +
-        '<div class="flex-1 min-w-0 text-[11px] space-y-1 text-slate-600">' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Nama</span><span class="font-bold text-slate-900 truncate">: ' + (m.full_name || '-') + '</span></div>' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Gender</span><span class="truncate">: ' + (m.gender || '-') + '</span></div>' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">TTL</span><span class="truncate">: ' + (m.birth_place_date || '-') + '</span></div>' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Pekerjaan</span><span class="truncate">: ' + (m.job || '-') + '</span></div>' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">RT / RW</span><span class="truncate">: ' + (m.rt_rw || '-') + '</span></div>' +
-          '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Alamat</span><span class="line-clamp-3">: ' + (m.address || '-') + '</span></div>' +
-        '</div>' +
-        '<div class="w-24 shrink-0 flex flex-col items-center">' +
-          '<div class="w-24 h-28 rounded-xl border-2 border-emerald-600/30 overflow-hidden bg-slate-100 shadow-xs">' +
-            '<img src="' + (m.photo_url || 'logo-nu.png') + '" class="w-full h-full object-cover" />' +
-          '</div>' +
-          '<p class="text-[9px] text-slate-400 mt-2 uppercase font-semibold">Nomor KTA</p>' +
-          '<p class="text-xs font-mono font-extrabold text-[#007d34]">' + (m.nia || m.kartanu_no || '-') + '</p>' +
-        '</div>' +
-      '</div>' +
-    '</div>'
-  ).join('') || '<p class="text-xs text-center text-slate-400 py-8">Data anggota tidak ditemukan.</p>';
-}
+      document.getElementById('kartanuList').innerHTML = rows.map(m => {
+        const safeId = 'kta-card-' + m.id;
+        const safeName = (m.full_name || 'KTA').replace(/[^a-zA-Z0-9]/g, '_');
+        return (
+          '<div id="' + safeId + '" onclick="downloadKartanuCard(\'' + safeId + '\', \'' + safeName + '\')" title="Klik untuk mengunduh KartaNU" class="cursor-pointer bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden hover:ring-2 hover:ring-emerald-500/40 transition">' +
+            '<div class="bg-gradient-to-r from-[#005f27] to-[#007d34] px-4 py-2 flex items-center justify-between text-white">' +
+              '<div class="flex items-center gap-2">' +
+                '<img src="logo-nu.png" crossorigin="anonymous" class="w-5 h-5 object-contain bg-white rounded-full p-0.5" />' +
+                '<span class="text-[10px] font-bold tracking-wider uppercase">Kartu Tanda Anggota NU</span>' +
+              '</div>' +
+              '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20">' + (m.status || 'Aktif') + '</span>' +
+            '</div>' +
+            '<div class="p-4 flex gap-3 items-start">' +
+              '<div class="flex-1 min-w-0 text-[11px] space-y-1 text-slate-600">' +
+                '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Nama</span><span class="font-bold text-slate-900 truncate">: ' + (m.full_name || '-') + '</span></div>' +
+                '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Gender</span><span class="truncate">: ' + (m.gender || '-') + '</span></div>' +
+                '<div class="flex"><span class="w-20 shrink-0 text-slate-400">TTL</span><span class="truncate">: ' + (m.birth_place_date || '-') + '</span></div>' +
+                '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Pekerjaan</span><span class="truncate">: ' + (m.job || '-') + '</span></div>' +
+                '<div class="flex"><span class="w-20 shrink-0 text-slate-400">RT / RW</span><span class="truncate">: ' + (m.rt_rw || '-') + '</span></div>' +
+                '<div class="flex"><span class="w-20 shrink-0 text-slate-400">Alamat</span><span class="line-clamp-3">: ' + (m.address || '-') + '</span></div>' +
+              '</div>' +
+              '<div class="w-24 shrink-0 flex flex-col items-center">' +
+                '<div class="w-24 h-28 rounded-xl border-2 border-emerald-600/30 overflow-hidden bg-slate-100 shadow-xs">' +
+                  '<img src="' + (m.photo_url || 'logo-nu.png') + '" crossorigin="anonymous" class="w-full h-full object-cover" />' +
+                '</div>' +
+                '<p class="text-[9px] text-slate-400 mt-2 uppercase font-semibold">Nomor KTA</p>' +
+                '<p class="text-xs font-mono font-extrabold text-[#007d34]">' + (m.nia || m.kartanu_no || '-') + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="px-4 py-2 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">' +
+              '<span class="font-semibold text-[#007d34]">PRNU Kwangkalan - Kota Kediri</span>' +
+              '<span class="font-medium text-slate-400">⬇ Unduh KTA</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('') || '<p class="text-xs text-center text-slate-400 py-8">Data anggota tidak ditemukan.</p>';
+    }
+
+    async function downloadKartanuCard(cardId, name) {
+      const el = document.getElementById(cardId);
+      if (!el || typeof html2canvas === 'undefined') {
+        alert('Fitur unduh belum siap, silakan muat ulang halaman.');
+        return;
+      }
+      try {
+        const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+        const link = document.createElement('a');
+        link.download = 'KartaNU_' + name + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert('Gagal mengunduh kartu: ' + err.message);
+      }
+    }
     // ===== FITUR ARSIP SURAT FULLSCREEN MODAL (RINGAN + PAGINASI + FILTER TAHUN) =====
 let mobileSuratRows = [];
 let mobileSuratTab = 'masuk';
