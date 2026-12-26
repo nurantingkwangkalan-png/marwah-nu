@@ -1017,11 +1017,10 @@ const ALL_PANELS = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin', 'istighots
         const btn = document.getElementById('grpBtn-' + k);
         const active = k === groupKey;
         if (btn) {
-          btn.classList.toggle('bg-white', active);
-          btn.classList.toggle('text-[#007d34]', active);
-          btn.classList.toggle('shadow-sm', active);
-          btn.classList.toggle('text-white/95', !active);
-        }
+      btn.className = active
+        ? 'py-1.5 px-1.5 rounded-full bg-white text-[#007d34] shadow-sm whitespace-nowrap text-center truncate'
+        : 'py-1.5 px-1.5 rounded-full text-white/95 hover:text-white whitespace-nowrap text-center truncate';
+    }
       });
 
       // Sembunyikan semua panel bacaan, tampilkan daftar bernomor
