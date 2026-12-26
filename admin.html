@@ -2005,6 +2005,222 @@ function exportSuratExcel() {
 
 // Panggil loadSurat() saat halaman dibuka
 loadSurat();
+    // ===== CRUD NOTULA RAPAT =====
+  let notulaRows = [];
+  let editingNotulaId = null;
+
+  const _origSwitchSuratTab = typeof switchSuratTab === 'function' ? switchSuratTab : null;
+  window.switchSuratTab = function(tab) {
+    const wrapSurat = document.getElementById('wrapSuratSection');
+    const wrapNotula = document.getElementById('wrapNotulaSection');
+    const btnMasuk = document.getElementById('btnSuratMasuk');
+    const btnKeluar = document.getElementById('btnSuratKeluar');
+    const btnNotula = document.getElementById('btnSuratNotula');
+
+    if (tab === 'notula') {
+      if (wrapSurat) wrapSurat.classList.add('hidden');
+      if (wrapNotula) wrapNotula.classList.remove('hidden');
+      if (btnMasuk) btnMasuk.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      if (btnKeluar) btnKeluar.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      if (btnNotula) btnNotula.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#007d34] text-white transition';
+      loadNotula();
+    } else {
+      if (wrapSurat) wrapSurat.classList.remove('hidden');
+      if (wrapNotula) wrapNotula.classList.add('hidden');
+      if (btnNotula) btnNotula.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      if (_origSwitchSuratTab) _origSwitchSuratTab(tab);
+    }
+  };
+
+  function addNotulaPesertaRow(nama = '', jabatan = '') {
+    const container = document.getElementById('notulaPesertaList');
+    if (!container) return;
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-2 peserta-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Nama Lengkap" value="${nama.replace(/"/g, '"')}" class="p-nama flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs outline-none" />
+      <input type="text" placeholder="Jabatan / Unsur" value="${jabatan.replace(/"/g, '"')}" class="p-jabatan flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs outline-none" />
+      <button type="button" onclick="this.parentElement.remove()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function resetNotulaForm() {
+    editingNotulaId = null;
+    document.getElementById('notulaFormTitle').textContent = 'Tambah Notula Rapat';
+    document.getElementById('btnSaveNotula').textContent = 'Simpan Notula';
+    document.getElementById('btnCancelNotula').classList.add('hidden');
+    ['notulaTanggal', 'notulaWaktu', 'notulaTempat', 'notulaAgenda', 'notulaMasukan', 'notulaKesimpulan', 'notulaPimpinan', 'notulaNotulis'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const list = document.getElementById('notulaPesertaList');
+    if (list) list.innerHTML = '';
+  }
+
+  async function loadNotula() {
+    const { data, error } = await sb.from('notulensi').select('*').order('tanggal', { ascending: false });
+    if (error) {
+      if (typeof showToast === 'function') showToast('Gagal memuat notula: ' + error.message, true);
+      return;
+    }
+    notulaRows = data || [];
+    renderNotulaTable();
+  }
+
+  function renderNotulaTable() {
+    const tbody = document.getElementById('notulaTableBody');
+    if (!tbody) return;
+    const q = (document.getElementById('notulaSearch')?.value || '').toLowerCase();
+    const filtered = notulaRows.filter(r =>
+      (r.agenda || '').toLowerCase().includes(q) ||
+      (r.tempat || '').toLowerCase().includes(q)
+    );
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data notula rapat.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = filtered.map((r, i) => `
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-3 font-bold text-slate-700">${i + 1}</td>
+        <td class="px-4 py-3 text-slate-600">${r.tanggal || '-'}</td>
+        <td class="px-4 py-3 font-semibold text-slate-900">${r.agenda || '-'}</td>
+        <td class="px-4 py-3 text-slate-600">${r.tempat || '-'}</td>
+        <td class="px-4 py-3 text-slate-600">${(r.peserta || []).length} orang</td>
+        <td class="px-4 py-3 text-center space-x-1 whitespace-nowrap">
+          <button onclick="editNotula(${r.id})" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">Edit</button>
+          <button onclick="printNotulaSinglePDF(${r.id})" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">PDF</button>
+          <button onclick="deleteNotula(${r.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">Hapus</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function saveNotula() {
+    const tanggal = document.getElementById('notulaTanggal').value;
+    const agenda = document.getElementById('notulaAgenda').value.trim();
+    if (!tanggal || !agenda) {
+      if (typeof showToast === 'function') showToast('Tanggal dan Agenda Rapat wajib diisi!', true);
+      else alert('Tanggal dan Agenda Rapat wajib diisi!');
+      return;
+    }
+    const peserta = [];
+    document.querySelectorAll('#notulaPesertaList .peserta-row').forEach(row => {
+      const nama = row.querySelector('.p-nama').value.trim();
+      const jabatan = row.querySelector('.p-jabatan').value.trim();
+      if (nama) peserta.push({ nama, jabatan });
+    });
+
+    const payload = {
+      tanggal,
+      waktu: document.getElementById('notulaWaktu').value.trim(),
+      tempat: document.getElementById('notulaTempat').value.trim(),
+      agenda,
+      masukan: document.getElementById('notulaMasukan').value.trim(),
+      kesimpulan: document.getElementById('notulaKesimpulan').value.trim(),
+      pimpinan: document.getElementById('notulaPimpinan').value.trim(),
+      notulis: document.getElementById('notulaNotulis').value.trim(),
+      peserta
+    };
+
+    const res = editingNotulaId
+      ? await sb.from('notulensi').update(payload).eq('id', editingNotulaId)
+      : await sb.from('notulensi').insert([payload]);
+
+    if (res.error) {
+      if (typeof showToast === 'function') showToast('Gagal menyimpan: ' + res.error.message, true);
+      else alert('Gagal menyimpan: ' + res.error.message);
+      return;
+    }
+    if (typeof showToast === 'function') showToast(editingNotulaId ? 'Notula diperbarui!' : 'Notula tersimpan!');
+    resetNotulaForm();
+    loadNotula();
+  }
+
+  function editNotula(id) {
+    const r = notulaRows.find(x => x.id === id);
+    if (!r) return;
+    editingNotulaId = id;
+    document.getElementById('notulaFormTitle').textContent = 'Edit Notula Rapat';
+    document.getElementById('btnSaveNotula').textContent = 'Update Notula';
+    document.getElementById('btnCancelNotula').classList.remove('hidden');
+    document.getElementById('notulaTanggal').value = r.tanggal || '';
+    document.getElementById('notulaWaktu').value = r.waktu || '';
+    document.getElementById('notulaTempat').value = r.tempat || '';
+    document.getElementById('notulaAgenda').value = r.agenda || '';
+    document.getElementById('notulaMasukan').value = r.masukan || '';
+    document.getElementById('notulaKesimpulan').value = r.kesimpulan || '';
+    document.getElementById('notulaPimpinan').value = r.pimpinan || '';
+    document.getElementById('notulaNotulis').value = r.notulis || '';
+    const list = document.getElementById('notulaPesertaList');
+    if (list) {
+      list.innerHTML = '';
+      (r.peserta || []).forEach(p => addNotulaPesertaRow(p.nama || '', p.jabatan || ''));
+    }
+    document.getElementById('wrapNotulaSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function deleteNotula(id) {
+    if (!confirm('Hapus notula rapat ini?')) return;
+    const { error } = await sb.from('notulensi').delete().eq('id', id);
+    if (error) {
+      if (typeof showToast === 'function') showToast('Gagal menghapus: ' + error.message, true);
+      return;
+    }
+    if (typeof showToast === 'function') showToast('Notula dihapus.');
+    loadNotula();
+  }
+
+  function printNotulaSinglePDF(id) {
+    const r = notulaRows.find(x => x.id === id);
+    if (!r) return;
+    const pesertaRows = (r.peserta || []).map((p, i) => `
+      <tr>
+        <td style="border:1px solid #333;padding:6px;text-align:center;">${i + 1}</td>
+        <td style="border:1px solid #333;padding:6px;">${p.nama || '-'}</td>
+        <td style="border:1px solid #333;padding:6px;">${p.jabatan || '-'}</td>
+        <td style="border:1px solid #333;padding:6px;text-align:center;color:#007d34;font-weight:bold;">Hadir (Terverifikasi)</td>
+      </tr>
+    `).join('') || '<tr><td colspan="4" style="border:1px solid #333;padding:6px;text-align:center;">Belum ada data peserta</td></tr>';
+
+    const win = window.open('', '_blank');
+    win.document.write(`
+      <html><head><title>Notula Rapat - ${r.agenda}</title></head>
+      <body style="font-family:Arial,sans-serif;padding:24px;color:#111;">
+        <h2 style="text-align:center;margin-bottom:4px;">NOTULA RAPAT & DAFTAR HADIR</h2>
+        <p style="text-align:center;margin-top:0;font-size:13px;">PRNU Kwangkalan • Kota Kediri</p>
+        <hr/>
+        <table style="width:100%;font-size:13px;margin:12px 0;">
+          <tr><td style="width:150px;"><b>Hari / Tanggal</b></td><td>: ${r.tanggal || '-'}</td></tr>
+          <tr><td><b>Waktu</b></td><td>: ${r.waktu || '-'}</td></tr>
+          <tr><td><b>Tempat</b></td><td>: ${r.tempat || '-'}</td></tr>
+          <tr><td><b>Agenda Rapat</b></td><td>: ${r.agenda || '-'}</td></tr>
+        </table>
+        <h4 style="margin-bottom:4px;">Masukan / Aspirasi / Tanggapan</h4>
+        <div style="border:1px solid #ccc;padding:10px;min-height:40px;white-space:pre-line;font-size:13px;">${r.masukan || '-'}</div>
+        <h4 style="margin-bottom:4px;">Kesimpulan dan Keputusan</h4>
+        <div style="border:1px solid #ccc;padding:10px;min-height:40px;white-space:pre-line;font-size:13px;">${r.kesimpulan || '-'}</div>
+        <h4 style="margin-bottom:6px;">Daftar Hadir Peserta</h4>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr style="background:#f1f5f9;">
+              <th style="border:1px solid #333;padding:6px;width:40px;">No</th>
+              <th style="border:1px solid #333;padding:6px;text-align:left;">Nama</th>
+              <th style="border:1px solid #333;padding:6px;text-align:left;">Jabatan</th>
+              <th style="border:1px solid #333;padding:6px;width:170px;">Status / Tanda Tangan</th>
+            </tr>
+          </thead>
+          <tbody>${pesertaRows}</tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;margin-top:36px;font-size:13px;text-align:center;">
+          <div style="width:45%;">Pimpinan Rapat<br/><br/><br/><br/><b><u>${r.pimpinan || '..................'}</u></b></div>
+          <div style="width:45%;">Notulis<br/><br/><br/><br/><b><u>${r.notulis || '..................'}</u></b></div>
+        </div>
+        <script>window.onload=function(){window.print();}<\/script>
+      </body></html>
+    `);
+    win.document.close();
+  }
     // ===== CRUD LAYANAN RANTING (SERVICES) =====
 let serviceRows = [];
 let editingSrvId = null;
