@@ -847,7 +847,7 @@ function slideProfil(idx) {
 
         if (agendaData && agendaData.length > 0) {
           const ag = agendaData[0];
-          const diff = Math.ceil((new Date(ag.event_date) - new Date(today)) / (1000 * 60 * 60 * 24));
+          const _now = new Date(); _now.setHours(0, 0, 0, 0); const [y, m, d] = ag.event_date.split('-').map(Number); const _ev = new Date(y, m - 1, d); _ev.setHours(0, 0, 0, 0); const diff = Math.round((_ev - _now) / (1000 * 60 * 60 * 24));
           document.getElementById('agendaTitle').innerText = ag.title;
           document.getElementById('agendaDate').innerText = ag.location || ag.event_date;
           document.getElementById('agendaCountdown').innerText = diff === 0 ? "Hari Ini" : `H-${diff}`;
