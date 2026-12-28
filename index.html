@@ -1498,9 +1498,20 @@ function renderMobileSurat() {
 
   const itemsHtml = visibleList.length
     ? visibleList.map(r => {
-        const docBtn = r.file_url
-          ? '<a href="' + r.file_url + '" target="_blank" class="inline-flex items-center gap-1.5 mt-2.5 px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 transition shadow-sm">📄 Lihat Dokumen</a>'
-          : '<span class="inline-block mt-2 text-[10px] text-slate-400 italic">Tanpa lampiran file</span>';
+        let fileUrls = [];
+    if (r.file_url) {
+      try {
+        const parsed = JSON.parse(r.file_url);
+        fileUrls = Array.isArray(parsed) ? parsed : [r.file_url];
+      } catch (e) {
+        fileUrls = [r.file_url];
+      }
+    }
+    const docBtn = fileUrls.length > 0
+      ? '<div class="flex flex-wrap gap-2 mt-2.5">' + fileUrls.map((u, idx) =>
+          '<a href="' + u + '" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold hover:bg-emerald-800 transition shadow-sm">📄 ' + (fileUrls.length > 1 ? 'Dokumen ' + (idx + 1) : 'Lihat Dokumen') + '</a>'
+        ).join('') + '</div>'
+      : '<span class="inline-block mt-2 text-[10px] text-slate-400 italic">Tanpa lampiran file</span>';
 
         return '<div class="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-1">' +
           '<div class="flex items-start justify-between gap-2">' +
