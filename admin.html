@@ -844,7 +844,7 @@
       </div>
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Foto / PDF Surat</label>
-        <input id="suratFile" type="file" accept=".pdf,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-bold hover:file:bg-emerald-100" />
+        <input id="suratFile" type="file" multiple accept=".pdf,image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-800 file:font-bold hover:file:bg-emerald-100" />
         <p id="suratFileInfo" class="text-[11px] text-slate-400 mt-1"></p>
       </div>
     </div>
@@ -1872,8 +1872,19 @@ function renderSuratTable() {
   }
 
   tbody.innerHTML = filtered.map((r, i) => {
-    const docBtn = r.file_url
-      ? '<a href="' + r.file_url + '" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100">📄 Lihat File</a>'
+    let fileUrls = [];
+    if (r.file_url) {
+      try {
+        const parsed = JSON.parse(r.file_url);
+        fileUrls = Array.isArray(parsed) ? parsed : [r.file_url];
+      } catch (e) {
+        fileUrls = [r.file_url];
+      }
+    }
+    const docBtn = fileUrls.length > 0
+      ? '<div class="flex flex-wrap gap-1">' + fileUrls.map((u, idx) =>
+          '<a href="' + u + '" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100">📄 ' + (fileUrls.length > 1 ? 'File ' + (idx + 1) : 'Lihat File') + '</a>'
+        ).join('') + '</div>'
       : '<span class="text-slate-400 text-xs">-</span>';
     return '<tr class="hover:bg-slate-50">' +
       '<td class="px-4 py-3 text-slate-500">' + (i + 1) + '</td>' +
@@ -1905,15 +1916,20 @@ async function saveSurat() {
   let file_url = editingSuratFileUrl;
   let file_name = editingSuratFileName;
 
-  if (fileInput.files && fileInput.files[0]) {
-    const file = fileInput.files[0];
-    const cleanName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const { error: upErr } = await sb.storage.from('surat-docs').upload(cleanName, file);
-    if (upErr) return showToast('Gagal upload file: ' + upErr.message, true);
-    const { data: pub } = sb.storage.from('surat-docs').getPublicUrl(cleanName);
-    file_url = pub.publicUrl;
-    file_name = file.name;
-  }
+  if (fileInput.files && fileInput.files.length > 0) {
+      const uploadedUrls = [];
+      const uploadedNames = [];
+      for (const file of fileInput.files) {
+        const cleanName = Date.now() + '_' + Math.floor(Math.random() * 1000) + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const { error: upErr } = await sb.storage.from('surat-docs').upload(cleanName, file);
+        if (upErr) return showToast('Gagal upload file: ' + upErr.message, true);
+        const { data: pub } = sb.storage.from('surat-docs').getPublicUrl(cleanName);
+        uploadedUrls.push(pub.publicUrl);
+        uploadedNames.push(file.name);
+      }
+      file_url = uploadedUrls.length === 1 ? uploadedUrls[0] : JSON.stringify(uploadedUrls);
+      file_name = uploadedNames.join(', ');
+    }
 
   const payload = { jenis: activeSuratJenis, tanggal, no_surat, kategori, perihal, pengirim, tujuan, keterangan, file_url, file_name };
   const res = editingSuratId
