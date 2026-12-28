@@ -1700,9 +1700,10 @@ function closeLayananDetail() {
 }
     // ===== FITUR ASET RANTING =====
 const ASET_GROUPS = [
-  { key: 'tidak_bergerak', title: 'Aset Tidak Bergerak', icon: '🏢' },
-  { key: 'bergerak', title: 'Aset Bergerak', icon: '🚗' }
-];
+      { key: 'tidak_bergerak', title: 'Aset Tidak Bergerak', icon: '🏢' },
+      { key: 'bergerak', title: 'Aset Bergerak', icon: '🚗' },
+      { key: 'digital', title: 'Aset Digital', icon: '💻' }
+    ];
 let asetRows = [];
 
 async function openAset() {
@@ -1789,24 +1790,25 @@ function openAsetDetail(id) {
   if (!item) return;
 
   const isBergerak = item.kategori === 'bergerak';
+    const isDigital = item.kategori === 'digital';
   document.getElementById('asetDetailTitle').innerText = item.nama || 'Detail Aset';
   document.getElementById('asetDetailBody').innerHTML =
     (item.foto_url ? '<img src="' + item.foto_url + '" class="w-full h-56 object-cover rounded-2xl shadow-sm border border-slate-200" alt="Foto Aset">' : '') +
     '<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">' +
       '<div class="flex flex-wrap gap-1.5">' +
-        '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">' + (isBergerak ? 'Aset Bergerak' : 'Aset Tidak Bergerak') + '</span>' +
+        '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">' + (isBergerak ? 'Aset Bergerak' : (isDigital ? 'Aset Digital' : 'Aset Tidak Bergerak')) + '</span>' +
         (item.sub_kategori ? '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">' + item.sub_kategori + '</span>' : '') +
       '</div>' +
       '<h3 class="text-lg font-extrabold text-slate-900">' + (item.nama || '-') + '</h3>' +
       '<div class="grid grid-cols-1 gap-2 text-xs pt-2 border-t border-slate-100">' +
         '<div><span class="text-slate-400 font-semibold">Jumlah:</span> <span class="text-slate-800 font-bold">' + (item.jumlah || '-') + '</span></div>' +
-        '<div><span class="text-slate-400 font-semibold">' + (isBergerak ? 'Pengguna:' : 'Lokasi:') + '</span> <span class="text-slate-800 font-bold">' + (item.pengguna_lokasi || '-') + '</span></div>' +
-        '<div><span class="text-slate-400 font-semibold">' + (isBergerak ? 'Kondisi:' : 'Luas / Status:') + '</span> <span class="text-slate-800 font-bold">' + (item.kondisi_luas || '-') + '</span></div>' +
+        '<div><span class="text-slate-400 font-semibold">' + (isBergerak ? 'Pengguna:' : (isDigital ? 'Pengelola:' : 'Lokasi:')) + '</span> <span class="text-slate-800 font-bold">' + (item.pengguna_lokasi || '-') + '</span></div>' +
+            '<div><span class="text-slate-400 font-semibold">' + (isBergerak ? 'Kondisi:' : (isDigital ? 'Status:' : 'Luas / Status:')) + '</span> <span class="text-slate-800 font-bold">' + (item.kondisi_luas || '-') + '</span></div>' +
       '</div>' +
       (item.deskripsi ? '<div class="pt-2 border-t border-slate-100"><p class="text-[11px] font-bold text-slate-400 mb-1">Keterangan / Data Tambahan:</p><p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">' + item.deskripsi + '</p></div>' : '') +
     '</div>' +
     (item.dokumen_url
-      ? '<a href="' + item.dokumen_url + '" target="_blank" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-emerald-700 text-white font-extrabold text-sm shadow-md active:scale-[0.99] transition">📄 Lihat Lampiran (' + (isBergerak ? 'STNK / BPKB' : 'Akta Waqaf / Sertifikat') + ')</a>'
+      ? '<a href="' + item.dokumen_url + '" target="_blank" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-emerald-700 text-white font-extrabold text-sm shadow-md active:scale-[0.99] transition">📄 Lihat Lampiran (' + (isBergerak ? 'STNK / BPKB' : (isDigital ? 'Bukti / Dokumen' : 'Akta / Sertifikat')) + ')</a>'
       : '<div class="p-3.5 rounded-2xl bg-slate-100 text-center text-xs text-slate-400">Belum ada dokumen lampiran PDF/JPG.</div>');
 
   const modal = document.getElementById('asetDetailModal');
@@ -2377,15 +2379,18 @@ function copyRekeningInfaq() {
       <div class="w-9"></div>
     </div>
 
-    <!-- Kapsul Filter 2 Kategori -->
-    <div class="grid grid-cols-2 gap-1.5 bg-black/20 p-1 rounded-2xl mt-2">
-  <button id="tabAset-tidak_bergerak" onclick="filterAset('tidak_bergerak')" class="py-2 rounded-xl text-xs font-bold transition bg-white text-emerald-800 shadow-sm">
-    🏢 Tidak Bergerak
-  </button>
-  <button id="tabAset-bergerak" onclick="filterAset('bergerak')" class="py-2 rounded-xl text-xs font-bold transition text-white/90">
-    🚗 Aset Bergerak
-  </button>
-</div>
+    <!-- Kapsul Filter 3 Kategori -->
+    <div class="grid grid-cols-3 gap-1.5 bg-black/20 p-1 rounded-2xl mt-2">
+      <button id="tabAset-tidak_bergerak" onclick="filterAset('tidak_bergerak')" class="py-2 rounded-xl text-[11px] font-bold transition bg-white text-emerald-800 shadow-sm">
+        🏢 Tidak Bergerak
+      </button>
+      <button id="tabAset-bergerak" onclick="filterAset('bergerak')" class="py-2 rounded-xl text-[11px] font-bold transition text-white/90">
+        🚗 Bergerak
+      </button>
+      <button id="tabAset-digital" onclick="filterAset('digital')" class="py-2 rounded-xl text-[11px] font-bold transition text-white/90">
+        💻 Digital
+      </button>
+    </div>
   </div>
 
   <!-- Daftar Aset -->
