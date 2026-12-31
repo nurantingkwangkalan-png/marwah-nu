@@ -146,10 +146,10 @@
             <p id="dashNextAgenda" class="text-[11px] text-slate-500 mt-1 truncate">Belum ada agenda</p>
           </div>
           <div class="card p-4 sm:p-5 border-l-4 border-teal-600 sm:col-span-2 lg:col-span-1">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Foto Galeri</p>
-            <p id="dashGalleryCount" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
-            <p class="text-[11px] text-slate-500 mt-1">Tampil bergulir otomatis di beranda</p>
-          </div>
+    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Warga NU</p>
+    <p id="dashMemberCount" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
+    <p class="text-[11px] text-slate-500 mt-1">Total warga terdaftar di Buku Induk</p>
+  </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
@@ -1221,7 +1221,7 @@ return monthNames[m] + ' ' + y;
   const { data, error } = await sb.from('galleries').select('*').order('created_at', { ascending: false });
   if (error) return showToast('Gagal memuat galeri', true);
   galleryRows = data || [];
-  document.getElementById('dashGalleryCount').innerText = galleryRows.length;
+  // document.getElementById('dashGalleryCount').innerText = galleryRows.length;
   document.getElementById('galleryGrid').innerHTML = galleryRows.map(g =>
         '<div class="card overflow-hidden flex flex-col">' +
           '<img src="' + g.image_url + '" alt="' + g.title + '" class="w-full h-40 object-cover bg-slate-100" />' +
@@ -1448,6 +1448,7 @@ async function loadMembers() {
   const { data, error } = await sb.from('members').select('*').order('id', { ascending: false });
   if (error) return showToast('Gagal memuat buku induk', true);
   memberRows = data || [];
+    document.getElementById('dashMemberCount').innerText = memberRows.length;
   memberRows.sort((a, b) => {
   const niaA = (a.nia || a.kartanu_no || '999999').trim();
   const niaB = (b.nia || b.kartanu_no || '999999').trim();
