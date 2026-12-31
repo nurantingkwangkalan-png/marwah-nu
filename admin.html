@@ -48,46 +48,46 @@
     </div>
 
     <nav class="flex-1 p-3 space-y-1 text-sm font-semibold text-slate-600 overflow-y-auto">
-      <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-left">
-        <span>📊</span> Dashboard
-      </button>
-      <button onclick="switchTab('keuangan')" id="nav-keuangan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-        <span>💰</span> Keuangan Kas
-      </button>
-      <button onclick="switchTab('agenda')" id="nav-agenda" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-        <span>📅</span> Agenda Kegiatan
-      </button>
-      <button onclick="switchTab('galeri')" id="nav-galeri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-        <span>🖼️</span> Galeri Foto
-      </button>
-      <button onclick="switchTab('pengurus')" id="nav-pengurus" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-    <span>👥</span> Pengurus Ranting
-  </button>
-  <button onclick="switchTab('kartanu')" id="nav-kartanu" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-    <span>🪪</span> KartaNU / Buku Induk
-  </button>
-      <button onclick="switchTab('surat')" id="nav-surat" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-left">
+      <span>📊</span> Dashboard
+    </button>
+    <button onclick="switchTab('banners')" id="nav-banners" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
+      <span>📢</span>
+      <span>Banner Beranda</span>
+    </button>
+    <button onclick="switchTab('agenda')" id="nav-agenda" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>📅</span> Agenda Kegiatan
+    </button>
+    <button onclick="switchTab('galeri')" id="nav-galeri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>🖼️</span> Galeri Foto
+    </button>
+    <button onclick="switchTab('pengurus')" id="nav-pengurus" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>👥</span> Pengurus Ranting
+    </button>
+    <button onclick="switchTab('kartanu')" id="nav-kartanu" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>🪪</span> KartaNU / Buku Induk
+    </button>
+    <button onclick="switchTab('banom')" id="nav-banom" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
+      <span>🤝</span>
+      <span>Banom NU</span>
+    </button>
+    <button onclick="switchTab('layanan')" id="nav-layanan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>🏥</span> Layanan Ranting
+    </button>
+    <button onclick="switchTab('surat')" id="nav-surat" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
       <span>✉️</span> Arsip Surat
     </button>
-      <button onclick="switchTab('layanan')" id="nav-layanan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-  <span>🕌</span> Layanan Ranting
-</button>
-      <button onclick="switchTab('assets')" id="nav-assets" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
-  <span>🏢</span> Aset Ranting
-</button>
-      <button onclick="switchTab('arsip-dok')" id="nav-arsip-dok" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
-  <span>🗂️</span>
-  <span>Arsip Dokumen</span>
-</button>
-      <button onclick="switchTab('banom')" id="nav-banom" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
-  <span>🤝</span>
-  <span>Banom NU</span>
-</button>
-      <button onclick="switchTab('banners')" id="nav-banners" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
-        <span>📢</span>
-        <span>Banner Beranda</span>
-      </button>
-    </nav>
+    <button onclick="switchTab('keuangan')" id="nav-keuangan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>💰</span> Keuangan Kas
+    </button>
+    <button onclick="switchTab('assets')" id="nav-assets" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-slate-100 transition text-left">
+      <span>🏢</span> Aset Ranting
+    </button>
+    <button onclick="switchTab('arsip-dok')" id="nav-arsip-dok" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition">
+      <span>📁</span>
+      <span>Arsip Dokumen</span>
+    </button>
+  </nav>
 
     <div class="p-3 border-t border-slate-100">
       <a href="index.html" target="_blank" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-xs hover:bg-emerald-100 transition border border-emerald-200">
