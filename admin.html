@@ -19,6 +19,66 @@
   </style>
 </head>
 <body class="min-h-screen flex overflow-x-hidden">
+  <!-- LAYAR LOGIN ADMIN (SUPABASE AUTH) -->
+  <div id="authGate" class="fixed inset-0 z-[100] bg-slate-100 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="nu-gradient p-6 text-center text-white">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center mb-3">
+          <img src="logo-nu.png" alt="Logo NU" class="w-full h-full object-contain" />
+        </div>
+        <h2 class="text-lg font-extrabold tracking-tight">MARWAH NU</h2>
+        <p class="text-xs text-white/85 mt-0.5">Login Panel Admin Ranting</p>
+      </div>
+
+      <!-- Form Login -->
+      <form id="loginForm" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Admin</label>
+          <input id="loginEmail" type="email" required placeholder="admin@prnukwangkalan.id" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <p id="authError" class="hidden text-xs text-rose-600 font-semibold"></p>
+        <p id="authInfo" class="hidden text-xs text-emerald-700 font-semibold"></p>
+        <button id="loginBtn" type="submit" class="w-full py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+          Masuk Dashboard
+        </button>
+        <button type="button" onclick="handleForgotPassword()" class="w-full text-xs font-semibold text-emerald-700 hover:underline">
+          Lupa password? Kirim link reset ke email
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH PASSWORD -->
+  <div id="changePassModal" class="hidden fixed inset-0 z-[90] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Ubah Password Admin</h3>
+        <button type="button" onclick="closeChangePassModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="handleChangePassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password Baru (min. 6 karakter)</label>
+          <input id="newPassInput" type="password" minlength="6" required placeholder="Masukkan password baru" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ulangi Password Baru</label>
+          <input id="confirmPassInput" type="password" minlength="6" required placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" id="savePassBtn" class="flex-1 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+            Simpan Password
+          </button>
+          <button type="button" onclick="closeChangePassModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            Batal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- OVERLAY GELAP UNTUK MOBILE/TABLET -->
   <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
@@ -117,9 +177,12 @@
         <button onclick="loadAll()" class="text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition">
           🔄 <span class="hidden sm:inline">Refresh Data</span>
         </button>
-        <div class="text-[11px] sm:text-xs font-bold bg-emerald-50 text-emerald-800 px-2.5 sm:px-3 py-1.5 rounded-full border border-emerald-200 hidden sm:block">
-          Admin Ranting
-        </div>
+        <button onclick="openChangePassModal()" class="text-[11px] sm:text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 px-2.5 sm:px-3 py-1.5 rounded-full border border-amber-200 transition">
+        Ganti Password
+      </button>
+      <button onclick="handleAdminLogout()" class="text-[11px] sm:text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 px-2.5 sm:px-3 py-1.5 rounded-full border border-rose-200 transition">
+        Keluar
+      </button>
       </div>
     </header>
 
@@ -933,6 +996,123 @@
     const SUPABASE_URL = "https://cnhnypqgujdntatbnozd.supabase.co";
     const SUPABASE_KEY = "sb_publishable_N5YVsf42QLwqyZPxqxWH1Q_ZRnQPnZp";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    // === SISTEM AUTHENTICATION ADMIN (SUPABASE AUTH) ===
+    async function checkAdminSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      const gate = document.getElementById('authGate');
+      if (session) {
+        gate.classList.add('hidden');
+      } else {
+        gate.classList.remove('hidden');
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('authError');
+      const infoEl = document.getElementById('authInfo');
+      const btn = document.getElementById('loginBtn');
+
+      errEl.classList.add('hidden');
+      infoEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerText = 'Memeriksa...';
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.innerText = 'Masuk Dashboard';
+
+      if (error) {
+        errEl.innerText = 'Email atau password salah. Silakan coba lagi.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('authGate').classList.add('hidden');
+      document.getElementById('loginPassword').value = '';
+      if (typeof loadAll === 'function') loadAll();
+    }
+
+    async function handleForgotPassword() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const errEl = document.getElementById('authError');
+      const infoEl = document.getElementById('authInfo');
+
+      errEl.classList.add('hidden');
+      infoEl.classList.add('hidden');
+
+      if (!email) {
+        errEl.innerText = 'Masukkan email admin terlebih dahulu di kolom atas.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+
+      if (error) {
+        errEl.innerText = 'Gagal mengirim link reset: ' + error.message;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      infoEl.innerText = 'Link reset password telah dikirim ke ' + email + '. Silakan cek kotak masuk/spam email Anda.';
+      infoEl.classList.remove('hidden');
+    }
+
+    async function handleAdminLogout() {
+      if (!confirm('Yakin ingin keluar dari Dashboard Admin?')) return;
+      await sb.auth.signOut();
+      document.getElementById('authGate').classList.remove('hidden');
+    }
+
+    function openChangePassModal() {
+      document.getElementById('newPassInput').value = '';
+      document.getElementById('confirmPassInput').value = '';
+      document.getElementById('changePassModal').classList.remove('hidden');
+    }
+
+    function closeChangePassModal() {
+      document.getElementById('changePassModal').classList.add('hidden');
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('newPassInput').value;
+      const p2 = document.getElementById('confirmPassInput').value;
+      if (p1 !== p2) return showToast('Konfirmasi password tidak cocok!', true);
+
+      const btn = document.getElementById('savePassBtn');
+      btn.disabled = true;
+      btn.innerText = 'Menyimpan...';
+
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      btn.disabled = false;
+      btn.innerText = 'Simpan Password';
+
+      if (error) return showToast('Gagal mengubah password: ' + error.message, true);
+      showToast('Password admin berhasil diperbarui!');
+      closeChangePassModal();
+    }
+
+    // Otomatis cek sesi & tangkap link reset password dari email
+    sb.auth.onAuthStateChange((event, session) => {
+      const gate = document.getElementById('authGate');
+      if (event === 'PASSWORD_RECOVERY') {
+        gate.classList.add('hidden');
+        openChangePassModal();
+        showToast('Silakan buat password baru Anda.');
+      } else if (session) {
+        gate.classList.add('hidden');
+      } else {
+        gate.classList.remove('hidden');
+      }
+    });
+
+    checkAdminSession();
 
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     let financeRows = [], agendaRows = [], galleryRows = [];
