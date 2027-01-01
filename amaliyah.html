@@ -30,10 +30,11 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 min-h-screen flex flex-col">
+<body class="bg-slate-100 min-h-screen flex justify-center">
+  <div class="w-full max-w-md min-h-screen bg-slate-50 shadow-xl flex flex-col relative">
 
   <!-- HEADER HIJAU ALA NU ONLINE -->
-  <header class="sticky top-0 z-30 bg-[#007d34] text-white shadow-md">
+  <header class="sticky top-0 z-30 bg-[#007d34] text-white shadow-md w-full">
     <div class="max-w-md mx-auto px-3 py-3 flex items-center justify-between gap-2">
       <!-- Tombol Kembali (ke Daftar atau Beranda) -->
       <button type="button" onclick="handleBackAmaliyah()" aria-label="Kembali"
@@ -1151,5 +1152,6 @@ const ALL_PANELS = ['asmaul', 'syiir', 'fadhilah', 'tahlil', 'yasin', 'istighots
       }
     });
   </script>
+</div>
 </body>
 </html>
