@@ -270,9 +270,14 @@
             <input id="agTitle" type="text" required placeholder="Nama Kegiatan (mis: Lailatul Ijtima' Rutin)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
             <input id="agDate" type="date" required class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
             <input id="agLocation" type="text" placeholder="Lokasi (mis: Masjid Jami' Kwangkalan)" class="px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-            <button type="submit" class="md:col-span-3 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
-              Simpan Agenda
-            </button>
+            <div class="md:col-span-3 flex gap-2">
+    <button id="agSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl nu-gradient text-white font-bold text-sm hover:opacity-95 transition">
+      Simpan Agenda
+    </button>
+    <button id="agCancelBtn" type="button" onclick="cancelEditAgenda()" class="hidden px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+      Batal
+    </button>
+  </div>
           </form>
         </div>
 
@@ -1200,22 +1205,27 @@ return monthNames[m] + ' ' + y;
       w.document.close();
     }
 
-    async function loadAgendas() {
-      const { data, error } = await sb.from('agendas').select('*').order('event_date', { ascending: true });
-      if (error) return showToast('Gagal memuat agenda', true);
-      document.getElementById('dashAgendaCount').innerText = (data || []).length;
-      document.getElementById('dashNextAgenda').innerText = (data && data.length > 0) ? data[0].title + ' (' + data[0].event_date + ')' : 'Belum ada agenda';
-      const tbody = document.getElementById('agendaTableBody');
-      tbody.innerHTML = (data || []).map(row =>
-        '<tr class="hover:bg-slate-50">' +
-          '<td class="px-4 sm:px-5 py-3 font-semibold text-slate-800">' + row.title + '</td>' +
-          '<td class="px-4 sm:px-5 py-3 text-slate-600">' + row.event_date + '</td>' +
-          '<td class="px-4 sm:px-5 py-3 text-slate-600">' + (row.location || '-') + '</td>' +
-          '<td class="px-4 sm:px-5 py-3 text-center">' +
-            '<button onclick="deleteItem(\'agendas\', ' + row.id + ')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>' +
-          '</td>' +
-        '</tr>').join('') || '<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">Belum ada agenda</td></tr>';
-    }
+    let agendaRows = [];
+  let editingAgendaId = null;
+
+  async function loadAgendas() {
+    const { data, error } = await sb.from('agendas').select('*').order('event_date', { ascending: true });
+    if (error) return showToast('Gagal memuat agenda', true);
+    agendaRows = data || [];
+    document.getElementById('dashAgendaCount').innerText = agendaRows.length;
+    document.getElementById('dashNextAgenda').innerText = (agendaRows.length > 0) ? agendaRows[0].title + ' (' + agendaRows[0].event_date + ')' : 'Belum ada agenda';
+    const tbody = document.getElementById('agendaTableBody');
+    tbody.innerHTML = agendaRows.map(row =>
+      '<tr class="hover:bg-slate-50">' +
+        '<td class="px-4 sm:px-5 py-3 font-semibold text-slate-800">' + row.title + '</td>' +
+        '<td class="px-4 sm:px-5 py-3 text-slate-600">' + row.event_date + '</td>' +
+        '<td class="px-4 sm:px-5 py-3 text-slate-600">' + (row.location || '-') + '</td>' +
+        '<td class="px-4 sm:px-5 py-3 text-center space-x-2">' +
+          '<button onclick="editAgenda(' + row.id + ')" class="text-xs font-semibold text-amber-600 hover:underline">Edit</button>' +
+          '<button onclick="deleteItem(\'agendas\', ' + row.id + ')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>' +
+        '</td>' +
+      '</tr>').join('') || '<tr><td colspan="4" class="px-5 py-6 text-center text-slate-400">Belum ada agenda</td></tr>';
+  }
 
     async function loadGalleries() {
   const { data, error } = await sb.from('galleries').select('*').order('created_at', { ascending: false });
@@ -1239,18 +1249,45 @@ return monthNames[m] + ' ' + y;
 }
 
     
-    async function addAgenda(e) {
-      e.preventDefault();
-      const { error } = await sb.from('agendas').insert([{
-        title: document.getElementById('agTitle').value,
-        event_date: document.getElementById('agDate').value,
-        location: document.getElementById('agLocation').value
-      }]);
-      if (error) return showToast('Gagal menyimpan agenda', true);
-      e.target.reset();
-      showToast('Agenda berhasil ditambahkan!');
-      loadAgendas();
-    }
+    function editAgenda(id) {
+    const item = agendaRows.find(r => r.id === id);
+    if (!item) return;
+
+    editingAgendaId = id;
+    document.getElementById('agTitle').value = item.title || '';
+    document.getElementById('agDate').value = item.event_date || '';
+    document.getElementById('agLocation').value = item.location || '';
+
+    document.getElementById('agSubmitBtn').innerText = 'Simpan Perubahan Agenda';
+    document.getElementById('agCancelBtn').classList.remove('hidden');
+    document.getElementById('tab-agenda').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function cancelEditAgenda() {
+    editingAgendaId = null;
+    document.getElementById('agTitle').value = '';
+    document.getElementById('agDate').value = '';
+    document.getElementById('agLocation').value = '';
+
+    document.getElementById('agSubmitBtn').innerText = 'Simpan Agenda';
+    document.getElementById('agCancelBtn').classList.add('hidden');
+  }
+
+  async function addAgenda(e) {
+    e.preventDefault();
+    const payload = {
+      title: document.getElementById('agTitle').value,
+      event_date: document.getElementById('agDate').value,
+      location: document.getElementById('agLocation').value
+    };
+    const { error } = editingAgendaId
+      ? await sb.from('agendas').update(payload).eq('id', editingAgendaId)
+      : await sb.from('agendas').insert([payload]);
+    if (error) return showToast('Gagal menyimpan agenda', true);
+    showToast(editingAgendaId ? 'Agenda berhasil diperbarui!' : 'Agenda berhasil ditambahkan!');
+    cancelEditAgenda();
+    loadAgendas();
+  }
 
     function editGallery(id) {
   const item = galleryRows.find(r => r.id === id);
